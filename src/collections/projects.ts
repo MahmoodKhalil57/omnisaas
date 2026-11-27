@@ -1,12 +1,10 @@
 import type { CollectionConfig, PayloadRequest } from "payload";
 import type { CollectionSettings } from "saastemlycrm-design-system/contracts";
 import { hostOf, uploadedBase64 } from "../host.ts";
-import { idOf, inLanguage, loggedIn, scalar, words } from "./shared.ts";
+import { idOf, inLanguage, loggedIn, ruleError, scalar, words } from "./shared.ts";
 import * as link from "../links.ts";
 
 type Row = Record<string, unknown>;
-
-export const ruleError = (message: string) => Object.assign(new Error(message), { status: 400, name: "APIError" });
 
 const PROJECTS = { en: "Projects", ar: "المشاريع" };
 

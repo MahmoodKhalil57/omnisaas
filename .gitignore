@@ -10,5 +10,4 @@ mock
 .vitest/attachments/
 .test-impact.json
 dist-desktop
-src-tauri/target
-src-tauri/gen
+src-tauri

@@ -1,17 +1,15 @@
-import type { Access } from "payload";
+export {
+  anyone,
+  asText,
+  idOf,
+  inLanguage,
+  loggedIn,
+  ruleError,
+  scalar,
+  words,
+  type Words,
+} from "saastemlycrm-design-system/payload";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
-
-export type Words = string | { en: string; ar: string };
-
-export const words = (text: { en: string; ar: string }): string => text as unknown as string;
-
-export const asText = (text: Words): string => (typeof text === "string" ? text : words(text));
-
-export const inLanguage = (req: { locale?: unknown } | undefined, text: { en: string; ar: string }): string =>
-  req?.locale === "ar" ? text.ar : text.en;
-
-export const loggedIn: Access = ({ req }) => Boolean(req.user);
-export const anyone: Access = () => true;
 
 export const TODAY = demoToday();
 
@@ -24,8 +22,3 @@ function demoToday(): Date {
     );
   }
 }
-
-export const scalar = (v: unknown): string => (typeof v === "string" ? v : typeof v === "number" ? String(v) : "");
-
-export const idOf = (v: unknown): string | undefined =>
-  typeof v === "string" ? v : v && typeof v === "object" && "id" in v ? scalar((v as { id: unknown }).id) : undefined;

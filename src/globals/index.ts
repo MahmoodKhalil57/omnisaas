@@ -1,4 +1,4 @@
-import { Branding } from "./dashboard.ts";
+import { shellGlobals } from "../shell.ts";
 import { Workspace } from "./workspace.ts";
 
-export const globals = [Workspace, Branding];
+export const globals = [Workspace, ...shellGlobals];

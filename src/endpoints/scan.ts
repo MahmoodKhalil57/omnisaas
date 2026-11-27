@@ -1,4 +1,5 @@
 import type { Endpoint, PayloadRequest } from "payload";
+import { findAll, refuse, reply } from "saastemlycrm-design-system/payload";
 import { inLanguage, scalar } from "../collections/shared.ts";
 import { pagesUrl, repoOf, siteFile, slug } from "../files.ts";
 import { hostOf } from "../host.ts";
@@ -13,19 +14,7 @@ export interface LocalProject {
   files: { path: string; size: number }[];
 }
 
-const json = (body: unknown, status = 200) => Response.json(body, { status });
-const deny = (message: string, status: number) => json({ errors: [{ message }] }, status);
 const say = (req: PayloadRequest, text: { en: string; ar: string }) => inLanguage(req, text);
-
-const all = async (req: PayloadRequest, collection: string, where?: Row) =>
-  (
-    await req.payload.find({
-      collection,
-      pagination: false,
-      depth: 0,
-      ...(where ? { where } : {}),
-    } as never)
-  ).docs as Row[];
 
 const freeId = (taken: Set<string>, base: string) => {
   let id = base;
@@ -38,13 +27,13 @@ const scanProjects: Endpoint = {
   path: "/scan-projects",
   method: "post",
   handler: async (req) => {
-    if (!req.user) return deny(say(req, { en: "Sign in to do this.", ar: "سجّل الدخول للقيام بهذا." }), 401);
+    if (!req.user) return refuse(say(req, { en: "Sign in to do this.", ar: "سجّل الدخول للقيام بهذا." }), 401);
     const workspace = (await req.payload.findGlobal({ slug: "workspace", depth: 0 } as never)) as Row;
     const folder = scalar(workspace.projectsFolder).trim();
-    if (!folder) return deny(say(req, { en: "Set your projects folder first.", ar: "حدّد مجلد مشاريعك أولًا." }), 400);
+    if (!folder) return refuse(say(req, { en: "Set your projects folder first.", ar: "حدّد مجلد مشاريعك أولًا." }), 400);
     const host = hostOf(req);
     if (!host)
-      return deny(
+      return refuse(
         say(req, { en: "Scanning a folder works in the desktop app.", ar: "فحص المجلد يعمل في تطبيق سطح المكتب." }),
         400,
       );
@@ -53,10 +42,10 @@ const scanProjects: Endpoint = {
       const answer = await host("scan_projects", { folder });
       found = Array.isArray(answer) ? (answer as LocalProject[]) : [];
     } catch (e) {
-      return deny(e instanceof Error ? e.message : String(e), 400);
+      return refuse(e instanceof Error ? e.message : String(e), 400);
     }
 
-    const projects = await all(req, "projects");
+    const projects = await findAll(req, "projects");
     const taken = new Set(projects.map((p) => scalar(p.id)));
     let added = 0;
     let updated = 0;
@@ -97,7 +86,7 @@ const scanProjects: Endpoint = {
       }
       const id = scalar(project.id);
       const target = { id, siteUrl: scalar(project.siteUrl) };
-      const existing = await all(req, "site-files", { project: { equals: id } });
+      const existing = await findAll(req, "site-files", { project: { equals: id } });
       const wanted = local.files.filter((f) => f.path.startsWith("public/"));
       const keep = new Set<string>();
       for (const f of wanted) {
@@ -134,7 +123,7 @@ const scanProjects: Endpoint = {
           ar: `تُخطّي ${skipped} من المجلدات لأنها ليست مستودعات على GitHub.`,
         })
       : "";
-    return json({ message: summary + note });
+    return reply({ message: summary + note });
   },
 };
 
