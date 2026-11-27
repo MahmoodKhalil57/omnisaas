@@ -40,7 +40,7 @@ Feature: Replacing a file on a website
     When I change the note of "public/backgrounds/lighthouse.jpg" in "Golden Sea" to "Even darker"
     Then I am not allowed
 
-  Scenario: Replacing a file needs the desktop app
-    Given OmniSaaS runs in the browser
+  Scenario: Replacing a file needs the computer
+    Given OmniSaaS can't reach this computer
     When I replace "public/backgrounds/lighthouse.jpg" in "Golden Sea" with the photo "storm.jpg"
     Then I am stopped with "Replacing a file works in the desktop app."

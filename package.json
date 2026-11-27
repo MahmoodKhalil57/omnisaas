@@ -34,7 +34,7 @@
     "postinstall": "node -e \"try{require('../../link-siblings.cjs')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}\""
   },
   "dependencies": {
-    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.0.1",
+    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.0.2",
     "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.0.1",
     "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.0.2",
     "zod": "4.6.7"

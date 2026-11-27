@@ -47,7 +47,7 @@ Given("OmniSaaS runs on my computer", (world: BusinessWorld) => {
   computer(world);
 });
 
-Given("OmniSaaS runs in the browser", (world: BusinessWorld) => {
+Given("OmniSaaS can't reach this computer", (world: BusinessWorld) => {
   world.backend.host = undefined;
 });
 

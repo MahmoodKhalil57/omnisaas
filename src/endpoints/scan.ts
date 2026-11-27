@@ -50,7 +50,8 @@ const scanProjects: Endpoint = {
       );
     let found: LocalProject[];
     try {
-      found = (await host("scan_projects", { folder })) as LocalProject[];
+      const answer = await host("scan_projects", { folder });
+      found = Array.isArray(answer) ? (answer as LocalProject[]) : [];
     } catch (e) {
       return deny(e instanceof Error ? e.message : String(e), 400);
     }
