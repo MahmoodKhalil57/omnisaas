@@ -1,0 +1,18 @@
+import { connection } from "saastemlycrm-design-system/contracts";
+import { words } from "../collections/shared.ts";
+
+interface Provider {
+  provider: string;
+  label: string;
+  title: { en: string; ar: string };
+  subhead: { en: string; ar: string };
+}
+
+export const connectionCard = ({ provider, label, title, subhead }: Provider) =>
+  connection({
+    title: words(title),
+    subhead: words(subhead),
+    size: "m",
+    rows: 4,
+    format: () => ({ provider, label }),
+  });

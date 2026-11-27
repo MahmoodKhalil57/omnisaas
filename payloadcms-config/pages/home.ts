@@ -1,25 +1,24 @@
 import { t } from "../i18n/index.ts";
-import { connection, header, widgets } from "saastemlycrm-design-system/contracts";
+import { header, widgets } from "saastemlycrm-design-system/contracts";
 import { homeHeader } from "../../transformers/views/home.ts";
 import { home } from "../queries/home.ts";
 import { words } from "../collections/shared.ts";
+import { connectionCard } from "../widgets/connections.ts";
 
 export const homePage = widgets({
   header: header({ rows: 2, data: home, format: homeHeader }),
   widgets: [
-    connection({
-      title: words(t("pages_home_home_page_widgets_0_title")),
-      subhead: words(t("pages_home_home_page_widgets_0_subhead")),
-      size: "m",
-      rows: 4,
-      format: () => ({ provider: "github", label: "GitHub" }),
+    connectionCard({
+      provider: "github",
+      label: "GitHub",
+      title: t("pages_home_home_page_widgets_0_title"),
+      subhead: t("pages_home_home_page_widgets_0_subhead"),
     }),
-    connection({
-      title: words(t("pages_home_home_page_widgets_1_title")),
-      subhead: words(t("pages_home_home_page_widgets_1_subhead")),
-      size: "m",
-      rows: 4,
-      format: () => ({ provider: "cloudflare", label: "Cloudflare" }),
+    connectionCard({
+      provider: "cloudflare",
+      label: "Cloudflare",
+      title: t("pages_home_home_page_widgets_1_title"),
+      subhead: t("pages_home_home_page_widgets_1_subhead"),
     }),
     {
       title: words(t("pages_home_home_page_widgets_2_title")),
