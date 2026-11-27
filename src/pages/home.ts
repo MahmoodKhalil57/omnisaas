@@ -1,5 +1,5 @@
 import { connection, header, widgets } from "saastemlycrm-design-system/contracts";
-import { homeHeader } from "../format/home.ts";
+import { homeHeader } from "../transformers/views/home.ts";
 import { home } from "../queries/home.ts";
 import { words } from "../collections/shared.ts";
 

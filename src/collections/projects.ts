@@ -1,5 +1,7 @@
-import type { CollectionConfig, PayloadRequest } from "payload";
-import { inLanguage, loggedIn, scalar } from "./shared.ts";
+import type { CollectionConfig } from "payload";
+import { field, transform } from "saastemlycrm-design-system/payload";
+import * as validators from "../validators/projects.ts";
+import { loggedIn } from "./shared.ts";
 
 type Row = Record<string, unknown>;
 
@@ -38,12 +40,8 @@ export const Projects: CollectionConfig = {
           type: "text",
           label: { en: "GitHub repository", ar: "مستودع GitHub" },
           required: true,
-          validate: (value: unknown, options: { req?: PayloadRequest }) =>
-            /^[\w.-]+\/[\w.-]+$/.test(scalar(value)) ||
-            inLanguage(options.req, {
-              en: "Write the repository as owner/name, for example MahmoodKhalil57/goldensea.",
-              ar: "اكتب المستودع بالشكل owner/name، مثل MahmoodKhalil57/goldensea.",
-            }),
+          validate: field(validators.repo),
+          hooks: { beforeValidate: [transform(validators.repo)] },
           admin: {
             description: {
               en: "The owner and name from the repository's GitHub address.",
@@ -70,12 +68,8 @@ export const Projects: CollectionConfig = {
       type: "text",
       label: { en: "Live site", ar: "الموقع المباشر" },
       required: true,
-      validate: (value: unknown, options: { req?: PayloadRequest }) =>
-        /^https:\/\/\S+\/$/.test(scalar(value)) ||
-        inLanguage(options.req, {
-          en: "Write the full site address, starting with https:// and ending with /.",
-          ar: "اكتب عنوان الموقع كاملًا، يبدأ بـ https:// وينتهي بـ /.",
-        }),
+      validate: field(validators.siteUrl),
+      hooks: { beforeValidate: [transform(validators.siteUrl)] },
       admin: {
         description: { en: "The address people visit.", ar: "العنوان الذي يزوره الناس." },
         placeholder: {

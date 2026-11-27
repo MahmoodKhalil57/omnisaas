@@ -1,5 +1,4 @@
 import type { CollectionConfig } from "payload";
-import { slug } from "./files.ts";
 import { loggedIn } from "./shared.ts";
 
 const PROJECTS = { en: "Projects", ar: "المشاريع" };
@@ -9,74 +8,6 @@ const READ_ONLY: CollectionConfig["access"] = {
   update: () => false,
   delete: () => false,
 };
-
-export interface Text {
-  path: string;
-  text: string;
-}
-
-export interface MessageRow {
-  id: string;
-  project: string;
-  catalog: string;
-  key: string;
-  en: string;
-  ar: string;
-}
-
-export interface FeatureRow {
-  id: string;
-  project: string;
-  path: string;
-  feature: string;
-  scenarios: number;
-  text: string;
-}
-
-const catalogOf = (path: string) => path.replace(/\/[^/]+\.json$/, "");
-const localeOf = (path: string) => /\/([^/]+)\.json$/.exec(path)?.[1] ?? "";
-
-export function messageRows(project: string, texts: Text[]): MessageRow[] {
-  const catalogs = new Map<string, Record<string, Record<string, string>>>();
-  for (const t of texts.filter((x) => x.path.startsWith("messages/") && x.path.endsWith(".json"))) {
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(t.text);
-    } catch {
-      continue;
-    }
-    if (!parsed || typeof parsed !== "object") continue;
-    const catalog = catalogs.get(catalogOf(t.path)) ?? {};
-    catalog[localeOf(t.path)] = Object.fromEntries(
-      Object.entries(parsed as Record<string, unknown>).filter(([, v]) => typeof v === "string"),
-    ) as Record<string, string>;
-    catalogs.set(catalogOf(t.path), catalog);
-  }
-  return [...catalogs].flatMap(([catalog, locales]) => {
-    const keys = [...new Set(Object.values(locales).flatMap((l) => Object.keys(l)))].sort();
-    return keys.map((key) => ({
-      id: `${project}--${slug(catalog)}--${key}`,
-      project,
-      catalog,
-      key,
-      en: locales.en?.[key] ?? "",
-      ar: locales.ar?.[key] ?? "",
-    }));
-  });
-}
-
-export function featureRows(project: string, texts: Text[], tours: boolean): FeatureRow[] {
-  return texts
-    .filter((t) => t.path.endsWith(".feature") && t.path.startsWith("features/tours/") === tours)
-    .map((t) => ({
-      id: `${project}--${slug(t.path)}`,
-      project,
-      path: t.path,
-      feature: /^\s*Feature:\s*(.+)$/m.exec(t.text)?.[1]?.trim() ?? t.path,
-      scenarios: (t.text.match(/^\s*Scenario( Outline)?:/gm) ?? []).length,
-      text: t.text,
-    }));
-}
 
 const project = {
   name: "project",

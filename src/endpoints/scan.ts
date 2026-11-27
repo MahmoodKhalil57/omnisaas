@@ -1,19 +1,11 @@
 import type { Endpoint, PayloadRequest } from "payload";
 import { findAll, hostOf, refuse, reply } from "saastemlycrm-design-system/payload";
 import { inLanguage, scalar } from "../collections/shared.ts";
-import { pagesUrl, repoOf, siteFile, slug } from "../collections/files.ts";
-import { featureRows, messageRows, type Text } from "../collections/catalogs.ts";
+import { pagesUrl, repoFromRemote, siteFile, slug } from "../transformers/files.ts";
+import { featureRows, messageRows } from "../transformers/catalogs.ts";
+import { localProjects } from "../validators/scan.ts";
 
 type Row = Record<string, unknown>;
-
-export interface LocalProject {
-  folder: string;
-  name: string;
-  remote?: string | null;
-  branch?: string | null;
-  files: { path: string; size: number }[];
-  texts?: Text[];
-}
 
 async function syncRows(req: PayloadRequest, collection: string, project: string, rows: { id: string }[]) {
   const known = new Map(
@@ -53,10 +45,9 @@ export const scanProjects: Endpoint = {
         say(req, { en: "Scanning a folder works in the desktop app.", ar: "فحص المجلد يعمل في تطبيق سطح المكتب." }),
         400,
       );
-    let found: LocalProject[];
+    let found: ReturnType<typeof localProjects.parse>;
     try {
-      const answer = await host("scan_projects", { folder });
-      found = Array.isArray(answer) ? (answer as LocalProject[]) : [];
+      found = localProjects.parse(await host("scan_projects", { folder }));
     } catch (e) {
       return refuse(e instanceof Error ? e.message : String(e), 400);
     }
@@ -73,7 +64,7 @@ export const scanProjects: Endpoint = {
     let skipped = 0;
 
     for (const local of found) {
-      const repo = repoOf(local.remote);
+      const repo = repoFromRemote.parse(local.remote);
       if (!repo) {
         skipped++;
         continue;
@@ -83,11 +74,11 @@ export const scanProjects: Endpoint = {
         project = (await req.payload.create({
           collection: "projects",
           data: {
-            id: freeId(taken, slug(local.name)),
+            id: freeId(taken, slug.parse(local.name)),
             name: local.name,
             repo,
             branch: local.branch || "main",
-            siteUrl: pagesUrl(repo),
+            siteUrl: pagesUrl.parse(repo),
             folder: local.folder,
           },
         } as never)) as Row;
@@ -109,7 +100,7 @@ export const scanProjects: Endpoint = {
       const wanted = local.files.filter((f) => f.path.startsWith("public/"));
       const keep = new Set<string>();
       for (const f of wanted) {
-        const file = siteFile(target, f.path, f.size);
+        const file = siteFile.parse({ project: target, path: f.path, size: f.size });
         keep.add(file.id);
         const known = existing.find((x) => x.id === file.id);
         if (!known) {
@@ -122,10 +113,10 @@ export const scanProjects: Endpoint = {
         await req.payload.delete({ collection: "site-files", id: scalar(gone.id) } as never);
         filesRemoved++;
       }
-      const texts = local.texts ?? [];
-      messages += await syncRows(req, "i18n-messages", id, messageRows(id, texts));
-      tests += await syncRows(req, "gherkin-tests", id, featureRows(id, texts, false));
-      tours += await syncRows(req, "gherkin-tours", id, featureRows(id, texts, true));
+      const texts = local.texts;
+      messages += await syncRows(req, "i18n-messages", id, messageRows.parse({ project: id, texts }));
+      tests += await syncRows(req, "gherkin-tests", id, featureRows.parse({ project: id, texts, tours: false }));
+      tours += await syncRows(req, "gherkin-tours", id, featureRows.parse({ project: id, texts, tours: true }));
     }
 
     await req.payload.updateGlobal({

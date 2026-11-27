@@ -1,6 +1,6 @@
 import { Given, Then, When, type BusinessWorld } from "test-runner/steps";
 import { expect } from "vite-plus/test";
-import type { LocalProject } from "../../src/endpoints/scan.ts";
+import type { LocalProject } from "../../src/validators/scan.ts";
 import { find, projectNamed } from "./projects.ts";
 
 const disks = new WeakMap<BusinessWorld, Map<string, LocalProject[]>>();

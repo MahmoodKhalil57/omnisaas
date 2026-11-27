@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { featureRows, messageRows, type Text } from "./src/collections/catalogs.ts";
-import { siteFile } from "./src/collections/files.ts";
+import { featureRows, messageRows } from "./src/transformers/catalogs.ts";
+import { siteFile } from "./src/transformers/files.ts";
+import type { Text } from "./src/validators/scan.ts";
 
 const here = import.meta.dirname;
 const seed = (name: string) => path.join(here, "src/seed", name);
@@ -29,7 +30,9 @@ const rootOf = (id: string) => {
 
 const files = projects.flatMap((project) => {
   const root = rootOf(project.id);
-  return walk(path.join(root, "public")).map((file) => siteFile(project, rel(root, file), statSync(file).size));
+  return walk(path.join(root, "public")).map((file) =>
+    siteFile.parse({ project, path: rel(root, file), size: statSync(file).size }),
+  );
 });
 
 const textsOf = (root: string): Text[] => [
@@ -41,9 +44,11 @@ const textsOf = (root: string): Text[] => [
     .map((f) => ({ path: rel(root, f), text: readFileSync(f, "utf8") })),
 ];
 
-const messages = projects.filter((p) => p.id === "omnisaas").flatMap((p) => messageRows(p.id, textsOf(rootOf(p.id))));
-const tests = projects.flatMap((p) => featureRows(p.id, textsOf(rootOf(p.id)), false));
-const tours = projects.flatMap((p) => featureRows(p.id, textsOf(rootOf(p.id)), true));
+const messages = projects
+  .filter((p) => p.id === "omnisaas")
+  .flatMap((p) => messageRows.parse({ project: p.id, texts: textsOf(rootOf(p.id)) }));
+const tests = projects.flatMap((p) => featureRows.parse({ project: p.id, texts: textsOf(rootOf(p.id)), tours: false }));
+const tours = projects.flatMap((p) => featureRows.parse({ project: p.id, texts: textsOf(rootOf(p.id)), tours: true }));
 
 const write = (name: string, rows: unknown[]) => writeFileSync(seed(name), JSON.stringify(rows, null, 2) + "\n");
 write("site-files.json", files);
