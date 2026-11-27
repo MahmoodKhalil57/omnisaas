@@ -1,20 +1,9 @@
 [
   {
-    "id": "lh",
-    "name": "Layla Haddad",
-    "initials": "LH",
-    "role": "owner",
+    "id": "me",
+    "name": "You",
     "language": "en",
-    "email": "layla.haddad@omnisaas.test",
-    "password": "demo1234"
-  },
-  {
-    "id": "on",
-    "name": "Omar Nasser",
-    "initials": "ON",
-    "role": "editor",
-    "language": "en",
-    "email": "omar.nasser@omnisaas.test",
-    "password": "demo1234"
+    "email": "me@omnisaas.local",
+    "password": "omnisaas-local"
   }
 ]

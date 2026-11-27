@@ -1,4 +1,4 @@
-import { widgets } from "saastemlycrm-design-system/contracts";
+import { connection, widgets } from "saastemlycrm-design-system/contracts";
 import { words } from "../collections/shared.ts";
 import * as link from "../links.ts";
 
@@ -12,10 +12,36 @@ export const homePage = widgets({
     }),
     actions: [
       { label: words({ en: "Replace a file", ar: "استبدال ملف" }), href: link.create("changes"), main: true },
-      { label: words({ en: "Connect a project", ar: "ربط مشروع" }), href: link.create("projects") },
+      {
+        label: words({ en: "Scan projects folder", ar: "فحص مجلد المشاريع" }),
+        icon: "sync",
+        call: { path: "/scan-projects" },
+        reply: true,
+      },
+      { label: words({ en: "Projects folder", ar: "مجلد المشاريع" }), href: link.global("workspace") },
     ],
   },
   widgets: [
+    connection({
+      title: words({ en: "GitHub", ar: "GitHub" }),
+      subhead: words({
+        en: "Uses your GitHub CLI (gh) sign-in to read and replace files in your site repositories.",
+        ar: "يستخدم تسجيل دخولك في GitHub CLI (gh) لقراءة الملفات واستبدالها في مستودعات مواقعك.",
+      }),
+      size: "m",
+      rows: 4,
+      format: () => ({ provider: "github", label: "GitHub" }),
+    }),
+    connection({
+      title: words({ en: "Cloudflare", ar: "Cloudflare" }),
+      subhead: words({
+        en: "Uses your Wrangler sign-in to work with your Cloudflare account.",
+        ar: "يستخدم تسجيل دخولك في Wrangler للعمل مع حسابك على Cloudflare.",
+      }),
+      size: "m",
+      rows: 4,
+      format: () => ({ provider: "cloudflare", label: "Cloudflare" }),
+    }),
     {
       title: words({ en: "Projects", ar: "المشاريع" }),
       subhead: words({ en: "Each website you own.", ar: "كل موقع تملكه." }),

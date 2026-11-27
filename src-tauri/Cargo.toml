@@ -1,0 +1,17 @@
+[package]
+name = "omnisaas"
+version = "0.1.0"
+description = "OmniSaaS desktop app"
+authors = []
+license = ""
+repository = ""
+edition = "2024"
+rust-version = "1.90"
+
+
+[build-dependencies]
+tauri-build = { version = "2.7.6", features = [] }
+
+[dependencies]
+tauri = { version = "2.12.7", features = [] }
+tauri-runner = { path = "../../../runners/tauri-runner/crate" }

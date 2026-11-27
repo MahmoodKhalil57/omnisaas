@@ -11,6 +11,9 @@ import { getLocale, experimentalStaticLocale, isDevelopment } from "../runtime.j
 /** @typedef {{}} Tour_Replace_3_BodyInputs */
 /** @typedef {{}} Tour_Replace_3_TargetInputs */
 /** @typedef {{}} Tour_Replace_3_TitleInputs */
+/** @typedef {{}} Tour_Replace_4_BodyInputs */
+/** @typedef {{}} Tour_Replace_4_TargetInputs */
+/** @typedef {{}} Tour_Replace_4_TitleInputs */
 /** @typedef {{}} Tour_Replace_SummaryInputs */
 /** @typedef {{}} Tour_Replace_TitleInputs */
 import * as __en from "./en.js"
@@ -122,6 +125,42 @@ export const tour_replace_3_title = /** @type {((inputs?: Tour_Replace_3_TitleIn
 	if (isDevelopment && /** @type {any} */ (globalThis).__PARAGLIDE_STATIC_LOCALE__ !== undefined && options.locale !== undefined && options.locale !== /** @type {any} */ (globalThis).__PARAGLIDE_STATIC_LOCALE__) console.warn("Paraglide: options.locale cannot override a locale-specialized client bundle; use a full document navigation to switch locales.")
 	if (locale === "ar") return __ar.tour_replace_3_title(inputs)
 	return __en.tour_replace_3_title(inputs)
+});
+/**
+
+* @param {Tour_Replace_4_BodyInputs} inputs
+* @param {{ locale?: "en" | "ar" }} options
+* @returns {LocalizedString}
+*/
+export const tour_replace_4_body = /** @type {((inputs?: Tour_Replace_4_BodyInputs, options?: { locale?: "en" | "ar" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Tour_Replace_4_BodyInputs, { locale?: "en" | "ar" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = /** @type {any} */ (globalThis).__PARAGLIDE_STATIC_LOCALE__ ?? options.locale ?? getLocale()
+	if (isDevelopment && /** @type {any} */ (globalThis).__PARAGLIDE_STATIC_LOCALE__ !== undefined && options.locale !== undefined && options.locale !== /** @type {any} */ (globalThis).__PARAGLIDE_STATIC_LOCALE__) console.warn("Paraglide: options.locale cannot override a locale-specialized client bundle; use a full document navigation to switch locales.")
+	if (locale === "ar") return __ar.tour_replace_4_body(inputs)
+	return __en.tour_replace_4_body(inputs)
+});
+/**
+
+* @param {Tour_Replace_4_TargetInputs} inputs
+* @param {{ locale?: "en" | "ar" }} options
+* @returns {LocalizedString}
+*/
+export const tour_replace_4_target = /** @type {((inputs?: Tour_Replace_4_TargetInputs, options?: { locale?: "en" | "ar" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Tour_Replace_4_TargetInputs, { locale?: "en" | "ar" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = /** @type {any} */ (globalThis).__PARAGLIDE_STATIC_LOCALE__ ?? options.locale ?? getLocale()
+	if (isDevelopment && /** @type {any} */ (globalThis).__PARAGLIDE_STATIC_LOCALE__ !== undefined && options.locale !== undefined && options.locale !== /** @type {any} */ (globalThis).__PARAGLIDE_STATIC_LOCALE__) console.warn("Paraglide: options.locale cannot override a locale-specialized client bundle; use a full document navigation to switch locales.")
+	if (locale === "ar") return __ar.tour_replace_4_target(inputs)
+	return __en.tour_replace_4_target(inputs)
+});
+/**
+
+* @param {Tour_Replace_4_TitleInputs} inputs
+* @param {{ locale?: "en" | "ar" }} options
+* @returns {LocalizedString}
+*/
+export const tour_replace_4_title = /** @type {((inputs?: Tour_Replace_4_TitleInputs, options?: { locale?: "en" | "ar" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Tour_Replace_4_TitleInputs, { locale?: "en" | "ar" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = /** @type {any} */ (globalThis).__PARAGLIDE_STATIC_LOCALE__ ?? options.locale ?? getLocale()
+	if (isDevelopment && /** @type {any} */ (globalThis).__PARAGLIDE_STATIC_LOCALE__ !== undefined && options.locale !== undefined && options.locale !== /** @type {any} */ (globalThis).__PARAGLIDE_STATIC_LOCALE__) console.warn("Paraglide: options.locale cannot override a locale-specialized client bundle; use a full document navigation to switch locales.")
+	if (locale === "ar") return __ar.tour_replace_4_title(inputs)
+	return __en.tour_replace_4_title(inputs)
 });
 /**
 

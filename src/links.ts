@@ -11,7 +11,7 @@ export const COLLECTIONS = [
   "tours",
 ] as const;
 
-export const GLOBALS = ["branding"] as const;
+export const GLOBALS = ["workspace", "branding"] as const;
 
 export const VIEWS = ["/"] as const;
 

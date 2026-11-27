@@ -1,13 +1,16 @@
 {
   "tour_replace_title": "بدّل صورة على موقعك",
   "tour_replace_summary": "تُنشر النسخة الجديدة من الصورة فور رفعها، ويُظهر السجل من غيّر ماذا.",
-  "tour_replace_1_title": "كل موقع تملكه",
-  "tour_replace_1_body": "Golden Sea وOmniSaaS مربوطان عبر مستودعيهما على GitHub.",
-  "tour_replace_1_target": "المشاريع",
-  "tour_replace_2_title": "من غيّر ماذا",
-  "tour_replace_2_body": "بدّل عمر صورة الدخول في Golden Sea بصورة أدفأ. نُشرت فور حفظها.",
-  "tour_replace_2_target": "استُبدل مؤخرًا",
-  "tour_replace_3_title": "دورك الآن",
-  "tour_replace_3_body": "اختر ملفًا على أي موقع وارفع النسخة الجديدة. لا تُستبدل الصورة إلا بصورة.",
-  "tour_replace_3_target": "استبدال ملف"
+  "tour_replace_1_title": "اربط GitHub أولًا",
+  "tour_replace_1_body": "يغيّر OmniSaaS مواقعك عبر GitHub. اربطه مرة واحدة ووافق على الرمز الذي يظهر لك.",
+  "tour_replace_1_target": "GitHub",
+  "tour_replace_2_title": "كل موقع تملكه",
+  "tour_replace_2_body": "Golden Sea وOmniSaaS مربوطان عبر مستودعيهما على GitHub.",
+  "tour_replace_2_target": "المشاريع",
+  "tour_replace_3_title": "من غيّر ماذا",
+  "tour_replace_3_body": "بُدّلت صورة الدخول في Golden Sea بصورة أدفأ. نُشرت فور حفظها.",
+  "tour_replace_3_target": "استُبدل مؤخرًا",
+  "tour_replace_4_title": "دورك الآن",
+  "tour_replace_4_body": "اختر ملفًا على أي موقع وارفع النسخة الجديدة. لا تُستبدل الصورة إلا بصورة.",
+  "tour_replace_4_target": "استبدال ملف"
 }

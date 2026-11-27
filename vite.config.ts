@@ -3,7 +3,6 @@ import { fileURLToPath } from "node:url";
 import { recommended } from "saastemlycrm-design-system/lint";
 import { designSystem, i18n, localeText, STATIC_LOCALE } from "saastemlycrm-design-system/vite";
 import mockBackend from "mock-runner/vite";
-import { cfBackend } from "cf-runner/vite";
 import { testRunner } from "test-runner/vite";
 import { impactCoverage } from "test-runner/impact";
 import { playwright } from "vite-plus/test/browser-playwright";
@@ -38,18 +37,19 @@ const ownSource = new RegExp(`^${root.replaceAll("\\", "/").replace(/[.*+?^${}()
 
 export default defineConfig(({ command, isPreview, mode }) => {
   const raw = loadEnv(mode, root, "");
-  const cf = readPublicEnv(raw).PUBLIC_BACKEND === "cf";
+  readPublicEnv(raw);
+  const desktop = mode === "desktop";
   const build = readBuildEnv(raw);
-  const locale = cf ? undefined : build.I18N_LOCALE;
+  const locale = build.I18N_LOCALE;
   return {
     envPrefix: "PUBLIC_",
-    base: !cf && (command === "build" || isPreview) ? "/omnisaas/" : "/",
+    base: !desktop && (command === "build" || isPreview) ? "/omnisaas/" : "/",
     define: locale ? { [STATIC_LOCALE]: JSON.stringify(locale) } : {},
     plugins: [
       ...designSystem(),
       i18n(root),
       localeText(locale, ["en", "ar"], ownSource),
-      ...(cf ? [cfBackend()] : mockBackend({ config: "./src/config.ts", seed: "./src/seed.ts", banner: license })),
+      ...mockBackend({ config: "./src/config.ts", seed: "./src/seed.ts", banner: license }),
       brandedPage,
     ],
     test: {
@@ -63,18 +63,33 @@ export default defineConfig(({ command, isPreview, mode }) => {
       coverage: impactCoverage(),
     },
     build: {
-      outDir: cf ? "dist" : "mock",
-      emptyOutDir: cf || !build.I18N_APPEND,
+      outDir: desktop ? "dist-desktop" : "mock",
+      emptyOutDir: desktop || !build.I18N_APPEND,
       minify: "oxc",
       rollupOptions: { output: { postBanner: license } },
     },
     fmt: {
-      ignorePatterns: ["bun.lock", "src/i18n/paraglide/**", "project.inlang/cache/**", "mock/**", "dist/**"],
+      ignorePatterns: [
+        "bun.lock",
+        "src/i18n/paraglide/**",
+        "project.inlang/cache/**",
+        "mock/**",
+        "dist-desktop/**",
+        "src-tauri/**",
+        "dist/**",
+      ],
       printWidth: 120,
       sortPackageJson: true,
     },
     lint: {
-      ignorePatterns: ["src/i18n/paraglide/**", "project.inlang/cache/**", "mock/**", "dist/**"],
+      ignorePatterns: [
+        "src/i18n/paraglide/**",
+        "project.inlang/cache/**",
+        "mock/**",
+        "dist-desktop/**",
+        "src-tauri/**",
+        "dist/**",
+      ],
       jsPlugins: [
         { name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
         { name: "saastemly", specifier: "saastemlycrm-design-system/lint" },

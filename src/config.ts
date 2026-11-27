@@ -8,6 +8,7 @@ import { GuideTopics, Tours } from "./globals/dashboard.ts";
 import { globals } from "./globals/index.ts";
 import { homePage } from "./pages/home.ts";
 import { pages } from "./pages.ts";
+import { endpoints } from "./endpoints/scan.ts";
 
 const collections = withLooks([Projects, SiteFiles, Changes, Users, Notifications, Bookmarks, GuideTopics, Tours]);
 
@@ -59,4 +60,5 @@ export default defineConfig({
   },
   collections,
   globals,
+  endpoints,
 });

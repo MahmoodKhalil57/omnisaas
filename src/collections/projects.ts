@@ -1,7 +1,7 @@
 import type { CollectionConfig, PayloadRequest } from "payload";
 import type { CollectionSettings } from "saastemlycrm-design-system/contracts";
 import { IS_MOCK } from "../flags.ts";
-import { idOf, inLanguage, loggedIn, owner, scalar, words } from "./shared.ts";
+import { idOf, inLanguage, loggedIn, scalar, words } from "./shared.ts";
 import * as link from "../links.ts";
 
 type Row = Record<string, unknown>;
@@ -27,7 +27,7 @@ export const Projects: CollectionConfig = {
       ar: "كل موقع تملكه، مربوط عبر مستودعه على GitHub.",
     },
   },
-  access: { read: loggedIn, create: owner, update: owner, delete: owner },
+  access: { read: loggedIn, create: loggedIn, update: loggedIn, delete: loggedIn },
   fields: [
     {
       name: "name",
@@ -91,6 +91,19 @@ export const Projects: CollectionConfig = {
         placeholder: {
           en: "e.g. https://mahmoodkhalil57.github.io/goldensea/",
           ar: "مثال: https://mahmoodkhalil57.github.io/goldensea/",
+        },
+      },
+    },
+    {
+      name: "folder",
+      type: "text",
+      label: { en: "Folder on this computer", ar: "المجلد على هذا الكمبيوتر" },
+      admin: {
+        readOnly: true,
+        position: "sidebar",
+        description: {
+          en: "Where the project was found when the projects folder was scanned.",
+          ar: "مكان المشروع عند فحص مجلد المشاريع.",
         },
       },
     },
@@ -182,33 +195,6 @@ export const SiteFiles: CollectionConfig = {
   ],
 };
 
-async function tellOwners(req: PayloadRequest, project: Row, path: string, at: string) {
-  const owners = (
-    await req.payload.find({
-      collection: "users",
-      where: { role: { equals: "owner" } },
-      pagination: false,
-      depth: 0,
-    } as never)
-  ).docs as Row[];
-  const who = scalar((req.user as Row | null | undefined)?.name);
-  const name = scalar(project.name);
-  for (const person of owners) {
-    if (person.id === req.user?.id) continue;
-    await req.payload.create({
-      collection: "notifications",
-      data: {
-        user: person.id,
-        kind: "Replaced",
-        title: person.language === "ar" ? `استبدل ${who} ملفًا على ${name}` : `${who} replaced a file on ${name}`,
-        detail: path,
-        href: link.doc("projects", scalar(project.id)),
-        at,
-      },
-    } as never);
-  }
-}
-
 export const Changes: CollectionConfig = {
   slug: "changes",
   labels: { singular: { en: "Replacement", ar: "استبدال" }, plural: { en: "Replacements", ar: "الاستبدالات" } },
@@ -280,13 +266,6 @@ export const Changes: CollectionConfig = {
           } as never);
         if (project) {
           await req.payload.update({ collection: "projects", id: project, data: { lastChangedAt: at } } as never);
-          const found = (await req.payload.findByID({
-            collection: "projects",
-            id: project,
-            depth: 0,
-            disableErrors: true,
-          } as never)) as Row | null;
-          if (found) await tellOwners(req, found, scalar(doc.title), at);
         }
         return doc;
       },

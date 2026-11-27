@@ -7,13 +7,11 @@ const yesNo = (fallback: boolean) =>
   );
 
 export const publicEnvSchema = z.object({
-  PUBLIC_BACKEND: z.enum(["mock", "cf"]).default("mock"),
   PUBLIC_IS_MOCK: yesNo(true),
   PUBLIC_IS_TEMP_MOCK: yesNo(true),
 });
 
 export const buildEnvSchema = z.object({
-  D1_TARGET: z.enum(["local", "remote"]).default("local"),
   I18N_LOCALE: z.enum(["en", "ar"]).optional(),
   I18N_APPEND: yesNo(false),
 });

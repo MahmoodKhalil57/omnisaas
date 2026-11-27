@@ -1,18 +1,1 @@
-[
-  {
-    "id": "lh-replaced-1",
-    "user": "lh",
-    "kind": "Replaced",
-    "title": {
-      "en": "Omar Nasser replaced a file on Golden Sea",
-      "ar": "استبدل عمر نصار ملفًا على Golden Sea"
-    },
-    "detail": {
-      "en": "public/backgrounds/waves.jpg",
-      "ar": "public/backgrounds/waves.jpg"
-    },
-    "href": "/collections/projects/goldensea",
-    "at": "2026-11-17T08:40:00.000Z",
-    "read": false
-  }
-]
+[]

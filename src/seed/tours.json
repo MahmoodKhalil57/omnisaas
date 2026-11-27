@@ -11,8 +11,24 @@
     },
     "steps": [
       {
-        "as": "lh",
+        "as": "me",
         "go": "/",
+        "target": {
+          "text": {
+            "en": "GitHub",
+            "ar": "GitHub"
+          }
+        },
+        "title": {
+          "en": "Connect GitHub first",
+          "ar": "اربط GitHub أولًا"
+        },
+        "body": {
+          "en": "OmniSaaS changes your sites through GitHub. Connect it once and approve the code it shows.",
+          "ar": "يغيّر OmniSaaS مواقعك عبر GitHub. اربطه مرة واحدة ووافق على الرمز الذي يظهر لك."
+        }
+      },
+      {
         "target": {
           "text": {
             "en": "Projects",
@@ -40,8 +56,8 @@
           "ar": "من غيّر ماذا"
         },
         "body": {
-          "en": "Omar swapped Golden Sea's login photo for a warmer one. It went live as soon as it was saved.",
-          "ar": "بدّل عمر صورة الدخول في Golden Sea بصورة أدفأ. نُشرت فور حفظها."
+          "en": "Golden Sea's login photo was swapped for a warmer one. It went live as soon as it was saved.",
+          "ar": "بُدّلت صورة الدخول في Golden Sea بصورة أدفأ. نُشرت فور حفظها."
         }
       },
       {

@@ -10,27 +10,25 @@ import {
   statSync,
   symlinkSync,
   unlinkSync,
-  writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
 const TARGETS = {
   mock: { script: "mock:build", out: "mock", branch: "mock-build" },
-  cf: { script: "cf:build", out: "dist", branch: "cf-build" },
 } as const;
 const PACKAGES: Record<string, string> = {
   "saastemlycrm-design-system": "packages/saastemlycrm-design-system",
   "mock-runner": "runners/mock-runner",
-  "cf-runner": "runners/cf-runner",
   "test-runner": "runners/test-runner",
+  "tauri-runner": "runners/tauri-runner",
   omnisaas: "projects/omnisaas",
 };
 const PROJECT = "omnisaas";
 
 const which = process.argv[2];
-if (which !== "mock" && which !== "cf") {
-  console.error("Usage: vpx publish.ts mock|cf [--no-push]");
+if (which !== "mock") {
+  console.error("Usage: vpx publish.ts mock [--no-push]");
   process.exit(2);
 }
 const push = !process.argv.includes("--no-push");
@@ -151,15 +149,6 @@ try {
 
   run("bun", ["run", script], project);
   const out = path.join(project, outName);
-  if (which === "cf") {
-    const file = path.join(out, "omnisaas", "wrangler.json");
-    const {
-      configPath: _c,
-      userConfigPath: _u,
-      ...rest
-    } = JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>;
-    writeFileSync(file, JSON.stringify(rest));
-  }
   const files = (dir: string): string[] =>
     readdirSync(dir).flatMap((f) => {
       const p = path.join(dir, f);

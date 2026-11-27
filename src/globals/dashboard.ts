@@ -1,5 +1,5 @@
 import type { CollectionConfig, GlobalConfig } from "payload";
-import { anyone, loggedIn, owner, words } from "../collections/shared.ts";
+import { anyone, loggedIn, words } from "../collections/shared.ts";
 
 export const Branding: GlobalConfig = {
   slug: "branding",
@@ -11,7 +11,7 @@ export const Branding: GlobalConfig = {
       ar: "اسم لوحة التحكم وأيقونتها وصورها؛ تظهر قبل تسجيل الدخول أيضًا.",
     },
   },
-  access: { read: anyone, update: owner },
+  access: { read: anyone, update: loggedIn },
   fields: [
     {
       name: "name",
@@ -139,7 +139,7 @@ export const GuideTopics: CollectionConfig = {
       ar: "كيف تعمل المنصة، في أقسام قصيرة يبحث فيها المساعد ويقتبس منها.",
     },
   },
-  access: { read: loggedIn, create: owner, update: owner, delete: owner },
+  access: { read: loggedIn, create: loggedIn, update: loggedIn, delete: loggedIn },
   fields: [
     {
       name: "topic",
@@ -191,7 +191,7 @@ export const Tours: CollectionConfig = {
       ar: "جولات إرشادية تبدأ من اللوحة الجانبية. يمكن للخطوة تسجيل الدخول كمستخدم آخر وفتح صفحة والنقر.",
     },
   },
-  access: { read: loggedIn, create: owner, update: owner, delete: owner },
+  access: { read: loggedIn, create: loggedIn, update: loggedIn, delete: loggedIn },
   fields: [
     {
       name: "title",
