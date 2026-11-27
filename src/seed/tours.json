@@ -1,13 +1,13 @@
 [
   {
-    "id": "replace",
+    "id": "projects",
     "title": {
-      "en": "Swap a photo on your site",
-      "ar": "بدّل صورة على موقعك"
+      "en": "Your projects in one place",
+      "ar": "مشاريعك في مكان واحد"
     },
     "summary": {
-      "en": "A new version of a photo goes live as soon as it is uploaded, and the history shows who changed what.",
-      "ar": "تُنشر النسخة الجديدة من الصورة فور رفعها، ويُظهر السجل من غيّر ماذا."
+      "en": "OmniSaaS reads your projects folder and shows each website's files, interface text, Gherkin tests and tours.",
+      "ar": "يقرأ OmniSaaS مجلد مشاريعك ويعرض ملفات كل موقع ونصوص واجهته واختبارات Gherkin وجولاته."
     },
     "steps": [
       {
@@ -24,8 +24,8 @@
           "ar": "اربط GitHub أولًا"
         },
         "body": {
-          "en": "OmniSaaS changes your sites through GitHub. Connect it once and approve the code it shows.",
-          "ar": "يغيّر OmniSaaS مواقعك عبر GitHub. اربطه مرة واحدة ووافق على الرمز الذي يظهر لك."
+          "en": "OmniSaaS works with your sites through GitHub. Connect it once and approve the code it shows.",
+          "ar": "يعمل OmniSaaS مع مواقعك عبر GitHub. اربطه مرة واحدة ووافق على الرمز الذي يظهر لك."
         }
       },
       {
@@ -40,40 +40,24 @@
           "ar": "كل موقع تملكه"
         },
         "body": {
-          "en": "Golden Sea and OmniSaaS are connected through their GitHub repositories.",
-          "ar": "Golden Sea وOmniSaaS مربوطان عبر مستودعيهما على GitHub."
+          "en": "Each website in your projects folder shows up here, linked to its GitHub repository.",
+          "ar": "يظهر هنا كل موقع في مجلد مشاريعك، مربوطًا بمستودعه على GitHub."
         }
       },
       {
         "target": {
           "text": {
-            "en": "Recently replaced",
-            "ar": "استُبدل مؤخرًا"
+            "en": "Scan projects folder",
+            "ar": "فحص مجلد المشاريع"
           }
         },
         "title": {
-          "en": "Who changed what",
-          "ar": "من غيّر ماذا"
+          "en": "Bring in what changed",
+          "ar": "أضف ما تغيّر"
         },
         "body": {
-          "en": "Every file you replace shows up here with who changed it. It goes live as soon as it's saved.",
-          "ar": "كل ملف تستبدله يظهر هنا مع من غيّره. يُنشر فور حفظه."
-        }
-      },
-      {
-        "target": {
-          "text": {
-            "en": "Replace a file",
-            "ar": "استبدال ملف"
-          }
-        },
-        "title": {
-          "en": "Your turn",
-          "ar": "دورك الآن"
-        },
-        "body": {
-          "en": "Pick a file on any site and upload the new version. A photo can only be replaced by a photo.",
-          "ar": "اختر ملفًا على أي موقع وارفع النسخة الجديدة. لا تُستبدل الصورة إلا بصورة."
+          "en": "Scan again whenever you add a project or edit its files, text or tests on this computer.",
+          "ar": "افحص مرة أخرى كلما أضفت مشروعًا أو عدّلت ملفاته أو نصوصه أو اختباراته على هذا الكمبيوتر."
         }
       }
     ]

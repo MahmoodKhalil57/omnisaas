@@ -1,16 +1,13 @@
 {
-  "tour_replace_title": "بدّل صورة على موقعك",
-  "tour_replace_summary": "تُنشر النسخة الجديدة من الصورة فور رفعها، ويُظهر السجل من غيّر ماذا.",
-  "tour_replace_1_title": "اربط GitHub أولًا",
-  "tour_replace_1_body": "يغيّر OmniSaaS مواقعك عبر GitHub. اربطه مرة واحدة ووافق على الرمز الذي يظهر لك.",
-  "tour_replace_1_target": "GitHub",
-  "tour_replace_2_title": "كل موقع تملكه",
-  "tour_replace_2_body": "Golden Sea وOmniSaaS مربوطان عبر مستودعيهما على GitHub.",
-  "tour_replace_2_target": "المشاريع",
-  "tour_replace_3_title": "من غيّر ماذا",
-  "tour_replace_3_body": "كل ملف تستبدله يظهر هنا مع من غيّره. يُنشر فور حفظه.",
-  "tour_replace_3_target": "استُبدل مؤخرًا",
-  "tour_replace_4_title": "دورك الآن",
-  "tour_replace_4_body": "اختر ملفًا على أي موقع وارفع النسخة الجديدة. لا تُستبدل الصورة إلا بصورة.",
-  "tour_replace_4_target": "استبدال ملف"
+  "tour_projects_title": "مشاريعك في مكان واحد",
+  "tour_projects_summary": "يقرأ OmniSaaS مجلد مشاريعك ويعرض ملفات كل موقع ونصوص واجهته واختبارات Gherkin وجولاته.",
+  "tour_projects_1_title": "اربط GitHub أولًا",
+  "tour_projects_1_body": "يعمل OmniSaaS مع مواقعك عبر GitHub. اربطه مرة واحدة ووافق على الرمز الذي يظهر لك.",
+  "tour_projects_1_target": "GitHub",
+  "tour_projects_2_title": "كل موقع تملكه",
+  "tour_projects_2_body": "يظهر هنا كل موقع في مجلد مشاريعك، مربوطًا بمستودعه على GitHub.",
+  "tour_projects_2_target": "المشاريع",
+  "tour_projects_3_title": "أضف ما تغيّر",
+  "tour_projects_3_body": "افحص مرة أخرى كلما أضفت مشروعًا أو عدّلت ملفاته أو نصوصه أو اختباراته على هذا الكمبيوتر.",
+  "tour_projects_3_target": "فحص مجلد المشاريع"
 }

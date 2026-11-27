@@ -4,7 +4,9 @@ import { findAll, refuse, reply, scalar } from "saastemlycrm-design-system/paylo
 export interface Home {
   projects: number;
   files: number;
-  replacements: number;
+  messages: number;
+  tests: number;
+  tours: number;
   folder: string;
 }
 
@@ -17,15 +19,15 @@ export const home: Endpoint = {
       string,
       unknown
     >;
-    const [projects, files, replacements] = await Promise.all([
-      findAll(req, "projects"),
-      findAll(req, "site-files"),
-      findAll(req, "changes"),
-    ]);
+    const [projects, files, messages, tests, tours] = await Promise.all(
+      ["projects", "site-files", "i18n-messages", "gherkin-tests", "gherkin-tours"].map((c) => findAll(req, c)),
+    );
     return reply({
-      projects: projects.length,
-      files: files.length,
-      replacements: replacements.length,
+      projects: projects!.length,
+      files: files!.length,
+      messages: messages!.length,
+      tests: tests!.length,
+      tours: tours!.length,
       folder: scalar(workspace.projectsFolder),
     } satisfies Home);
   },

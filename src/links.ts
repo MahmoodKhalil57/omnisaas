@@ -3,7 +3,9 @@ import { links } from "saastemlycrm-design-system/contracts";
 export const COLLECTIONS = [
   "projects",
   "site-files",
-  "changes",
+  "i18n-messages",
+  "gherkin-tests",
+  "gherkin-tours",
   "users",
   "notifications",
   "bookmarks",

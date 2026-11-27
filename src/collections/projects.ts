@@ -1,17 +1,9 @@
 import type { CollectionConfig, PayloadRequest } from "payload";
-import type { CollectionSettings } from "saastemlycrm-design-system/contracts";
-import { hostOf, uploadedBase64 } from "saastemlycrm-design-system/payload";
-import { replaceSiteFile } from "../actions/projects.ts";
-import { idOf, inLanguage, loggedIn, ruleError, scalar } from "./shared.ts";
+import { inLanguage, loggedIn, scalar } from "./shared.ts";
 
 type Row = Record<string, unknown>;
 
 const PROJECTS = { en: "Projects", ar: "المشاريع" };
-
-const kindOf = (mimeType: unknown) => {
-  const type = scalar(mimeType);
-  return type.startsWith("image/") ? "image" : type || "file";
-};
 
 export const Projects: CollectionConfig = {
   slug: "projects",
@@ -133,9 +125,6 @@ export const SiteFiles: CollectionConfig = {
     },
   },
   access: { read: loggedIn, create: () => false, update: () => false, delete: () => false },
-  custom: {
-    actions: [replaceSiteFile()],
-  } satisfies CollectionSettings,
   hooks: {
     afterRead: [
       ({ doc }: { doc: Row }) => {
@@ -182,168 +171,6 @@ export const SiteFiles: CollectionConfig = {
         position: "sidebar",
         date: { pickerAppearance: "dayAndTime" },
         description: { en: "When a new version last went live.", ar: "آخر مرة نُشرت فيها نسخة جديدة." },
-      },
-    },
-  ],
-};
-
-export const Changes: CollectionConfig = {
-  slug: "changes",
-  labels: { singular: { en: "Replacement", ar: "استبدال" }, plural: { en: "Replacements", ar: "الاستبدالات" } },
-  upload: true,
-  admin: {
-    useAsTitle: "title",
-    defaultColumns: ["title", "project", "note", "madeBy", "createdAt"],
-    group: PROJECTS,
-    description: {
-      en: "Every file replaced on a site. A new version goes live as soon as it is uploaded.",
-      ar: "كل ملف استُبدل على موقع. تُنشر النسخة الجديدة فور رفعها.",
-    },
-  },
-  defaultSort: "-createdAt",
-  access: { read: loggedIn, create: loggedIn, update: () => false, delete: () => false },
-  hooks: {
-    beforeChange: [
-      async ({ data, req, context }: { data: Row; req: PayloadRequest; context?: Row }) => {
-        if (context?.seed) return data;
-        const t = (text: { en: string; ar: string }) => inLanguage(req, text);
-        const target = idOf(data.replaces);
-        const file = target
-          ? ((await req.payload.findByID({
-              collection: "site-files",
-              id: target,
-              depth: 0,
-              disableErrors: true,
-            } as never)) as Row | null)
-          : null;
-        if (!file)
-          throw ruleError(t({ en: "Pick the site file to replace.", ar: "اختر ملف الموقع الذي تريد استبداله." }));
-        if (kindOf(data.mimeType) !== kindOf(file.mimeType))
-          throw ruleError(
-            t({
-              en: `${scalar(file.path)} is ${kindOf(file.mimeType) === "image" ? "an image" : "a " + scalar(file.mimeType) + " file"}, so its replacement must be one too.`,
-              ar: `${scalar(file.path)} ${kindOf(file.mimeType) === "image" ? "صورة" : "ملف " + scalar(file.mimeType)}، لذا يجب أن يكون بديله من النوع نفسه.`,
-            }),
-          );
-        const project = (await req.payload.findByID({
-          collection: "projects",
-          id: idOf(file.project) ?? "",
-          depth: 0,
-          disableErrors: true,
-        } as never)) as Row | null;
-        const name = scalar(project?.name);
-        if (!scalar(project?.folder))
-          throw ruleError(
-            t({
-              en: `Scan your projects folder first, so OmniSaaS knows where ${name} lives on this computer.`,
-              ar: `افحص مجلد مشاريعك أولًا، ليعرف OmniSaaS مكان ${name} على هذا الكمبيوتر.`,
-            }),
-          );
-        const host = hostOf(req);
-        const base64 = await uploadedBase64(req, "changes", scalar(data.filename));
-        if (!host || !base64)
-          throw ruleError(
-            t({ en: "Replacing a file works in the desktop app.", ar: "استبدال الملفات يعمل في تطبيق سطح المكتب." }),
-          );
-        const note = scalar(data.note);
-        const done = (await host("replace_file", {
-          folder: scalar(project?.folder),
-          path: scalar(file.path),
-          base64,
-          message: note ? `Replace ${scalar(file.path)}: ${note}` : `Replace ${scalar(file.path)}`,
-        }).catch((e: unknown) => {
-          throw ruleError(e instanceof Error ? e.message : String(e));
-        })) as { commit?: string } | undefined;
-        data.commit = scalar(done?.commit);
-        data.madeBy = req.user?.id;
-        data.project = idOf(file.project);
-        data.title = scalar(file.path);
-        return data;
-      },
-    ],
-    afterChange: [
-      async ({ doc, req, operation, context }: { doc: Row; req: PayloadRequest; operation: string; context?: Row }) => {
-        if (context?.seed || operation !== "create") return doc;
-        const at = scalar(doc.createdAt) || new Date().toISOString();
-        const file = idOf(doc.replaces);
-        const project = idOf(doc.project);
-        if (file)
-          await req.payload.update({
-            collection: "site-files",
-            id: file,
-            data: { liveUrl: scalar(doc.url), mimeType: doc.mimeType, filesize: doc.filesize, changedAt: at },
-          } as never);
-        if (project) {
-          await req.payload.update({ collection: "projects", id: project, data: { lastChangedAt: at } } as never);
-        }
-        return doc;
-      },
-    ],
-  },
-  fields: [
-    {
-      name: "replaces",
-      type: "upload",
-      relationTo: "site-files",
-      label: { en: "Replaces", ar: "يستبدل" },
-      required: true,
-      admin: {
-        allowCreate: false,
-        description: {
-          en: "The live file this new version takes the place of. It changes on the site as soon as you save.",
-          ar: "الملف المنشور الذي تحل محله هذه النسخة الجديدة. يتغيّر على الموقع فور الحفظ.",
-        },
-      },
-    },
-    {
-      name: "note",
-      type: "text",
-      label: { en: "What changed", ar: "ما الذي تغيّر" },
-      admin: {
-        description: { en: "A few words for the history.", ar: "كلمات قليلة للسجل." },
-        placeholder: { en: "e.g. Brighter login photo", ar: "مثال: صورة دخول أكثر إشراقًا" },
-      },
-    },
-    {
-      name: "title",
-      type: "text",
-      label: { en: "File", ar: "الملف" },
-      admin: { hidden: true, description: { en: "The path it replaced.", ar: "المسار الذي استبدله." } },
-    },
-    {
-      name: "project",
-      type: "relationship",
-      relationTo: "projects",
-      label: { en: "Project", ar: "المشروع" },
-      index: true,
-      admin: {
-        readOnly: true,
-        position: "sidebar",
-        description: { en: "Taken from the file it replaced.", ar: "مأخوذ من الملف الذي استبدله." },
-      },
-    },
-    {
-      name: "madeBy",
-      type: "relationship",
-      relationTo: "users",
-      label: { en: "Made by", ar: "بواسطة" },
-      admin: {
-        readOnly: true,
-        position: "sidebar",
-        description: { en: "Who uploaded the new version.", ar: "من رفع النسخة الجديدة." },
-      },
-    },
-    {
-      name: "commit",
-      type: "text",
-      label: { en: "Commit", ar: "الإيداع" },
-      admin: {
-        readOnly: true,
-        position: "sidebar",
-        description: {
-          en: "The commit that put this version in the project's repository.",
-          ar: "الإيداع الذي وضع هذه النسخة في مستودع المشروع.",
-        },
       },
     },
   ],

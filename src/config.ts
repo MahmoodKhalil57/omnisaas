@@ -1,6 +1,7 @@
 import { defineConfig } from "saastemlycrm-design-system/contracts";
 import { TODAY, words } from "./collections/shared.ts";
-import { Changes, Projects, SiteFiles } from "./collections/projects.ts";
+import { Projects, SiteFiles } from "./collections/projects.ts";
+import { GherkinTests, GherkinTours, I18nMessages } from "./collections/catalogs.ts";
 import { Users } from "./collections/users.ts";
 import { withLooks } from "./collections/looks.ts";
 import { shellCollections } from "./shell.ts";
@@ -9,7 +10,15 @@ import { homePage } from "./pages/home.ts";
 import { pages } from "./pages.ts";
 import { endpoints } from "./endpoints/index.ts";
 
-const collections = withLooks([Projects, SiteFiles, Changes, Users, ...shellCollections]);
+const collections = withLooks([
+  Projects,
+  SiteFiles,
+  I18nMessages,
+  GherkinTests,
+  GherkinTours,
+  Users,
+  ...shellCollections,
+]);
 
 const SETUP = words({ en: "Setup", ar: "التهيئة" });
 

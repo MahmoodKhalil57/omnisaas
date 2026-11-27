@@ -1,16 +1,13 @@
 {
-  "tour_replace_title": "Swap a photo on your site",
-  "tour_replace_summary": "A new version of a photo goes live as soon as it is uploaded, and the history shows who changed what.",
-  "tour_replace_1_title": "Connect GitHub first",
-  "tour_replace_1_body": "OmniSaaS changes your sites through GitHub. Connect it once and approve the code it shows.",
-  "tour_replace_1_target": "GitHub",
-  "tour_replace_2_title": "Every site you own",
-  "tour_replace_2_body": "Golden Sea and OmniSaaS are connected through their GitHub repositories.",
-  "tour_replace_2_target": "Projects",
-  "tour_replace_3_title": "Who changed what",
-  "tour_replace_3_body": "Every file you replace shows up here with who changed it. It goes live as soon as it's saved.",
-  "tour_replace_3_target": "Recently replaced",
-  "tour_replace_4_title": "Your turn",
-  "tour_replace_4_body": "Pick a file on any site and upload the new version. A photo can only be replaced by a photo.",
-  "tour_replace_4_target": "Replace a file"
+  "tour_projects_title": "Your projects in one place",
+  "tour_projects_summary": "OmniSaaS reads your projects folder and shows each website's files, interface text, Gherkin tests and tours.",
+  "tour_projects_1_title": "Connect GitHub first",
+  "tour_projects_1_body": "OmniSaaS works with your sites through GitHub. Connect it once and approve the code it shows.",
+  "tour_projects_1_target": "GitHub",
+  "tour_projects_2_title": "Every site you own",
+  "tour_projects_2_body": "Each website in your projects folder shows up here, linked to its GitHub repository.",
+  "tour_projects_2_target": "Projects",
+  "tour_projects_3_title": "Bring in what changed",
+  "tour_projects_3_body": "Scan again whenever you add a project or edit its files, text or tests on this computer.",
+  "tour_projects_3_target": "Scan projects folder"
 }

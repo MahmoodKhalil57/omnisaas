@@ -1,26 +1,20 @@
 [
   {
-    "id": "replacing",
-    "topic": {
-      "en": "How to replace a file",
-      "ar": "كيف تستبدل ملفًا"
-    },
-    "keywords": "replace, photo, image, upload, swap, go live",
+    "id": "scanning",
+    "topic": { "en": "How scanning works", "ar": "كيف يعمل الفحص" },
+    "keywords": "scan, projects folder, import, refresh",
     "text": {
-      "en": "Open Replace a file, pick the site file you want to swap, and upload the new version. It goes live as soon as you save, and the old version stays in the project's GitHub history. A photo can only be replaced by a photo.",
-      "ar": "افتح استبدال ملف، واختر ملف الموقع الذي تريد تبديله، وارفع النسخة الجديدة. تُنشر فور الحفظ، وتبقى النسخة القديمة في سجل المشروع على GitHub. لا تُستبدل الصورة إلا بصورة."
+      "en": "Set your projects folder once, then press Scan projects folder. Each subfolder that is a GitHub repository becomes a project, with its public files, its interface text in English and Arabic, and its Gherkin tests and tours. Scan again to pick up anything that changed.",
+      "ar": "حدّد مجلد مشاريعك مرة واحدة، ثم اضغط فحص مجلد المشاريع. يصبح كل مجلد فرعي هو مستودع على GitHub مشروعًا، مع ملفاته العامة ونصوص واجهته بالإنجليزية والعربية واختبارات Gherkin وجولاته. افحص مرة أخرى لإضافة أي تغيير."
     }
   },
   {
     "id": "connecting",
-    "topic": {
-      "en": "How to connect a project",
-      "ar": "كيف تربط مشروعًا"
-    },
+    "topic": { "en": "How to connect a project", "ar": "كيف تربط مشروعًا" },
     "keywords": "connect, project, website, repository, github",
     "text": {
-      "en": "An owner opens Connect a project and gives the website a name, its GitHub repository as owner/name, and the address people visit. Editors can replace files but can't connect projects.",
-      "ar": "يفتح المالك ربط مشروع ويعطي الموقع اسمًا، ومستودعه على GitHub بالشكل owner/name، والعنوان الذي يزوره الناس. يستطيع المحررون استبدال الملفات لكن لا يستطيعون ربط المشاريع."
+      "en": "Open Connect a project and give the website a name, its GitHub repository as owner/name, and the address people visit. Scanning your projects folder connects them for you.",
+      "ar": "افتح ربط مشروع وأعطِ الموقع اسمًا، ومستودعه على GitHub بالشكل owner/name، والعنوان الذي يزوره الناس. فحص مجلد مشاريعك يربطها لك تلقائيًا."
     }
   }
 ]

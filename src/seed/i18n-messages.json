@@ -1,0 +1,138 @@
+[
+  {
+    "id": "omnisaas--messages--action_projects_folder",
+    "project": "omnisaas",
+    "catalog": "messages",
+    "key": "action_projects_folder",
+    "en": "Projects folder",
+    "ar": "مجلد المشاريع"
+  },
+  {
+    "id": "omnisaas--messages--action_scan_folder",
+    "project": "omnisaas",
+    "catalog": "messages",
+    "key": "action_scan_folder",
+    "en": "Scan projects folder",
+    "ar": "فحص مجلد المشاريع"
+  },
+  {
+    "id": "omnisaas--messages--home_eyebrow",
+    "project": "omnisaas",
+    "catalog": "messages",
+    "key": "home_eyebrow",
+    "en": "OmniSaaS",
+    "ar": "OmniSaaS"
+  },
+  {
+    "id": "omnisaas--messages--home_heading",
+    "project": "omnisaas",
+    "catalog": "messages",
+    "key": "home_heading",
+    "en": "Your websites",
+    "ar": "مواقعك"
+  },
+  {
+    "id": "omnisaas--messages--home_subtitle",
+    "project": "omnisaas",
+    "catalog": "messages",
+    "key": "home_subtitle",
+    "en": "{projects, plural, one {# project} other {# projects}}, {files, plural, one {# site file} other {# site files}}, {messages, plural, one {# message} other {# messages}} and {tests, plural, one {# Gherkin test} other {# Gherkin tests}}.",
+    "ar": "{projects, plural, one {مشروع واحد} other {# مشاريع}}، و{files, plural, one {ملف موقع واحد} other {# ملفات موقع}}، و{messages, plural, one {رسالة واحدة} other {# رسالة}}، و{tests, plural, one {اختبار Gherkin واحد} other {# اختبار Gherkin}}."
+  },
+  {
+    "id": "omnisaas--messages--home_subtitle_no_folder",
+    "project": "omnisaas",
+    "catalog": "messages",
+    "key": "home_subtitle_no_folder",
+    "en": "Set your projects folder, then scan it to bring your websites in.",
+    "ar": "حدّد مجلد مشاريعك، ثم افحصه لإضافة مواقعك."
+  },
+  {
+    "id": "omnisaas--messages-tours--tour_projects_1_body",
+    "project": "omnisaas",
+    "catalog": "messages/tours",
+    "key": "tour_projects_1_body",
+    "en": "OmniSaaS works with your sites through GitHub. Connect it once and approve the code it shows.",
+    "ar": "يعمل OmniSaaS مع مواقعك عبر GitHub. اربطه مرة واحدة ووافق على الرمز الذي يظهر لك."
+  },
+  {
+    "id": "omnisaas--messages-tours--tour_projects_1_target",
+    "project": "omnisaas",
+    "catalog": "messages/tours",
+    "key": "tour_projects_1_target",
+    "en": "GitHub",
+    "ar": "GitHub"
+  },
+  {
+    "id": "omnisaas--messages-tours--tour_projects_1_title",
+    "project": "omnisaas",
+    "catalog": "messages/tours",
+    "key": "tour_projects_1_title",
+    "en": "Connect GitHub first",
+    "ar": "اربط GitHub أولًا"
+  },
+  {
+    "id": "omnisaas--messages-tours--tour_projects_2_body",
+    "project": "omnisaas",
+    "catalog": "messages/tours",
+    "key": "tour_projects_2_body",
+    "en": "Each website in your projects folder shows up here, linked to its GitHub repository.",
+    "ar": "يظهر هنا كل موقع في مجلد مشاريعك، مربوطًا بمستودعه على GitHub."
+  },
+  {
+    "id": "omnisaas--messages-tours--tour_projects_2_target",
+    "project": "omnisaas",
+    "catalog": "messages/tours",
+    "key": "tour_projects_2_target",
+    "en": "Projects",
+    "ar": "المشاريع"
+  },
+  {
+    "id": "omnisaas--messages-tours--tour_projects_2_title",
+    "project": "omnisaas",
+    "catalog": "messages/tours",
+    "key": "tour_projects_2_title",
+    "en": "Every site you own",
+    "ar": "كل موقع تملكه"
+  },
+  {
+    "id": "omnisaas--messages-tours--tour_projects_3_body",
+    "project": "omnisaas",
+    "catalog": "messages/tours",
+    "key": "tour_projects_3_body",
+    "en": "Scan again whenever you add a project or edit its files, text or tests on this computer.",
+    "ar": "افحص مرة أخرى كلما أضفت مشروعًا أو عدّلت ملفاته أو نصوصه أو اختباراته على هذا الكمبيوتر."
+  },
+  {
+    "id": "omnisaas--messages-tours--tour_projects_3_target",
+    "project": "omnisaas",
+    "catalog": "messages/tours",
+    "key": "tour_projects_3_target",
+    "en": "Scan projects folder",
+    "ar": "فحص مجلد المشاريع"
+  },
+  {
+    "id": "omnisaas--messages-tours--tour_projects_3_title",
+    "project": "omnisaas",
+    "catalog": "messages/tours",
+    "key": "tour_projects_3_title",
+    "en": "Bring in what changed",
+    "ar": "أضف ما تغيّر"
+  },
+  {
+    "id": "omnisaas--messages-tours--tour_projects_summary",
+    "project": "omnisaas",
+    "catalog": "messages/tours",
+    "key": "tour_projects_summary",
+    "en": "OmniSaaS reads your projects folder and shows each website's files, interface text, Gherkin tests and tours.",
+    "ar": "يقرأ OmniSaaS مجلد مشاريعك ويعرض ملفات كل موقع ونصوص واجهته واختبارات Gherkin وجولاته."
+  },
+  {
+    "id": "omnisaas--messages-tours--tour_projects_title",
+    "project": "omnisaas",
+    "catalog": "messages/tours",
+    "key": "tour_projects_title",
+    "en": "Your projects in one place",
+    "ar": "مشاريعك في مكان واحد"
+  }
+]

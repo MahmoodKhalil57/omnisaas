@@ -1,29 +1,17 @@
 import { Given, Then, When, type BusinessWorld } from "test-runner/steps";
 import { expect } from "vite-plus/test";
 import type { LocalProject } from "../../src/endpoints/scan.ts";
+import { find, projectNamed } from "./projects.ts";
 
-type Row = Record<string, unknown>;
+const disks = new WeakMap<BusinessWorld, Map<string, LocalProject[]>>();
 
-interface Computer {
-  folders: Map<string, LocalProject[]>;
-  commits: { folder: string; path: string; message: string }[];
-  pushFails?: string;
-}
-
-const computers = new WeakMap<BusinessWorld, Computer>();
-
-const computer = (world: BusinessWorld): Computer => {
-  let found = computers.get(world);
+const disk = (world: BusinessWorld) => {
+  let found = disks.get(world);
   if (!found) {
-    const made: Computer = { folders: new Map(), commits: [] };
-    computers.set(world, made);
+    const made = new Map<string, LocalProject[]>();
+    disks.set(world, made);
     world.backend.host = async (command, args = {}) => {
-      if (command === "scan_projects") return made.folders.get(String(args.folder)) ?? [];
-      if (command === "replace_file") {
-        if (made.pushFails) throw new Error(made.pushFails);
-        made.commits.push({ folder: String(args.folder), path: String(args.path), message: String(args.message) });
-        return { commit: `c${made.commits.length}` };
-      }
+      if (command === "scan_projects") return made.get(String(args.folder)) ?? [];
       throw new Error(`No host command ${command}.`);
     };
     found = made;
@@ -32,8 +20,14 @@ const computer = (world: BusinessWorld): Computer => {
 };
 
 const hold = (world: BusinessWorld, folder: string, project: LocalProject) => {
-  const map = computer(world).folders;
+  const map = disk(world);
   map.set(folder, [...(map.get(folder) ?? []), project]);
+};
+
+const localProject = (world: BusinessWorld, name: string) => {
+  const found = [...disk(world).values()].flat().find((p) => p.name === name);
+  if (!found) throw new Error(`No folder called "${name}" was set up.`);
+  return found;
 };
 
 const sizes = (list: string) =>
@@ -42,18 +36,6 @@ const sizes = (list: string) =>
     .map((p) => p.trim())
     .filter(Boolean)
     .map((path, i) => ({ path, size: 100 + i }));
-
-Given("OmniSaaS runs on my computer", (world: BusinessWorld) => {
-  computer(world);
-});
-
-Given("OmniSaaS can't reach this computer", (world: BusinessWorld) => {
-  world.backend.host = undefined;
-});
-
-Given("pushing to GitHub fails with {string}", (world: BusinessWorld, message: string) => {
-  computer(world).pushFails = message;
-});
 
 Given("my projects folder is {string}", async (world: BusinessWorld, folder: string) => {
   await world.backend.engine.updateGlobal({
@@ -66,15 +48,20 @@ Given("my projects folder is {string}", async (world: BusinessWorld, folder: str
 Given(
   "{string} holds {string} from {string} with the files {string}",
   (world: BusinessWorld, folder: string, name: string, remote: string, files: string) =>
-    hold(world, folder, { folder: `${folder}\\${name}`, name, remote, branch: "main", files: sizes(files) }),
+    hold(world, folder, { folder: `${folder}\\${name}`, name, remote, branch: "main", files: sizes(files), texts: [] }),
 );
 
 Given("{string} holds {string} with no GitHub remote", (world: BusinessWorld, folder: string, name: string) =>
-  hold(world, folder, { folder: `${folder}\\${name}`, name, remote: null, branch: null, files: [] }),
+  hold(world, folder, { folder: `${folder}\\${name}`, name, remote: null, branch: null, files: [], texts: [] }),
 );
 
+Given("the folder {string} has {string} reading:", (world: BusinessWorld, name: string, path: string, text: string) => {
+  const project = localProject(world, name);
+  project.texts = [...(project.texts ?? []), { path, text: String(text) }];
+});
+
 When("I scan my projects folder", (world: BusinessWorld) => {
-  computer(world);
+  disk(world);
   return world.send("POST", "/scan-projects");
 });
 
@@ -85,24 +72,26 @@ Then("I am told this needs the desktop app", (world: BusinessWorld) => {
   expect(world.message()).toBe("Scanning a folder works in the desktop app.");
 });
 
+Then("{string} no longer has the file {string}", async (world: BusinessWorld, projectName: string, path: string) => {
+  const project = await projectNamed(world, projectName);
+  expect(await find(world, "site-files", { project: { equals: project.id }, path: { equals: path } })).toEqual([]);
+});
+
 Then(
-  "{string} was committed to {string} as {string}",
-  (world: BusinessWorld, path: string, folder: string, message: string) => {
-    expect(computer(world).commits).toContainEqual({ folder, path, message });
+  "{string} has the message {string} reading {string} in English and {string} in Arabic",
+  async (world: BusinessWorld, projectName: string, key: string, en: string, ar: string) => {
+    const project = await projectNamed(world, projectName);
+    const [row] = await find(world, "i18n-messages", { project: { equals: project.id }, key: { equals: key } });
+    expect(row && { en: row.en, ar: row.ar }).toEqual({ en, ar });
   },
 );
 
-Then("{string} no longer has the file {string}", async (world: BusinessWorld, projectName: string, path: string) => {
-  const engine = world.backend.engine;
-  const [project] = (
-    (await engine.find({ collection: "projects", where: { name: { equals: projectName } }, depth: 0 } as never)) as {
-      docs: Row[];
-    }
-  ).docs;
-  const found = (await engine.find({
-    collection: "site-files",
-    where: { project: { equals: project!.id }, path: { equals: path } },
-    depth: 0,
-  } as never)) as { docs: Row[] };
-  expect(found.docs).toEqual([]);
-});
+Then(
+  "{string} has the {word} {string} with {int} scenario(s)",
+  async (world: BusinessWorld, projectName: string, kind: string, feature: string, scenarios: number) => {
+    const project = await projectNamed(world, projectName);
+    const collection = kind === "tour" ? "gherkin-tours" : "gherkin-tests";
+    const [row] = await find(world, collection, { project: { equals: project.id }, feature: { equals: feature } });
+    expect(row?.scenarios).toBe(scenarios);
+  },
+);

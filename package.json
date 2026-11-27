@@ -34,9 +34,9 @@
     "postinstall": "node -e \"try{require('../../link-siblings.cjs')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}\""
   },
   "dependencies": {
-    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.2.1",
-    "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.3.1",
-    "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.2.1",
+    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.2.2",
+    "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.3.2",
+    "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.2.2",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -47,7 +47,7 @@
     "@vitest/coverage-v8": "5.1.0",
     "payload": "3.94.0",
     "playwright": "^1.65.1",
-    "test-runner": "git+https://github.com/MahmoodKhalil57/test-runner.git#v1.2.0",
+    "test-runner": "git+https://github.com/MahmoodKhalil57/test-runner.git#v1.2.1",
     "typescript": "~7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
     "vite-plus": "1.7.0"

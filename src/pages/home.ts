@@ -40,19 +40,5 @@ export const homePage = widgets({
         hide: ["export", "around", "select"],
       },
     },
-    {
-      title: words({ en: "Recently replaced", ar: "استُبدل مؤخرًا" }),
-      subhead: words({ en: "Files that changed on your sites.", ar: "ملفات تغيّرت على مواقعك." }),
-      size: "full",
-      rows: 6,
-      collection: {
-        collection: "changes",
-        key: "recent",
-        layout: "list",
-        columns: ["title", "project", "note", "madeBy", "createdAt"],
-        sort: "-createdAt",
-        hide: ["export", "around", "select"],
-      },
-    },
   ],
 });

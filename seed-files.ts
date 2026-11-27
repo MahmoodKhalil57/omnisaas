@@ -1,31 +1,56 @@
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { featureRows, messageRows, type Text } from "./src/collections/catalogs.ts";
 import { siteFile } from "./src/collections/files.ts";
 
 const here = import.meta.dirname;
-const projects = JSON.parse(readFileSync(path.join(here, "src/seed/projects.json"), "utf8")) as {
-  id: string;
-  siteUrl: string;
-}[];
-const folders: Record<string, string> = {
-  goldensea: path.join(here, "../goldensea/public"),
-  omnisaas: path.join(here, "public"),
+const seed = (name: string) => path.join(here, "src/seed", name);
+const projects = JSON.parse(readFileSync(seed("projects.json"), "utf8")) as { id: string; siteUrl: string }[];
+const roots: Record<string, string> = {
+  goldensea: path.join(here, "../goldensea"),
+  omnisaas: here,
 };
 const walk = (dir: string): string[] =>
-  readdirSync(dir)
-    .sort()
-    .flatMap((name) => {
-      const p = path.join(dir, name);
-      return statSync(p).isDirectory() ? walk(p) : [p];
-    });
+  existsSync(dir)
+    ? readdirSync(dir)
+        .sort()
+        .flatMap((name) => {
+          const p = path.join(dir, name);
+          return statSync(p).isDirectory() ? (name === "node_modules" ? [] : walk(p)) : [p];
+        })
+    : [];
+const rel = (root: string, file: string) => path.relative(root, file).split(path.sep).join("/");
+
+const rootOf = (id: string) => {
+  const root = roots[id];
+  if (!root) throw new Error(`seed-files.ts doesn't know where ${id} lives.`);
+  return root;
+};
 
 const files = projects.flatMap((project) => {
-  const root = folders[project.id];
-  if (!root) throw new Error(`seed-files.ts doesn't know where ${project.id}'s public folder is.`);
-  return walk(root).map((file) =>
-    siteFile(project, `public/${path.relative(root, file).split(path.sep).join("/")}`, statSync(file).size),
-  );
+  const root = rootOf(project.id);
+  return walk(path.join(root, "public")).map((file) => siteFile(project, rel(root, file), statSync(file).size));
 });
 
-writeFileSync(path.join(here, "src/seed/site-files.json"), JSON.stringify(files, null, 2) + "\n");
-console.log(`Wrote ${files.length} site files for ${projects.map((p) => p.id).join(", ")}.`);
+const textsOf = (root: string): Text[] => [
+  ...walk(path.join(root, "messages"))
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => ({ path: rel(root, f), text: readFileSync(f, "utf8") })),
+  ...walk(path.join(root, "features"))
+    .filter((f) => f.endsWith(".feature"))
+    .map((f) => ({ path: rel(root, f), text: readFileSync(f, "utf8") })),
+];
+
+const messages = projects.filter((p) => p.id === "omnisaas").flatMap((p) => messageRows(p.id, textsOf(rootOf(p.id))));
+const tests = projects.flatMap((p) => featureRows(p.id, textsOf(rootOf(p.id)), false));
+const tours = projects.flatMap((p) => featureRows(p.id, textsOf(rootOf(p.id)), true));
+
+const write = (name: string, rows: unknown[]) => writeFileSync(seed(name), JSON.stringify(rows, null, 2) + "\n");
+write("site-files.json", files);
+write("i18n-messages.json", messages);
+write("gherkin-tests.json", tests);
+write("gherkin-tours.json", tours);
+if (existsSync(seed("changes.json"))) rmSync(seed("changes.json"));
+console.log(
+  `Wrote ${files.length} site files, ${messages.length} messages, ${tests.length} Gherkin tests and ${tours.length} tours.`,
+);
