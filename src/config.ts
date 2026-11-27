@@ -7,7 +7,7 @@ import { shellCollections } from "./shell.ts";
 import { globals } from "./globals/index.ts";
 import { homePage } from "./pages/home.ts";
 import { pages } from "./pages.ts";
-import { endpoints } from "./endpoints/scan.ts";
+import { endpoints } from "./endpoints/index.ts";
 
 const collections = withLooks([Projects, SiteFiles, Changes, Users, ...shellCollections]);
 

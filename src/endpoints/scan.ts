@@ -1,8 +1,7 @@
 import type { Endpoint, PayloadRequest } from "payload";
-import { findAll, refuse, reply } from "saastemlycrm-design-system/payload";
+import { findAll, hostOf, refuse, reply } from "saastemlycrm-design-system/payload";
 import { inLanguage, scalar } from "../collections/shared.ts";
-import { pagesUrl, repoOf, siteFile, slug } from "../files.ts";
-import { hostOf } from "../host.ts";
+import { pagesUrl, repoOf, siteFile, slug } from "../collections/files.ts";
 
 type Row = Record<string, unknown>;
 
@@ -23,7 +22,7 @@ const freeId = (taken: Set<string>, base: string) => {
   return id;
 };
 
-const scanProjects: Endpoint = {
+export const scanProjects: Endpoint = {
   path: "/scan-projects",
   method: "post",
   handler: async (req) => {
@@ -126,5 +125,3 @@ const scanProjects: Endpoint = {
     return reply({ message: summary + note });
   },
 };
-
-export const endpoints: Endpoint[] = [scanProjects];

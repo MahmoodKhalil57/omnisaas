@@ -1,8 +1,8 @@
 import type { CollectionConfig, PayloadRequest } from "payload";
 import type { CollectionSettings } from "saastemlycrm-design-system/contracts";
-import { hostOf, uploadedBase64 } from "../host.ts";
-import { idOf, inLanguage, loggedIn, ruleError, scalar, words } from "./shared.ts";
-import * as link from "../links.ts";
+import { hostOf, uploadedBase64 } from "saastemlycrm-design-system/payload";
+import { replaceSiteFile } from "../actions/projects.ts";
+import { idOf, inLanguage, loggedIn, ruleError, scalar } from "./shared.ts";
 
 type Row = Record<string, unknown>;
 
@@ -134,13 +134,7 @@ export const SiteFiles: CollectionConfig = {
   },
   access: { read: loggedIn, create: () => false, update: () => false, delete: () => false },
   custom: {
-    actions: [
-      {
-        label: words({ en: "Replace", ar: "استبدال" }),
-        icon: "upload",
-        href: link.create("changes"),
-      },
-    ],
+    actions: [replaceSiteFile()],
   } satisfies CollectionSettings,
   hooks: {
     afterRead: [

@@ -1,5 +1,13 @@
 /* eslint-disable */
 /** @typedef {import('../runtime.js').LocalizedString} LocalizedString */
+/** @typedef {{}} Action_Projects_FolderInputs */
+/** @typedef {{}} Action_ReplaceInputs */
+/** @typedef {{}} Action_Replace_FileInputs */
+/** @typedef {{}} Action_Scan_FolderInputs */
+/** @typedef {{}} Home_EyebrowInputs */
+/** @typedef {{}} Home_HeadingInputs */
+/** @typedef {{ projects: NonNullable<unknown>, files: NonNullable<unknown> }} Home_SubtitleInputs */
+/** @typedef {{}} Home_Subtitle_No_FolderInputs */
 /** @typedef {{}} Tour_Replace_1_BodyInputs */
 /** @typedef {{}} Tour_Replace_1_TargetInputs */
 /** @typedef {{}} Tour_Replace_1_TitleInputs */
@@ -14,7 +22,45 @@
 /** @typedef {{}} Tour_Replace_4_TitleInputs */
 /** @typedef {{}} Tour_Replace_SummaryInputs */
 /** @typedef {{}} Tour_Replace_TitleInputs */
+import * as __paraglideRegistry from "../registry.js"
 
+
+export const action_projects_folder = /** @type {(inputs: Action_Projects_FolderInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`مجلد المشاريع`)
+};
+
+export const action_replace = /** @type {(inputs: Action_ReplaceInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`استبدال`)
+};
+
+export const action_replace_file = /** @type {(inputs: Action_Replace_FileInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`استبدال ملف`)
+};
+
+export const action_scan_folder = /** @type {(inputs: Action_Scan_FolderInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`فحص مجلد المشاريع`)
+};
+
+export const home_eyebrow = /** @type {(inputs: Home_EyebrowInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`OmniSaaS`)
+};
+
+export const home_heading = /** @type {(inputs: Home_HeadingInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`مواقعك`)
+};
+
+export const home_subtitle = /** @type {(inputs: Home_SubtitleInputs) => LocalizedString} */ (i) => {
+	const projectsPlural = __paraglideRegistry.plural("ar", i?.projects, {}, true);
+	const filesPlural = __paraglideRegistry.plural("ar", i?.files, {}, true);
+	if (projectsPlural === "one" && filesPlural === "one") return /** @type {LocalizedString} */ (`مشروع واحد وملف موقع واحد. تُنشر النسخة الجديدة فور رفعها.`);
+	if (projectsPlural === "one") return /** @type {LocalizedString} */ (`مشروع واحد و${__paraglideRegistry.icuPound("ar", i?.files, {})} ملفات موقع. تُنشر النسخة الجديدة فور رفعها.`);
+	if (filesPlural === "one") return /** @type {LocalizedString} */ (`${__paraglideRegistry.icuPound("ar", i?.projects, {})} مشاريع وملف موقع واحد. تُنشر النسخة الجديدة فور رفعها.`);
+	return /** @type {LocalizedString} */ (`${__paraglideRegistry.icuPound("ar", i?.projects, {})} مشاريع و${__paraglideRegistry.icuPound("ar", i?.files, {})} ملفات موقع. تُنشر النسخة الجديدة فور رفعها.`)
+};
+
+export const home_subtitle_no_folder = /** @type {(inputs: Home_Subtitle_No_FolderInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`حدّد مجلد مشاريعك، ثم افحصه لإضافة مواقعك.`)
+};
 
 export const tour_replace_1_body = /** @type {(inputs: Tour_Replace_1_BodyInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`يغيّر OmniSaaS مواقعك عبر GitHub. اربطه مرة واحدة ووافق على الرمز الذي يظهر لك.`)

@@ -1,1 +1,10 @@
-{}
+{
+  "home_eyebrow": "OmniSaaS",
+  "home_heading": "مواقعك",
+  "home_subtitle": "{projects, plural, one {مشروع واحد} other {# مشاريع}} و{files, plural, one {ملف موقع واحد} other {# ملفات موقع}}. تُنشر النسخة الجديدة فور رفعها.",
+  "home_subtitle_no_folder": "حدّد مجلد مشاريعك، ثم افحصه لإضافة مواقعك.",
+  "action_replace_file": "استبدال ملف",
+  "action_scan_folder": "فحص مجلد المشاريع",
+  "action_projects_folder": "مجلد المشاريع",
+  "action_replace": "استبدال"
+}

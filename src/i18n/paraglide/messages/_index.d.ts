@@ -2,6 +2,65 @@ type __ParaglideMessageMetadata<Inputs, Options, Markup extends import("../runti
 /**
 * | output |
 * | --- |
+* | "Projects folder" |
+*
+*/
+export const action_projects_folder: ((inputs?: Action_Projects_FolderInputs, options?: { locale?: "en" | "ar" }) => LocalizedString) & __ParaglideMessageMetadata<Action_Projects_FolderInputs, { locale?: "en" | "ar" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Replace" |
+*
+*/
+export const action_replace: ((inputs?: Action_ReplaceInputs, options?: { locale?: "en" | "ar" }) => LocalizedString) & __ParaglideMessageMetadata<Action_ReplaceInputs, { locale?: "en" | "ar" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Replace a file" |
+*
+*/
+export const action_replace_file: ((inputs?: Action_Replace_FileInputs, options?: { locale?: "en" | "ar" }) => LocalizedString) & __ParaglideMessageMetadata<Action_Replace_FileInputs, { locale?: "en" | "ar" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Scan projects folder" |
+*
+*/
+export const action_scan_folder: ((inputs?: Action_Scan_FolderInputs, options?: { locale?: "en" | "ar" }) => LocalizedString) & __ParaglideMessageMetadata<Action_Scan_FolderInputs, { locale?: "en" | "ar" }, {}>;
+/**
+* | output |
+* | --- |
+* | "OmniSaaS" |
+*
+*/
+export const home_eyebrow: ((inputs?: Home_EyebrowInputs, options?: { locale?: "en" | "ar" }) => LocalizedString) & __ParaglideMessageMetadata<Home_EyebrowInputs, { locale?: "en" | "ar" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Your websites" |
+*
+*/
+export const home_heading: ((inputs?: Home_HeadingInputs, options?: { locale?: "en" | "ar" }) => LocalizedString) & __ParaglideMessageMetadata<Home_HeadingInputs, { locale?: "en" | "ar" }, {}>;
+/**
+* | projectsPlural | filesPlural | output |
+* | --- | --- | --- |
+* | "one" | "one" | "{projects} project and {files} site file. A new version goes live as soon as you upload it." |
+* | * | "one" | "{projects} projects and {files} site file. A new version goes live as soon as you upload it." |
+* | "one" | * | "{projects} project and {files} site files. A new version goes live as soon as you upload it." |
+* | * | * | "{projects} projects and {files} site files. A new version goes live as soon as you upload it." |
+*
+*/
+export const home_subtitle: ((inputs: Home_SubtitleInputs, options?: { locale?: "en" | "ar" }) => LocalizedString) & __ParaglideMessageMetadata<Home_SubtitleInputs, { locale?: "en" | "ar" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Set your projects folder, then scan it to bring your websites in." |
+*
+*/
+export const home_subtitle_no_folder: ((inputs?: Home_Subtitle_No_FolderInputs, options?: { locale?: "en" | "ar" }) => LocalizedString) & __ParaglideMessageMetadata<Home_Subtitle_No_FolderInputs, { locale?: "en" | "ar" }, {}>;
+/**
+* | output |
+* | --- |
 * | "OmniSaaS changes your sites through GitHub. Connect it once and approve the code it shows." |
 *
 */
@@ -98,6 +157,14 @@ export const tour_replace_summary: ((inputs?: Tour_Replace_SummaryInputs, option
 */
 export const tour_replace_title: ((inputs?: Tour_Replace_TitleInputs, options?: { locale?: "en" | "ar" }) => LocalizedString) & __ParaglideMessageMetadata<Tour_Replace_TitleInputs, { locale?: "en" | "ar" }, {}>;
 export type LocalizedString = import("../runtime.js").LocalizedString;
+export type Action_Projects_FolderInputs = {};
+export type Action_ReplaceInputs = {};
+export type Action_Replace_FileInputs = {};
+export type Action_Scan_FolderInputs = {};
+export type Home_EyebrowInputs = {};
+export type Home_HeadingInputs = {};
+export type Home_SubtitleInputs = { projects: NonNullable<unknown>, files: NonNullable<unknown> };
+export type Home_Subtitle_No_FolderInputs = {};
 export type Tour_Replace_1_BodyInputs = {};
 export type Tour_Replace_1_TargetInputs = {};
 export type Tour_Replace_1_TitleInputs = {};

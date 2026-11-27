@@ -1,1 +1,10 @@
-{}
+{
+  "home_eyebrow": "OmniSaaS",
+  "home_heading": "Your websites",
+  "home_subtitle": "{projects, plural, one {# project} other {# projects}} and {files, plural, one {# site file} other {# site files}}. A new version goes live as soon as you upload it.",
+  "home_subtitle_no_folder": "Set your projects folder, then scan it to bring your websites in.",
+  "action_replace_file": "Replace a file",
+  "action_scan_folder": "Scan projects folder",
+  "action_projects_folder": "Projects folder",
+  "action_replace": "Replace"
+}

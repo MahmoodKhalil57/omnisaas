@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { siteFile } from "./src/files.ts";
+import { siteFile } from "./src/collections/files.ts";
 
 const here = import.meta.dirname;
 const projects = JSON.parse(readFileSync(path.join(here, "src/seed/projects.json"), "utf8")) as {
