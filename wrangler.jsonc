@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "omnisaas",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-11-24",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "omnisaas",
+      "migrations_dir": "../../runners/cf-runner/migrations",
+    },
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "omnisaas-files" }],
+  "observability": { "enabled": true, "traces": { "enabled": true } },
+}
