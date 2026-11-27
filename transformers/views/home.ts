@@ -1,7 +1,7 @@
 import { view, type ViewHeader } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
-import { homeActions } from "../../actions/projects.ts";
-import { m } from "../../i18n/paraglide/messages.js";
+import { homeActions } from "../../payloadcms-config/actions/projects.ts";
+import { m } from "../../payloadcms-config/i18n/paraglide/messages.js";
 import { home } from "../../validators/home.ts";
 
 export const homeHeaderView = home.pipe(

@@ -1,9 +1,9 @@
 import type { Endpoint, PayloadRequest } from "payload";
 import { findAll, hostOf, refuse, reply } from "saastemlycrm-design-system/payload";
 import { inLanguage, scalar } from "../collections/shared.ts";
-import { pagesUrl, repoFromRemote, siteFile, slug } from "../transformers/files.ts";
-import { featureRows, messageRows } from "../transformers/catalogs.ts";
-import { localProjects } from "../validators/scan.ts";
+import { pagesUrl, repoFromRemote, siteFile, slug } from "../../transformers/files.ts";
+import { featureRows, messageRows } from "../../transformers/catalogs.ts";
+import { localProjects } from "../../validators/scan.ts";
 
 type Row = Record<string, unknown>;
 

@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { field, transform } from "saastemlycrm-design-system/payload";
-import * as validators from "../validators/projects.ts";
+import * as validators from "../../validators/projects.ts";
 import { loggedIn } from "./shared.ts";
 
 type Row = Record<string, unknown>;

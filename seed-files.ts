@@ -1,11 +1,11 @@
 import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { featureRows, messageRows } from "./src/transformers/catalogs.ts";
-import { siteFile } from "./src/transformers/files.ts";
-import type { Text } from "./src/validators/scan.ts";
+import { featureRows, messageRows } from "./transformers/catalogs.ts";
+import { siteFile } from "./transformers/files.ts";
+import type { Text } from "./validators/scan.ts";
 
 const here = import.meta.dirname;
-const seed = (name: string) => path.join(here, "src/seed", name);
+const seed = (name: string) => path.join(here, "mock-seed", name);
 const projects = JSON.parse(readFileSync(seed("projects.json"), "utf8")) as { id: string; siteUrl: string }[];
 const roots: Record<string, string> = {
   goldensea: path.join(here, "../goldensea"),

@@ -1,6 +1,6 @@
 import type { Endpoint } from "payload";
 import { findAll, refuse, reply, scalar } from "saastemlycrm-design-system/payload";
-import { home as homeData } from "../validators/home.ts";
+import { home as homeData } from "../../validators/home.ts";
 
 export const home: Endpoint = {
   path: "/home",
