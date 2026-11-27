@@ -1,6 +1,6 @@
 type Catalog = Record<string, string>;
 
-const files = import.meta.glob<Catalog>("../../messages/config/**/*.json", { eager: true, import: "default" });
+const files = import.meta.glob<Catalog>("../messages/config/**/*.json", { eager: true, import: "default" });
 
 const merged = (locale: string): Catalog =>
   Object.assign(

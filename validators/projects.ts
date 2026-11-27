@@ -1,4 +1,4 @@
-import { t } from "../payloadcms-config/i18n/index.ts";
+import { t } from "../lib/i18n.ts";
 import { say } from "saastemlycrm-design-system/payload";
 import { z } from "zod";
 

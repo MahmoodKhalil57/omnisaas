@@ -1,16 +1,16 @@
-import { t } from "../i18n/index.ts";
+import type { Config } from "../../lib/config.ts";
+import { t } from "../../lib/i18n.ts";
 import type { CollectionConfig } from "payload";
-import { loggedIn } from "./shared.ts";
 
-const PROJECTS = t("collections_catalogs_projects");
-const READ_ONLY: CollectionConfig["access"] = {
-  read: loggedIn,
-  create: () => false,
-  update: () => false,
-  delete: () => false,
+export const PROJECTS = t("collections_catalogs_projects");
+export const READ_ONLY: Config<CollectionConfig["access"]> = {
+  read: "#lib.collections.loggedIn",
+  create: "#collections.catalogs.readOnlyCreate",
+  update: "#collections.catalogs.readOnlyUpdate",
+  delete: "#collections.catalogs.readOnlyDelete",
 };
 
-const project = {
+export const project = {
   name: "project",
   type: "relationship" as const,
   relationTo: "projects",
@@ -20,54 +20,7 @@ const project = {
   admin: { readOnly: true, description: t("collections_catalogs_project_description") },
 };
 
-export const I18nMessages: CollectionConfig = {
-  slug: "i18n-messages",
-  labels: {
-    singular: t("collections_catalogs_i18n_messages_labels_singular"),
-    plural: t("collections_catalogs_i18n_messages_labels_plural"),
-  },
-  admin: {
-    useAsTitle: "key",
-    defaultColumns: ["key", "en", "ar", "catalog", "project"],
-    group: PROJECTS,
-    description: t("collections_catalogs_i18n_messages_description"),
-  },
-  access: READ_ONLY,
-  fields: [
-    {
-      name: "key",
-      type: "text",
-      label: t("collections_catalogs_i18n_messages_key_label"),
-      required: true,
-      admin: { readOnly: true, description: t("collections_catalogs_i18n_messages_key_description") },
-    },
-    {
-      name: "en",
-      type: "textarea",
-      label: t("collections_catalogs_i18n_messages_en_label"),
-      admin: { readOnly: true, description: t("collections_catalogs_i18n_messages_en_description") },
-    },
-    {
-      name: "ar",
-      type: "textarea",
-      label: t("collections_catalogs_i18n_messages_ar_label"),
-      admin: { readOnly: true, description: t("collections_catalogs_i18n_messages_ar_description") },
-    },
-    {
-      name: "catalog",
-      type: "text",
-      label: t("collections_catalogs_i18n_messages_catalog_label"),
-      admin: {
-        readOnly: true,
-        position: "sidebar",
-        description: t("collections_catalogs_i18n_messages_catalog_description"),
-      },
-    },
-    project,
-  ],
-};
-
-const features = (tours: boolean): CollectionConfig => ({
+export const features = (tours: boolean): Config<CollectionConfig> => ({
   slug: tours ? "gherkin-tours" : "gherkin-tests",
   labels: tours
     ? {
@@ -120,6 +73,53 @@ const features = (tours: boolean): CollectionConfig => ({
     project,
   ],
 });
+
+export const I18nMessages: Config<CollectionConfig> = {
+  slug: "i18n-messages",
+  labels: {
+    singular: t("collections_catalogs_i18n_messages_labels_singular"),
+    plural: t("collections_catalogs_i18n_messages_labels_plural"),
+  },
+  admin: {
+    useAsTitle: "key",
+    defaultColumns: ["key", "en", "ar", "catalog", "project"],
+    group: PROJECTS,
+    description: t("collections_catalogs_i18n_messages_description"),
+  },
+  access: READ_ONLY,
+  fields: [
+    {
+      name: "key",
+      type: "text",
+      label: t("collections_catalogs_i18n_messages_key_label"),
+      required: true,
+      admin: { readOnly: true, description: t("collections_catalogs_i18n_messages_key_description") },
+    },
+    {
+      name: "en",
+      type: "textarea",
+      label: t("collections_catalogs_i18n_messages_en_label"),
+      admin: { readOnly: true, description: t("collections_catalogs_i18n_messages_en_description") },
+    },
+    {
+      name: "ar",
+      type: "textarea",
+      label: t("collections_catalogs_i18n_messages_ar_label"),
+      admin: { readOnly: true, description: t("collections_catalogs_i18n_messages_ar_description") },
+    },
+    {
+      name: "catalog",
+      type: "text",
+      label: t("collections_catalogs_i18n_messages_catalog_label"),
+      admin: {
+        readOnly: true,
+        position: "sidebar",
+        description: t("collections_catalogs_i18n_messages_catalog_description"),
+      },
+    },
+    project,
+  ],
+};
 
 export const GherkinTests = features(false);
 export const GherkinTours = features(true);

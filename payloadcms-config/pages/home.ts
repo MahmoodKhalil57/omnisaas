@@ -1,8 +1,8 @@
-import { t } from "../i18n/index.ts";
+import { t } from "../../lib/i18n.ts";
 import { header, widgets } from "saastemlycrm-design-system/contracts";
 import { homeHeader } from "../../transformers/views/home.ts";
 import { home } from "../queries/home.ts";
-import { words } from "../collections/shared.ts";
+import { words } from "../../lib/collections.ts";
 import { connectionCard } from "../widgets/connections.ts";
 
 export const homePage = widgets({

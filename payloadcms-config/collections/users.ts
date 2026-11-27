@@ -1,8 +1,9 @@
-import { t } from "../i18n/index.ts";
+import type { Config } from "../../lib/config.ts";
+import { t } from "../../lib/i18n.ts";
 import type { CollectionConfig } from "payload";
-import { loggedIn, words } from "./shared.ts";
+import { words } from "../../lib/collections.ts";
 
-export const Users: CollectionConfig = {
+export const Users: Config<CollectionConfig> = {
   slug: "users",
   labels: {
     singular: t("collections_users_users_labels_singular"),
@@ -14,7 +15,12 @@ export const Users: CollectionConfig = {
     hidden: true,
     description: t("collections_users_users_description"),
   },
-  access: { read: loggedIn, create: () => false, update: loggedIn, delete: () => false },
+  access: {
+    read: "#lib.collections.loggedIn",
+    create: "#collections.users.usersAccessCreate",
+    update: "#lib.collections.loggedIn",
+    delete: "#collections.users.usersAccessDelete",
+  },
   fields: [
     {
       name: "name",

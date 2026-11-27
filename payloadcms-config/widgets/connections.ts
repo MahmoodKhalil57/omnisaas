@@ -1,5 +1,5 @@
 import { connection } from "saastemlycrm-design-system/contracts";
-import { words } from "../collections/shared.ts";
+import { words } from "../../lib/collections.ts";
 
 interface Provider {
   provider: string;

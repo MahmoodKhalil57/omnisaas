@@ -1,4 +1,4 @@
-import { t } from "./i18n/index.ts";
+import { t } from "../lib/i18n.ts";
 import { shell } from "saastemlycrm-design-system/payload";
 
 export const { collections: shellCollections, globals: shellGlobals } = shell({

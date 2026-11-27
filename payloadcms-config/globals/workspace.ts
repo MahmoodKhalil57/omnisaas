@@ -1,15 +1,15 @@
-import { t } from "../i18n/index.ts";
+import type { Config } from "../../lib/config.ts";
+import { t } from "../../lib/i18n.ts";
 import type { GlobalConfig } from "payload";
-import { loggedIn } from "../collections/shared.ts";
 
-export const Workspace: GlobalConfig = {
+export const Workspace: Config<GlobalConfig> = {
   slug: "workspace",
   label: t("globals_workspace_workspace_label"),
   admin: {
     group: t("globals_workspace_workspace_group"),
     description: t("globals_workspace_workspace_description"),
   },
-  access: { read: loggedIn, update: loggedIn },
+  access: { read: "#lib.collections.loggedIn", update: "#lib.collections.loggedIn" },
   fields: [
     {
       name: "projectsFolder",

@@ -1,14 +1,10 @@
-import { t } from "../i18n/index.ts";
+import type { Config } from "../../lib/config.ts";
+import { t } from "../../lib/i18n.ts";
 import type { CollectionConfig } from "payload";
-import { field, transform } from "saastemlycrm-design-system/payload";
-import * as validators from "../../validators/projects.ts";
-import { loggedIn } from "./shared.ts";
-
-type Row = Record<string, unknown>;
 
 const PROJECTS = t("collections_projects_projects");
 
-export const Projects: CollectionConfig = {
+export const Projects: Config<CollectionConfig> = {
   slug: "projects",
   labels: { singular: t("collections_projects_projects_labels_singular"), plural: PROJECTS },
   admin: {
@@ -17,7 +13,12 @@ export const Projects: CollectionConfig = {
     group: PROJECTS,
     description: t("collections_projects_projects_description"),
   },
-  access: { read: loggedIn, create: loggedIn, update: loggedIn, delete: loggedIn },
+  access: {
+    read: "#lib.collections.loggedIn",
+    create: "#lib.collections.loggedIn",
+    update: "#lib.collections.loggedIn",
+    delete: "#lib.collections.loggedIn",
+  },
   fields: [
     {
       name: "name",
@@ -38,8 +39,8 @@ export const Projects: CollectionConfig = {
           type: "text",
           label: t("collections_projects_projects_1_repo_label"),
           required: true,
-          validate: field(validators.repo),
-          hooks: { beforeValidate: [transform(validators.repo)] },
+          validate: "#collections.projects.projectsRepoValidate",
+          hooks: { beforeValidate: ["#collections.projects.projectsRepoBeforeValidate"] },
           admin: {
             description: t("collections_projects_projects_1_repo_description"),
             placeholder: t("collections_projects_projects_1_repo_placeholder"),
@@ -63,8 +64,8 @@ export const Projects: CollectionConfig = {
       type: "text",
       label: t("collections_projects_projects_site_url_label"),
       required: true,
-      validate: field(validators.siteUrl),
-      hooks: { beforeValidate: [transform(validators.siteUrl)] },
+      validate: "#collections.projects.projectsSiteUrlValidate",
+      hooks: { beforeValidate: ["#collections.projects.projectsSiteUrlBeforeValidate"] },
       admin: {
         description: t("collections_projects_projects_site_url_description"),
         placeholder: t("collections_projects_projects_site_url_placeholder"),
@@ -94,7 +95,7 @@ export const Projects: CollectionConfig = {
   ],
 };
 
-export const SiteFiles: CollectionConfig = {
+export const SiteFiles: Config<CollectionConfig> = {
   slug: "site-files",
   labels: {
     singular: t("collections_projects_site_files_labels_singular"),
@@ -107,14 +108,14 @@ export const SiteFiles: CollectionConfig = {
     group: PROJECTS,
     description: t("collections_projects_site_files_description"),
   },
-  access: { read: loggedIn, create: () => false, update: () => false, delete: () => false },
+  access: {
+    read: "#lib.collections.loggedIn",
+    create: "#collections.projects.siteFilesAccessCreate",
+    update: "#collections.projects.siteFilesAccessUpdate",
+    delete: "#collections.projects.siteFilesAccessDelete",
+  },
   hooks: {
-    afterRead: [
-      ({ doc }: { doc: Row }) => {
-        if (typeof doc.liveUrl === "string" && doc.liveUrl) doc.url = doc.liveUrl;
-        return doc;
-      },
-    ],
+    afterRead: ["#collections.projects.siteFilesAfterRead"],
   },
   fields: [
     {
