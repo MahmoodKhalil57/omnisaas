@@ -1,5 +1,5 @@
 import type { Access } from "payload";
-import { IS_TEMP_MOCK, TempMockError } from "../flags.ts";
+import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 
 export type Words = string | { en: string; ar: string };
 

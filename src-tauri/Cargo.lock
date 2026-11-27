@@ -3834,8 +3834,8 @@ dependencies = [
 
 [[package]]
 name = "tauri-runner"
-version = "1.0.2"
-source = "git+https://github.com/MahmoodKhalil57/tauri-runner.git?tag=v1.0.2#6c324a1a030445f2eab962ff232995901a69cb8d"
+version = "1.0.3"
+source = "git+https://github.com/MahmoodKhalil57/tauri-runner.git?tag=v1.0.3#71003fcafc0f1748abd4c805c0311f11f4d80a49"
 dependencies = [
  "base64 0.23.1",
  "log",
