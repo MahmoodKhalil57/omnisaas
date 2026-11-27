@@ -1,71 +1,19 @@
 import { links } from "saastemlycrm-design-system/contracts";
 
 export const COLLECTIONS = [
-  "cases",
-  "customers",
-  "suppliers",
+  "projects",
+  "site-files",
+  "changes",
   "users",
-  "media",
-  "intake-messages",
-  "supplier-rfqs",
-  "offers",
-  "quotations",
-  "approvals",
-  "customer-pos",
-  "purchase-orders",
-  "supplier-bills",
-  "receipts",
-  "deliveries",
-  "invoices",
-  "payments",
-  "vessels",
-  "products",
-  "supplier-prices",
-  "pricelists",
-  "stock",
-  "tasks",
-  "activities",
-  "integration-exceptions",
-  "ai-calls",
   "notifications",
   "bookmarks",
-  "opportunities",
-  "vendor-registrations",
-  "campaigns",
   "guide-topics",
   "tours",
 ] as const;
 
-export const GLOBALS = [
-  "branding",
-  "assistant",
-  "settings",
-  "fx-rates",
-  "pricing-policy",
-  "approval-rules",
-  "automation-rules",
-  "message-templates",
-  "integrations",
-  "on-call-roster",
-  "service-usage",
-] as const;
+export const GLOBALS = ["branding"] as const;
 
-export const VIEWS = [
-  "/",
-  "/inbox",
-  "/inbox-history",
-  "/approvals",
-  "/cash",
-  "/control-room",
-  "/growth",
-  "/automations",
-  "/roles",
-  "/integrations",
-  "/project",
-  "/usage",
-  "/value",
-  "/sourcing-pipeline",
-] as const;
+export const VIEWS = ["/"] as const;
 
 export type CollectionSlug = (typeof COLLECTIONS)[number];
 export type GlobalSlug = (typeof GLOBALS)[number];

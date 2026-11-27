@@ -82,7 +82,7 @@ export default defineConfig(({ command, isPreview, mode }) => {
       rules: {
         "vite-plus/prefer-vite-plus-imports": "error",
         ...recommended,
-        "saastemly/sentence-case-titles": ["warn", { properNouns: ["Golden Sea"] }],
+        "saastemly/sentence-case-titles": ["warn", { properNouns: ["OmniSaaS", "Golden Sea", "GitHub"] }],
       },
       overrides: [{ files: ["app/**", "vite.config.ts"], rules: { "no-restricted-imports": "off" } }],
       options: { typeAware: true, typeCheck: true },

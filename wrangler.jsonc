@@ -14,6 +14,5 @@
       "migrations_dir": "../../runners/cf-runner/migrations",
     },
   ],
-  "r2_buckets": [{ "binding": "FILES", "bucket_name": "omnisaas-files" }],
   "observability": { "enabled": true, "traces": { "enabled": true } },
 }

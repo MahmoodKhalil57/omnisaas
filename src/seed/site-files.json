@@ -1,0 +1,345 @@
+[
+  {
+    "id": "goldensea--backgrounds-fluid-thumb.jpg",
+    "filename": "goldensea-backgrounds-fluid-thumb.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 4613,
+    "path": "public/backgrounds/fluid-thumb.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/backgrounds/fluid-thumb.jpg"
+  },
+  {
+    "id": "goldensea--backgrounds-fluid.jpg",
+    "filename": "goldensea-backgrounds-fluid.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 42135,
+    "path": "public/backgrounds/fluid.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/backgrounds/fluid.jpg"
+  },
+  {
+    "id": "goldensea--backgrounds-lighthouse-thumb.jpg",
+    "filename": "goldensea-backgrounds-lighthouse-thumb.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 10862,
+    "path": "public/backgrounds/lighthouse-thumb.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/backgrounds/lighthouse-thumb.jpg"
+  },
+  {
+    "id": "goldensea--backgrounds-lighthouse.jpg",
+    "filename": "goldensea-backgrounds-lighthouse.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 189115,
+    "path": "public/backgrounds/lighthouse.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/backgrounds/lighthouse.jpg"
+  },
+  {
+    "id": "goldensea--backgrounds-night-ship-thumb.jpg",
+    "filename": "goldensea-backgrounds-night-ship-thumb.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 6006,
+    "path": "public/backgrounds/night-ship-thumb.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/backgrounds/night-ship-thumb.jpg"
+  },
+  {
+    "id": "goldensea--backgrounds-night-ship.jpg",
+    "filename": "goldensea-backgrounds-night-ship.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 177321,
+    "path": "public/backgrounds/night-ship.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/backgrounds/night-ship.jpg"
+  },
+  {
+    "id": "goldensea--backgrounds-seaport-thumb.jpg",
+    "filename": "goldensea-backgrounds-seaport-thumb.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 13434,
+    "path": "public/backgrounds/seaport-thumb.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/backgrounds/seaport-thumb.jpg"
+  },
+  {
+    "id": "goldensea--backgrounds-seaport.jpg",
+    "filename": "goldensea-backgrounds-seaport.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 364976,
+    "path": "public/backgrounds/seaport.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/backgrounds/seaport.jpg"
+  },
+  {
+    "id": "goldensea--backgrounds-waves-thumb.jpg",
+    "filename": "goldensea-backgrounds-waves-thumb.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 18960,
+    "path": "public/backgrounds/waves-thumb.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/backgrounds/waves-thumb.jpg"
+  },
+  {
+    "id": "goldensea--backgrounds-waves.jpg",
+    "filename": "goldensea-backgrounds-waves.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 810216,
+    "path": "public/backgrounds/waves.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/backgrounds/seaport.jpg",
+    "changedAt": "2026-11-17T08:40:00.000Z"
+  },
+  {
+    "id": "goldensea--estimate.html",
+    "filename": "goldensea-estimate.html",
+    "mimeType": "text/html",
+    "filesize": 35192,
+    "path": "public/estimate.html",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/estimate.html"
+  },
+  {
+    "id": "goldensea--goldensea-Slider1-thumb.jpg",
+    "filename": "goldensea-goldensea-Slider1-thumb.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 14326,
+    "path": "public/goldensea/Slider1-thumb.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/goldensea/Slider1-thumb.jpg"
+  },
+  {
+    "id": "goldensea--goldensea-Slider1.jpg",
+    "filename": "goldensea-goldensea-Slider1.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 281815,
+    "path": "public/goldensea/Slider1.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/goldensea/Slider1.jpg"
+  },
+  {
+    "id": "goldensea--goldensea-Slider6-thumb.jpg",
+    "filename": "goldensea-goldensea-Slider6-thumb.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 19281,
+    "path": "public/goldensea/Slider6-thumb.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/goldensea/Slider6-thumb.jpg"
+  },
+  {
+    "id": "goldensea--goldensea-Slider6.jpg",
+    "filename": "goldensea-goldensea-Slider6.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 282385,
+    "path": "public/goldensea/Slider6.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/goldensea/Slider6.jpg"
+  },
+  {
+    "id": "goldensea--goldensea-Slider7-thumb.jpg",
+    "filename": "goldensea-goldensea-Slider7-thumb.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 11395,
+    "path": "public/goldensea/Slider7-thumb.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/goldensea/Slider7-thumb.jpg"
+  },
+  {
+    "id": "goldensea--goldensea-Slider7.jpg",
+    "filename": "goldensea-goldensea-Slider7.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 259624,
+    "path": "public/goldensea/Slider7.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/goldensea/Slider7.jpg"
+  },
+  {
+    "id": "goldensea--goldensea-Slider8-thumb.jpg",
+    "filename": "goldensea-goldensea-Slider8-thumb.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 16066,
+    "path": "public/goldensea/Slider8-thumb.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/goldensea/Slider8-thumb.jpg"
+  },
+  {
+    "id": "goldensea--goldensea-Slider8.jpg",
+    "filename": "goldensea-goldensea-Slider8.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 250496,
+    "path": "public/goldensea/Slider8.jpg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/goldensea/Slider8.jpg"
+  },
+  {
+    "id": "goldensea--icons-apple-touch-icon.png",
+    "filename": "goldensea-icons-apple-touch-icon.png",
+    "mimeType": "image/png",
+    "filesize": 4513,
+    "path": "public/icons/apple-touch-icon.png",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/icons/apple-touch-icon.png"
+  },
+  {
+    "id": "goldensea--icons-icon-192.png",
+    "filename": "goldensea-icons-icon-192.png",
+    "mimeType": "image/png",
+    "filesize": 5024,
+    "path": "public/icons/icon-192.png",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/icons/icon-192.png"
+  },
+  {
+    "id": "goldensea--icons-icon-512.png",
+    "filename": "goldensea-icons-icon-512.png",
+    "mimeType": "image/png",
+    "filesize": 15399,
+    "path": "public/icons/icon-512.png",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/icons/icon-512.png"
+  },
+  {
+    "id": "goldensea--icons-icon.svg",
+    "filename": "goldensea-icons-icon.svg",
+    "mimeType": "image/svg+xml",
+    "filesize": 978,
+    "path": "public/icons/icon.svg",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/icons/icon.svg"
+  },
+  {
+    "id": "goldensea--presentation.html",
+    "filename": "goldensea-presentation.html",
+    "mimeType": "text/html",
+    "filesize": 110055,
+    "path": "public/presentation.html",
+    "project": "goldensea",
+    "liveUrl": "https://mahmoodkhalil57.github.io/goldensea/presentation.html"
+  },
+  {
+    "id": "omnisaas--backgrounds-fluid-thumb.jpg",
+    "filename": "omnisaas-backgrounds-fluid-thumb.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 4613,
+    "path": "public/backgrounds/fluid-thumb.jpg",
+    "project": "omnisaas",
+    "liveUrl": "https://mahmoodkhalil57.github.io/omnisaas/backgrounds/fluid-thumb.jpg"
+  },
+  {
+    "id": "omnisaas--backgrounds-fluid.jpg",
+    "filename": "omnisaas-backgrounds-fluid.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 42135,
+    "path": "public/backgrounds/fluid.jpg",
+    "project": "omnisaas",
+    "liveUrl": "https://mahmoodkhalil57.github.io/omnisaas/backgrounds/fluid.jpg"
+  },
+  {
+    "id": "omnisaas--backgrounds-lighthouse-thumb.jpg",
+    "filename": "omnisaas-backgrounds-lighthouse-thumb.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 10862,
+    "path": "public/backgrounds/lighthouse-thumb.jpg",
+    "project": "omnisaas",
+    "liveUrl": "https://mahmoodkhalil57.github.io/omnisaas/backgrounds/lighthouse-thumb.jpg"
+  },
+  {
+    "id": "omnisaas--backgrounds-lighthouse.jpg",
+    "filename": "omnisaas-backgrounds-lighthouse.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 189115,
+    "path": "public/backgrounds/lighthouse.jpg",
+    "project": "omnisaas",
+    "liveUrl": "https://mahmoodkhalil57.github.io/omnisaas/backgrounds/lighthouse.jpg"
+  },
+  {
+    "id": "omnisaas--backgrounds-night-ship-thumb.jpg",
+    "filename": "omnisaas-backgrounds-night-ship-thumb.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 6006,
+    "path": "public/backgrounds/night-ship-thumb.jpg",
+    "project": "omnisaas",
+    "liveUrl": "https://mahmoodkhalil57.github.io/omnisaas/backgrounds/night-ship-thumb.jpg"
+  },
+  {
+    "id": "omnisaas--backgrounds-night-ship.jpg",
+    "filename": "omnisaas-backgrounds-night-ship.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 177321,
+    "path": "public/backgrounds/night-ship.jpg",
+    "project": "omnisaas",
+    "liveUrl": "https://mahmoodkhalil57.github.io/omnisaas/backgrounds/night-ship.jpg"
+  },
+  {
+    "id": "omnisaas--backgrounds-seaport-thumb.jpg",
+    "filename": "omnisaas-backgrounds-seaport-thumb.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 13434,
+    "path": "public/backgrounds/seaport-thumb.jpg",
+    "project": "omnisaas",
+    "liveUrl": "https://mahmoodkhalil57.github.io/omnisaas/backgrounds/seaport-thumb.jpg"
+  },
+  {
+    "id": "omnisaas--backgrounds-seaport.jpg",
+    "filename": "omnisaas-backgrounds-seaport.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 364976,
+    "path": "public/backgrounds/seaport.jpg",
+    "project": "omnisaas",
+    "liveUrl": "https://mahmoodkhalil57.github.io/omnisaas/backgrounds/seaport.jpg"
+  },
+  {
+    "id": "omnisaas--backgrounds-waves-thumb.jpg",
+    "filename": "omnisaas-backgrounds-waves-thumb.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 18960,
+    "path": "public/backgrounds/waves-thumb.jpg",
+    "project": "omnisaas",
+    "liveUrl": "https://mahmoodkhalil57.github.io/omnisaas/backgrounds/waves-thumb.jpg"
+  },
+  {
+    "id": "omnisaas--backgrounds-waves.jpg",
+    "filename": "omnisaas-backgrounds-waves.jpg",
+    "mimeType": "image/jpeg",
+    "filesize": 810216,
+    "path": "public/backgrounds/waves.jpg",
+    "project": "omnisaas",
+    "liveUrl": "https://mahmoodkhalil57.github.io/omnisaas/backgrounds/waves.jpg"
+  },
+  {
+    "id": "omnisaas--icons-apple-touch-icon.png",
+    "filename": "omnisaas-icons-apple-touch-icon.png",
+    "mimeType": "image/png",
+    "filesize": 4513,
+    "path": "public/icons/apple-touch-icon.png",
+    "project": "omnisaas",
+    "liveUrl": "https://mahmoodkhalil57.github.io/omnisaas/icons/apple-touch-icon.png"
+  },
+  {
+    "id": "omnisaas--icons-icon-192.png",
+    "filename": "omnisaas-icons-icon-192.png",
+    "mimeType": "image/png",
+    "filesize": 5024,
+    "path": "public/icons/icon-192.png",
+    "project": "omnisaas",
+    "liveUrl": "https://mahmoodkhalil57.github.io/omnisaas/icons/icon-192.png"
+  },
+  {
+    "id": "omnisaas--icons-icon-512.png",
+    "filename": "omnisaas-icons-icon-512.png",
+    "mimeType": "image/png",
+    "filesize": 15399,
+    "path": "public/icons/icon-512.png",
+    "project": "omnisaas",
+    "liveUrl": "https://mahmoodkhalil57.github.io/omnisaas/icons/icon-512.png"
+  },
+  {
+    "id": "omnisaas--icons-icon.svg",
+    "filename": "omnisaas-icons-icon.svg",
+    "mimeType": "image/svg+xml",
+    "filesize": 978,
+    "path": "public/icons/icon.svg",
+    "project": "omnisaas",
+    "liveUrl": "https://mahmoodkhalil57.github.io/omnisaas/icons/icon.svg"
+  }
+]

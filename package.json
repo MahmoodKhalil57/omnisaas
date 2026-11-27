@@ -2,7 +2,7 @@
   "name": "omnisaas",
   "version": "0.0.0",
   "private": true,
-  "description": "OmniSaaS's Payload config (collections, globals, endpoints, widgets, seed) and its app: the design system's dashboard with the mock runner as its backend.",
+  "description": "OmniSaaS: one place for a business owner to run every website they own, built on the design system with the mock runner as its backend.",
   "files": [
     "src",
     "public"
@@ -34,7 +34,8 @@
     "test": "node node_modules/test-runner/src/impact/cli.ts --project checks --project features",
     "test:checks": "vp test run --project checks",
     "test:features": "vp test run --project features",
-    "test:ui": "vp test run --project ui"
+    "test:ui": "vp test run --project ui",
+    "seed:files": "vpx seed-files.ts"
   },
   "dependencies": {
     "cf-runner": "link:cf-runner",
