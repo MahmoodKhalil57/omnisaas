@@ -1,0 +1,6 @@
+{
+  "endpoints_scan_scan_projects_handler": "Sign in to do this.",
+  "endpoints_scan_scan_projects_handler_2": "Set your projects folder first.",
+  "endpoints_scan_scan_projects_handler_3": "Scanning a folder works in the desktop app.",
+  "endpoints_scan_scan_projects_handler_summary": "Scanned {folder}: {added} new, {updated} updated, {filesAdded} files added, {filesRemoved} removed. Read {messages} messages, {tests} Gherkin tests and {tours} tours."
+}

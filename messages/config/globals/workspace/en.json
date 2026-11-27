@@ -1,0 +1,10 @@
+{
+  "globals_workspace_workspace_label": "Workspace",
+  "globals_workspace_workspace_group": "Configuration",
+  "globals_workspace_workspace_description": "Where your projects live on this computer.",
+  "globals_workspace_workspace_projects_folder_label": "Projects folder",
+  "globals_workspace_workspace_projects_folder_description": "The folder that holds your projects, one subfolder each. Scan it from the home page to bring them in.",
+  "globals_workspace_workspace_projects_folder_placeholder": "e.g. C:\\Users\\you\\projects",
+  "globals_workspace_workspace_last_scanned_at_label": "Last scanned",
+  "globals_workspace_workspace_last_scanned_at_description": "When the folder was last scanned."
+}

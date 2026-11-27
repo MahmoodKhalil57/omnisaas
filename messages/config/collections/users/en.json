@@ -1,0 +1,13 @@
+{
+  "collections_users_users_labels_singular": "User",
+  "collections_users_users_labels_plural": "Users",
+  "collections_users_users_description": "The one local person using this desktop app. OmniSaaS signs them in by itself.",
+  "collections_users_users_name_label": "Name",
+  "collections_users_users_name_description": "How you appear in the dashboard.",
+  "collections_users_users_name_placeholder": "e.g. Layla Haddad",
+  "collections_users_users_language_label": "Language",
+  "collections_users_users_language_options_en_label": "English",
+  "collections_users_users_language_options_ar_label": "العربية (Arabic)",
+  "collections_users_users_language_description": "Dashboard language.",
+  "collections_users_users_language_placeholder": "English"
+}

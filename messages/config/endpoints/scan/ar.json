@@ -1,0 +1,6 @@
+{
+  "endpoints_scan_scan_projects_handler": "سجّل الدخول للقيام بهذا.",
+  "endpoints_scan_scan_projects_handler_2": "حدّد مجلد مشاريعك أولًا.",
+  "endpoints_scan_scan_projects_handler_3": "فحص المجلد يعمل في تطبيق سطح المكتب.",
+  "endpoints_scan_scan_projects_handler_summary": "فُحص {folder}: {added} جديد، {updated} محدَّث، أُضيف {filesAdded} ملف، وأُزيل {filesRemoved}. قُرئت {messages} رسالة و{tests} اختبار Gherkin و{tours} جولة."
+}

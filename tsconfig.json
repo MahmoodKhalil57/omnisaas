@@ -1,5 +1,10 @@
 {
   "extends": "saastemlycrm-design-system/tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "#i18n/*": ["./node_modules/.cache/saastemly/paraglide/*"]
+    }
+  },
   "include": [
     "payloadcms-config",
     "validators",

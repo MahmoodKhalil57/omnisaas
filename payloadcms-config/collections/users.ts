@@ -1,43 +1,44 @@
+import { t } from "../i18n/index.ts";
 import type { CollectionConfig } from "payload";
 import { loggedIn, words } from "./shared.ts";
 
 export const Users: CollectionConfig = {
   slug: "users",
-  labels: { singular: { en: "User", ar: "مستخدم" }, plural: { en: "Users", ar: "المستخدمون" } },
+  labels: {
+    singular: t("collections_users_users_labels_singular"),
+    plural: t("collections_users_users_labels_plural"),
+  },
   auth: true,
   admin: {
     useAsTitle: "name",
     hidden: true,
-    description: {
-      en: "The one local person using this desktop app. OmniSaaS signs them in by itself.",
-      ar: "الشخص المحلي الوحيد الذي يستخدم تطبيق سطح المكتب هذا. يسجّل OmniSaaS دخوله تلقائيًا.",
-    },
+    description: t("collections_users_users_description"),
   },
   access: { read: loggedIn, create: () => false, update: loggedIn, delete: () => false },
   fields: [
     {
       name: "name",
       type: "text",
-      label: { en: "Name", ar: "الاسم" },
+      label: t("collections_users_users_name_label"),
       required: true,
       admin: {
-        description: { en: "How you appear in the dashboard.", ar: "كيف تظهر في لوحة التحكم." },
-        placeholder: { en: "e.g. Layla Haddad", ar: "مثال: ليلى حداد" },
+        description: t("collections_users_users_name_description"),
+        placeholder: t("collections_users_users_name_placeholder"),
       },
     },
     {
       name: "language",
       type: "select",
-      label: { en: "Language", ar: "اللغة" },
+      label: t("collections_users_users_language_label"),
       defaultValue: "en",
       options: [
-        { label: { en: "English", ar: "الإنجليزية" }, value: "en" },
-        { label: { en: "العربية (Arabic)", ar: "العربية" }, value: "ar" },
+        { label: t("collections_users_users_language_options_en_label"), value: "en" },
+        { label: t("collections_users_users_language_options_ar_label"), value: "ar" },
       ],
       admin: {
         position: "sidebar",
-        description: { en: "Dashboard language.", ar: "لغة لوحة التحكم." },
-        placeholder: words({ en: "English", ar: "الإنجليزية" }),
+        description: t("collections_users_users_language_description"),
+        placeholder: words(t("collections_users_users_language_placeholder")),
       },
     },
   ],

@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.ts";
 import type { Endpoint, PayloadRequest } from "payload";
 import { findAll, hostOf, refuse, reply } from "saastemlycrm-design-system/payload";
 import { inLanguage, scalar } from "../collections/shared.ts";
@@ -35,16 +36,12 @@ export const scanProjects: Endpoint = {
   path: "/scan-projects",
   method: "post",
   handler: async (req) => {
-    if (!req.user) return refuse(say(req, { en: "Sign in to do this.", ar: "سجّل الدخول للقيام بهذا." }), 401);
+    if (!req.user) return refuse(say(req, t("endpoints_scan_scan_projects_handler")), 401);
     const workspace = (await req.payload.findGlobal({ slug: "workspace", depth: 0 } as never)) as Row;
     const folder = scalar(workspace.projectsFolder).trim();
-    if (!folder) return refuse(say(req, { en: "Set your projects folder first.", ar: "حدّد مجلد مشاريعك أولًا." }), 400);
+    if (!folder) return refuse(say(req, t("endpoints_scan_scan_projects_handler_2")), 400);
     const host = hostOf(req);
-    if (!host)
-      return refuse(
-        say(req, { en: "Scanning a folder works in the desktop app.", ar: "فحص المجلد يعمل في تطبيق سطح المكتب." }),
-        400,
-      );
+    if (!host) return refuse(say(req, t("endpoints_scan_scan_projects_handler_3")), 400);
     let found: ReturnType<typeof localProjects.parse>;
     try {
       found = localProjects.parse(await host("scan_projects", { folder }));
@@ -123,10 +120,19 @@ export const scanProjects: Endpoint = {
       slug: "workspace",
       data: { lastScannedAt: new Date().toISOString() },
     } as never);
-    const summary = say(req, {
-      en: `Scanned ${folder}: ${added} new, ${updated} updated, ${filesAdded} files added, ${filesRemoved} removed. Read ${messages} messages, ${tests} Gherkin tests and ${tours} tours.`,
-      ar: `فُحص ${folder}: ${added} جديد، ${updated} محدَّث، أُضيف ${filesAdded} ملف، وأُزيل ${filesRemoved}. قُرئت ${messages} رسالة و${tests} اختبار Gherkin و${tours} جولة.`,
-    });
+    const summary = say(
+      req,
+      t("endpoints_scan_scan_projects_handler_summary", {
+        folder,
+        added,
+        updated,
+        filesAdded,
+        filesRemoved,
+        messages,
+        tests,
+        tours,
+      }),
+    );
     const note = skipped
       ? " " +
         say(req, {

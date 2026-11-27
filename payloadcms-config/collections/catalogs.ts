@@ -1,7 +1,8 @@
+import { t } from "../i18n/index.ts";
 import type { CollectionConfig } from "payload";
 import { loggedIn } from "./shared.ts";
 
-const PROJECTS = { en: "Projects", ar: "المشاريع" };
+const PROJECTS = t("collections_catalogs_projects");
 const READ_ONLY: CollectionConfig["access"] = {
   read: loggedIn,
   create: () => false,
@@ -13,53 +14,53 @@ const project = {
   name: "project",
   type: "relationship" as const,
   relationTo: "projects",
-  label: { en: "Project", ar: "المشروع" },
+  label: t("collections_catalogs_project_label"),
   required: true,
   index: true,
-  admin: { readOnly: true, description: { en: "The project it came from.", ar: "المشروع الذي جاء منه." } },
+  admin: { readOnly: true, description: t("collections_catalogs_project_description") },
 };
 
 export const I18nMessages: CollectionConfig = {
   slug: "i18n-messages",
-  labels: { singular: { en: "Message", ar: "رسالة" }, plural: { en: "Messages", ar: "الرسائل" } },
+  labels: {
+    singular: t("collections_catalogs_i18n_messages_labels_singular"),
+    plural: t("collections_catalogs_i18n_messages_labels_plural"),
+  },
   admin: {
     useAsTitle: "key",
     defaultColumns: ["key", "en", "ar", "catalog", "project"],
     group: PROJECTS,
-    description: {
-      en: "Every piece of interface text in your projects, in English and Arabic side by side.",
-      ar: "كل نص في واجهات مشاريعك، بالإنجليزية والعربية جنبًا إلى جنب.",
-    },
+    description: t("collections_catalogs_i18n_messages_description"),
   },
   access: READ_ONLY,
   fields: [
     {
       name: "key",
       type: "text",
-      label: { en: "Key", ar: "المفتاح" },
+      label: t("collections_catalogs_i18n_messages_key_label"),
       required: true,
-      admin: { readOnly: true, description: { en: "The name the code uses.", ar: "الاسم الذي يستخدمه الكود." } },
+      admin: { readOnly: true, description: t("collections_catalogs_i18n_messages_key_description") },
     },
     {
       name: "en",
       type: "textarea",
-      label: { en: "English", ar: "الإنجليزية" },
-      admin: { readOnly: true, description: { en: "The English text.", ar: "النص الإنجليزي." } },
+      label: t("collections_catalogs_i18n_messages_en_label"),
+      admin: { readOnly: true, description: t("collections_catalogs_i18n_messages_en_description") },
     },
     {
       name: "ar",
       type: "textarea",
-      label: { en: "Arabic", ar: "العربية" },
-      admin: { readOnly: true, description: { en: "The Arabic text.", ar: "النص العربي." } },
+      label: t("collections_catalogs_i18n_messages_ar_label"),
+      admin: { readOnly: true, description: t("collections_catalogs_i18n_messages_ar_description") },
     },
     {
       name: "catalog",
       type: "text",
-      label: { en: "Catalog", ar: "الفهرس" },
+      label: t("collections_catalogs_i18n_messages_catalog_label"),
       admin: {
         readOnly: true,
         position: "sidebar",
-        description: { en: "The folder the message lives in.", ar: "المجلد الذي توجد فيه الرسالة." },
+        description: t("collections_catalogs_i18n_messages_catalog_description"),
       },
     },
     project,
@@ -69,52 +70,52 @@ export const I18nMessages: CollectionConfig = {
 const features = (tours: boolean): CollectionConfig => ({
   slug: tours ? "gherkin-tours" : "gherkin-tests",
   labels: tours
-    ? { singular: { en: "Tour", ar: "جولة" }, plural: { en: "Gherkin tours", ar: "جولات Gherkin" } }
+    ? {
+        singular: t("collections_catalogs_features_labels_singular"),
+        plural: t("collections_catalogs_features_labels_plural"),
+      }
     : {
-        singular: { en: "Gherkin test", ar: "اختبار Gherkin" },
-        plural: { en: "Gherkin tests", ar: "اختبارات Gherkin" },
+        singular: t("collections_catalogs_features_labels_singular_2"),
+        plural: t("collections_catalogs_features_labels_plural_2"),
       },
   admin: {
     useAsTitle: "feature",
     defaultColumns: ["feature", "scenarios", "path", "project"],
     group: PROJECTS,
     description: tours
-      ? { en: "The guided tours written in Gherkin.", ar: "الجولات الإرشادية المكتوبة بلغة Gherkin." }
-      : {
-          en: "The business rules each project checks, written in plain Gherkin.",
-          ar: "قواعد العمل التي يتحقق منها كل مشروع، مكتوبة بلغة Gherkin البسيطة.",
-        },
+      ? t("collections_catalogs_features_description")
+      : t("collections_catalogs_features_description_2"),
   },
   access: READ_ONLY,
   fields: [
     {
       name: "feature",
       type: "text",
-      label: { en: "Feature", ar: "الميزة" },
+      label: t("collections_catalogs_features_feature_label"),
       required: true,
-      admin: { readOnly: true, description: { en: "The feature's title.", ar: "عنوان الميزة." } },
+      admin: { readOnly: true, description: t("collections_catalogs_features_feature_description") },
     },
     {
       name: "scenarios",
       type: "number",
-      label: { en: "Scenarios", ar: "السيناريوهات" },
-      admin: { readOnly: true, description: { en: "How many scenarios it has.", ar: "عدد سيناريوهاتها." } },
+      label: t("collections_catalogs_features_scenarios_label"),
+      admin: { readOnly: true, description: t("collections_catalogs_features_scenarios_description") },
     },
     {
       name: "path",
       type: "text",
-      label: { en: "File", ar: "الملف" },
+      label: t("collections_catalogs_features_path_label"),
       admin: {
         readOnly: true,
         position: "sidebar",
-        description: { en: "Where it lives in the project.", ar: "مكانه في المشروع." },
+        description: t("collections_catalogs_features_path_description"),
       },
     },
     {
       name: "text",
       type: "textarea",
-      label: { en: "Text", ar: "النص" },
-      admin: { readOnly: true, rows: 16, description: { en: "The Gherkin itself.", ar: "نص Gherkin نفسه." } },
+      label: t("collections_catalogs_features_text_label"),
+      admin: { readOnly: true, rows: 16, description: t("collections_catalogs_features_text_description") },
     },
     project,
   ],

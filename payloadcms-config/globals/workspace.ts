@@ -1,42 +1,34 @@
+import { t } from "../i18n/index.ts";
 import type { GlobalConfig } from "payload";
 import { loggedIn } from "../collections/shared.ts";
 
 export const Workspace: GlobalConfig = {
   slug: "workspace",
-  label: { en: "Workspace", ar: "مساحة العمل" },
+  label: t("globals_workspace_workspace_label"),
   admin: {
-    group: { en: "Configuration", ar: "الإعدادات" },
-    description: {
-      en: "Where your projects live on this computer.",
-      ar: "مكان مشاريعك على هذا الكمبيوتر.",
-    },
+    group: t("globals_workspace_workspace_group"),
+    description: t("globals_workspace_workspace_description"),
   },
   access: { read: loggedIn, update: loggedIn },
   fields: [
     {
       name: "projectsFolder",
       type: "text",
-      label: { en: "Projects folder", ar: "مجلد المشاريع" },
+      label: t("globals_workspace_workspace_projects_folder_label"),
       admin: {
-        description: {
-          en: "The folder that holds your projects, one subfolder each. Scan it from the home page to bring them in.",
-          ar: "المجلد الذي يضم مشاريعك، مجلد فرعي لكل مشروع. افحصه من الصفحة الرئيسية لإضافتها.",
-        },
-        placeholder: {
-          en: "e.g. C:\\Users\\you\\projects",
-          ar: "مثال: C:\\Users\\you\\projects",
-        },
+        description: t("globals_workspace_workspace_projects_folder_description"),
+        placeholder: t("globals_workspace_workspace_projects_folder_placeholder"),
       },
     },
     {
       name: "lastScannedAt",
       type: "date",
-      label: { en: "Last scanned", ar: "آخر فحص" },
+      label: t("globals_workspace_workspace_last_scanned_at_label"),
       admin: {
         readOnly: true,
         position: "sidebar",
         date: { pickerAppearance: "dayAndTime" },
-        description: { en: "When the folder was last scanned.", ar: "آخر مرة فُحص فيها المجلد." },
+        description: t("globals_workspace_workspace_last_scanned_at_description"),
       },
     },
   ],

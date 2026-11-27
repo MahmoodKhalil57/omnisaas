@@ -1,0 +1,13 @@
+{
+  "collections_users_users_labels_singular": "مستخدم",
+  "collections_users_users_labels_plural": "المستخدمون",
+  "collections_users_users_description": "الشخص المحلي الوحيد الذي يستخدم تطبيق سطح المكتب هذا. يسجّل OmniSaaS دخوله تلقائيًا.",
+  "collections_users_users_name_label": "الاسم",
+  "collections_users_users_name_description": "كيف تظهر في لوحة التحكم.",
+  "collections_users_users_name_placeholder": "مثال: ليلى حداد",
+  "collections_users_users_language_label": "اللغة",
+  "collections_users_users_language_options_en_label": "الإنجليزية",
+  "collections_users_users_language_options_ar_label": "العربية",
+  "collections_users_users_language_description": "لغة لوحة التحكم.",
+  "collections_users_users_language_placeholder": "الإنجليزية"
+}

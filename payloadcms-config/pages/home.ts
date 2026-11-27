@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.ts";
 import { connection, header, widgets } from "saastemlycrm-design-system/contracts";
 import { homeHeader } from "../../transformers/views/home.ts";
 import { home } from "../queries/home.ts";
@@ -7,28 +8,22 @@ export const homePage = widgets({
   header: header({ rows: 2, data: home, format: homeHeader }),
   widgets: [
     connection({
-      title: words({ en: "GitHub", ar: "GitHub" }),
-      subhead: words({
-        en: "Uses your GitHub CLI (gh) sign-in to read and replace files in your site repositories.",
-        ar: "يستخدم تسجيل دخولك في GitHub CLI (gh) لقراءة الملفات واستبدالها في مستودعات مواقعك.",
-      }),
+      title: words(t("pages_home_home_page_widgets_0_title")),
+      subhead: words(t("pages_home_home_page_widgets_0_subhead")),
       size: "m",
       rows: 4,
       format: () => ({ provider: "github", label: "GitHub" }),
     }),
     connection({
-      title: words({ en: "Cloudflare", ar: "Cloudflare" }),
-      subhead: words({
-        en: "Uses your Wrangler sign-in to work with your Cloudflare account.",
-        ar: "يستخدم تسجيل دخولك في Wrangler للعمل مع حسابك على Cloudflare.",
-      }),
+      title: words(t("pages_home_home_page_widgets_1_title")),
+      subhead: words(t("pages_home_home_page_widgets_1_subhead")),
       size: "m",
       rows: 4,
       format: () => ({ provider: "cloudflare", label: "Cloudflare" }),
     }),
     {
-      title: words({ en: "Projects", ar: "المشاريع" }),
-      subhead: words({ en: "Each website you own.", ar: "كل موقع تملكه." }),
+      title: words(t("pages_home_home_page_widgets_2_title")),
+      subhead: words(t("pages_home_home_page_widgets_2_subhead")),
       size: "full",
       rows: 6,
       collection: {

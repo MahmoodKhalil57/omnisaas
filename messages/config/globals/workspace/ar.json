@@ -1,0 +1,10 @@
+{
+  "globals_workspace_workspace_label": "مساحة العمل",
+  "globals_workspace_workspace_group": "الإعدادات",
+  "globals_workspace_workspace_description": "مكان مشاريعك على هذا الكمبيوتر.",
+  "globals_workspace_workspace_projects_folder_label": "مجلد المشاريع",
+  "globals_workspace_workspace_projects_folder_description": "المجلد الذي يضم مشاريعك، مجلد فرعي لكل مشروع. افحصه من الصفحة الرئيسية لإضافتها.",
+  "globals_workspace_workspace_projects_folder_placeholder": "مثال: C:\\Users\\you\\projects",
+  "globals_workspace_workspace_last_scanned_at_label": "آخر فحص",
+  "globals_workspace_workspace_last_scanned_at_description": "آخر مرة فُحص فيها المجلد."
+}

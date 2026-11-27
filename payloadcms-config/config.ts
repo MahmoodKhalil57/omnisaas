@@ -1,3 +1,4 @@
+import { t } from "./i18n/index.ts";
 import { defineConfig } from "saastemlycrm-design-system/contracts";
 import { TODAY, words } from "./collections/shared.ts";
 import { Projects, SiteFiles } from "./collections/projects.ts";
@@ -20,7 +21,7 @@ const collections = withLooks([
   ...shellCollections,
 ]);
 
-const SETUP = words({ en: "Setup", ar: "التهيئة" });
+const SETUP = words(t("config_setup"));
 
 export default defineConfig({
   localization: {
@@ -38,12 +39,12 @@ export default defineConfig({
       nav: {
         groups: [
           {
-            label: words({ en: "Projects", ar: "المشاريع" }),
+            label: words(t("config_custom_nav_groups_0_label")),
             icon: "globe",
-            section: words({ en: "Sites", ar: "المواقع" }),
+            section: words(t("config_custom_nav_groups_0_section")),
           },
-          { label: words({ en: "Team", ar: "الفريق" }), icon: "user", section: SETUP },
-          { label: words({ en: "Configuration", ar: "الإعدادات" }), icon: "settings", section: SETUP },
+          { label: words(t("config_custom_nav_groups_1_label")), icon: "user", section: SETUP },
+          { label: words(t("config_custom_nav_groups_2_label")), icon: "settings", section: SETUP },
         ],
       },
       aside: [],
