@@ -1,6 +1,6 @@
 [package]
 name = "omnisaas"
-version = "0.1.0"
+version = "1.0.0"
 description = "OmniSaaS desktop app"
 authors = []
 license = ""
@@ -14,4 +14,4 @@ tauri-build = { version = "2.7.6", features = [] }
 
 [dependencies]
 tauri = { version = "2.12.7", features = [] }
-tauri-runner = { path = "../../../runners/tauri-runner/crate" }
+tauri-runner = { git = "https://github.com/MahmoodKhalil57/tauri-runner.git", tag = "v1.0.1" }

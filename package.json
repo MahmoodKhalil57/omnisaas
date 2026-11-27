@@ -1,6 +1,6 @@
 {
   "name": "omnisaas",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "OmniSaaS: one place for a business owner to run every website they own, built on the design system with the mock runner as its backend.",
   "files": [
@@ -30,12 +30,13 @@
     "desktop:dev": "tauri dev",
     "desktop:build": "tauri build",
     "desktop:web": "vp dev --mode desktop --port 5299 --strictPort",
-    "desktop:web:build": "tsc -p tsconfig.json && vp build --mode desktop"
+    "desktop:web:build": "tsc -p tsconfig.json && vp build --mode desktop",
+    "postinstall": "node -e \"try{require('../../link-siblings.cjs')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}\""
   },
   "dependencies": {
-    "mock-runner": "link:mock-runner",
-    "saastemlycrm-design-system": "link:saastemlycrm-design-system",
-    "tauri-runner": "link:tauri-runner",
+    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.0.1",
+    "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.0.1",
+    "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.0.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -46,7 +47,7 @@
     "@vitest/coverage-v8": "5.1.0",
     "payload": "3.94.0",
     "playwright": "^1.65.1",
-    "test-runner": "link:test-runner",
+    "test-runner": "git+https://github.com/MahmoodKhalil57/test-runner.git#v1.0.1",
     "typescript": "~7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
     "vite-plus": "1.7.0"
