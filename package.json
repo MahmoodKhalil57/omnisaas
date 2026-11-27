@@ -27,8 +27,8 @@
     "test:features": "vp test run --project features",
     "test:ui": "vp test run --project ui",
     "seed:files": "vpx seed-files.ts",
-    "desktop:dev": "vpx node_modules/tauri-runner/cli/prepare.ts && tauri dev",
-    "desktop:build": "vpx node_modules/tauri-runner/cli/prepare.ts && tauri build",
+    "desktop:dev": "vpx node_modules/tauri-runner/cli/prepare.ts dev",
+    "desktop:build": "vpx node_modules/tauri-runner/cli/prepare.ts build",
     "desktop:web": "vp dev --mode desktop --port 5299 --strictPort",
     "desktop:web:build": "tsc -p tsconfig.json && vp build --mode desktop",
     "postinstall": "node -e \"try{require('../../link-siblings.cjs')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}\""
@@ -36,7 +36,7 @@
   "dependencies": {
     "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.1.1",
     "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.2.0",
-    "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.1.0",
+    "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.1.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
