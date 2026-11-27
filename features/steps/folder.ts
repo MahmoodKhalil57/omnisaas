@@ -4,24 +4,35 @@ import type { LocalProject } from "../../src/endpoints/scan.ts";
 
 type Row = Record<string, unknown>;
 
-const disks = new WeakMap<BusinessWorld, Map<string, LocalProject[]>>();
+interface Computer {
+  folders: Map<string, LocalProject[]>;
+  commits: { folder: string; path: string; message: string }[];
+  pushFails?: string;
+}
 
-const disk = (world: BusinessWorld) => {
-  let found = disks.get(world);
+const computers = new WeakMap<BusinessWorld, Computer>();
+
+const computer = (world: BusinessWorld): Computer => {
+  let found = computers.get(world);
   if (!found) {
-    const made = new Map<string, LocalProject[]>();
-    disks.set(world, made);
-    world.backend.host = (command, args) =>
-      command === "scan_projects"
-        ? Promise.resolve(made.get(String(args?.folder)) ?? [])
-        : Promise.reject(new Error(`No host command ${command}.`));
+    const made: Computer = { folders: new Map(), commits: [] };
+    computers.set(world, made);
+    world.backend.host = async (command, args = {}) => {
+      if (command === "scan_projects") return made.folders.get(String(args.folder)) ?? [];
+      if (command === "replace_file") {
+        if (made.pushFails) throw new Error(made.pushFails);
+        made.commits.push({ folder: String(args.folder), path: String(args.path), message: String(args.message) });
+        return { commit: `c${made.commits.length}` };
+      }
+      throw new Error(`No host command ${command}.`);
+    };
     found = made;
   }
   return found;
 };
 
 const hold = (world: BusinessWorld, folder: string, project: LocalProject) => {
-  const map = disk(world);
+  const map = computer(world).folders;
   map.set(folder, [...(map.get(folder) ?? []), project]);
 };
 
@@ -31,6 +42,18 @@ const sizes = (list: string) =>
     .map((p) => p.trim())
     .filter(Boolean)
     .map((path, i) => ({ path, size: 100 + i }));
+
+Given("OmniSaaS runs on my computer", (world: BusinessWorld) => {
+  computer(world);
+});
+
+Given("OmniSaaS runs in the browser", (world: BusinessWorld) => {
+  world.backend.host = undefined;
+});
+
+Given("pushing to GitHub fails with {string}", (world: BusinessWorld, message: string) => {
+  computer(world).pushFails = message;
+});
 
 Given("my projects folder is {string}", async (world: BusinessWorld, folder: string) => {
   await world.backend.engine.updateGlobal({
@@ -51,16 +74,23 @@ Given("{string} holds {string} with no GitHub remote", (world: BusinessWorld, fo
 );
 
 When("I scan my projects folder", (world: BusinessWorld) => {
-  disk(world);
+  computer(world);
   return world.send("POST", "/scan-projects");
 });
 
 When("I scan my projects folder in the browser", (world: BusinessWorld) => world.send("POST", "/scan-projects"));
 
 Then("I am told this needs the desktop app", (world: BusinessWorld) => {
-  expect(world.reply?.status).toBe(501);
+  expect(world.reply?.status).toBe(400);
   expect(world.message()).toBe("Scanning a folder works in the desktop app.");
 });
+
+Then(
+  "{string} was committed to {string} as {string}",
+  (world: BusinessWorld, path: string, folder: string, message: string) => {
+    expect(computer(world).commits).toContainEqual({ folder, path, message });
+  },
+);
 
 Then("{string} no longer has the file {string}", async (world: BusinessWorld, projectName: string, path: string) => {
   const engine = world.backend.engine;

@@ -15,7 +15,7 @@ Feature: Swap a photo on your site
       """
     And the tour points at "Recently replaced" and says "Who changed what"
       """
-      Golden Sea's login photo was swapped for a warmer one. It went live as soon as it was saved.
+      Every file you replace shows up here with who changed it. It goes live as soon as it's saved.
       """
     And the tour points at "Replace a file" and says "Your turn"
       """

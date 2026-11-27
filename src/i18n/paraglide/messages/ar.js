@@ -41,7 +41,7 @@ export const tour_replace_2_title = /** @type {(inputs: Tour_Replace_2_TitleInpu
 };
 
 export const tour_replace_3_body = /** @type {(inputs: Tour_Replace_3_BodyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`بُدّلت صورة الدخول في Golden Sea بصورة أدفأ. نُشرت فور حفظها.`)
+	return /** @type {LocalizedString} */ (`كل ملف تستبدله يظهر هنا مع من غيّره. يُنشر فور حفظه.`)
 };
 
 export const tour_replace_3_target = /** @type {(inputs: Tour_Replace_3_TargetInputs) => LocalizedString} */ () => {

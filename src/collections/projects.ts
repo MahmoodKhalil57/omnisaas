@@ -1,6 +1,6 @@
 import type { CollectionConfig, PayloadRequest } from "payload";
 import type { CollectionSettings } from "saastemlycrm-design-system/contracts";
-import { IS_MOCK } from "../flags.ts";
+import { hostOf, uploadedBase64 } from "../host.ts";
 import { idOf, inLanguage, loggedIn, scalar, words } from "./shared.ts";
 import * as link from "../links.ts";
 
@@ -211,23 +211,10 @@ export const Changes: CollectionConfig = {
   defaultSort: "-createdAt",
   access: { read: loggedIn, create: loggedIn, update: () => false, delete: () => false },
   hooks: {
-    afterRead: [
-      ({ doc }: { doc: Row }) => {
-        if (typeof doc.sourceUrl === "string" && doc.sourceUrl) doc.url = doc.sourceUrl;
-        return doc;
-      },
-    ],
     beforeChange: [
       async ({ data, req, context }: { data: Row; req: PayloadRequest; context?: Row }) => {
         if (context?.seed) return data;
         const t = (text: { en: string; ar: string }) => inLanguage(req, text);
-        if (!IS_MOCK)
-          throw ruleError(
-            t({
-              en: "Replacing files on GitHub isn't connected yet, so nothing was changed.",
-              ar: "استبدال الملفات على GitHub غير مربوط بعد، لذا لم يتغيّر شيء.",
-            }),
-          );
         const target = idOf(data.replaces);
         const file = target
           ? ((await req.payload.findByID({
@@ -246,6 +233,36 @@ export const Changes: CollectionConfig = {
               ar: `${scalar(file.path)} ${kindOf(file.mimeType) === "image" ? "صورة" : "ملف " + scalar(file.mimeType)}، لذا يجب أن يكون بديله من النوع نفسه.`,
             }),
           );
+        const project = (await req.payload.findByID({
+          collection: "projects",
+          id: idOf(file.project) ?? "",
+          depth: 0,
+          disableErrors: true,
+        } as never)) as Row | null;
+        const name = scalar(project?.name);
+        if (!scalar(project?.folder))
+          throw ruleError(
+            t({
+              en: `Scan your projects folder first, so OmniSaaS knows where ${name} lives on this computer.`,
+              ar: `افحص مجلد مشاريعك أولًا، ليعرف OmniSaaS مكان ${name} على هذا الكمبيوتر.`,
+            }),
+          );
+        const host = hostOf(req);
+        const base64 = await uploadedBase64(req, "changes", scalar(data.filename));
+        if (!host || !base64)
+          throw ruleError(
+            t({ en: "Replacing a file works in the desktop app.", ar: "استبدال الملفات يعمل في تطبيق سطح المكتب." }),
+          );
+        const note = scalar(data.note);
+        const done = (await host("replace_file", {
+          folder: scalar(project?.folder),
+          path: scalar(file.path),
+          base64,
+          message: note ? `Replace ${scalar(file.path)}: ${note}` : `Replace ${scalar(file.path)}`,
+        }).catch((e: unknown) => {
+          throw ruleError(e instanceof Error ? e.message : String(e));
+        })) as { commit?: string } | undefined;
+        data.commit = scalar(done?.commit);
         data.madeBy = req.user?.id;
         data.project = idOf(file.project);
         data.title = scalar(file.path);
@@ -325,14 +342,15 @@ export const Changes: CollectionConfig = {
       },
     },
     {
-      name: "sourceUrl",
+      name: "commit",
       type: "text",
-      label: { en: "Demo file address", ar: "عنوان الملف التجريبي" },
+      label: { en: "Commit", ar: "الإيداع" },
       admin: {
-        hidden: true,
+        readOnly: true,
+        position: "sidebar",
         description: {
-          en: "Where a seeded replacement's file is served from, since seeds hold no file bytes.",
-          ar: "مصدر ملف الاستبدال المزروع، لأن البيانات المزروعة لا تحمل محتوى الملفات.",
+          en: "The commit that put this version in the project's repository.",
+          ar: "الإيداع الذي وضع هذه النسخة في مستودع المشروع.",
         },
       },
     },

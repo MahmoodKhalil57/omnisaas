@@ -27,16 +27,5 @@ const files = projects.flatMap((project) => {
   );
 });
 
-const replaced = JSON.parse(readFileSync(path.join(here, "src/seed/changes.json"), "utf8")) as {
-  replaces: string;
-  sourceUrl: string;
-  createdAt: string;
-}[];
-for (const change of replaced.toSorted((a, b) => a.createdAt.localeCompare(b.createdAt))) {
-  const file = files.find((f) => f.id === change.replaces);
-  if (!file) throw new Error(`changes.json replaces ${change.replaces}, which isn't a site file.`);
-  Object.assign(file, { liveUrl: change.sourceUrl, changedAt: change.createdAt });
-}
-
 writeFileSync(path.join(here, "src/seed/site-files.json"), JSON.stringify(files, null, 2) + "\n");
 console.log(`Wrote ${files.length} site files for ${projects.map((p) => p.id).join(", ")}.`);

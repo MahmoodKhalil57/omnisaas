@@ -36,7 +36,7 @@
   "dependencies": {
     "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.0.1",
     "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.0.1",
-    "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.0.1",
+    "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.0.2",
     "zod": "4.6.7"
   },
   "devDependencies": {

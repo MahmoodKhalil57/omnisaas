@@ -14,4 +14,4 @@ tauri-build = { version = "2.7.6", features = [] }
 
 [dependencies]
 tauri = { version = "2.12.7", features = [] }
-tauri-runner = { git = "https://github.com/MahmoodKhalil57/tauri-runner.git", tag = "v1.0.1" }
+tauri-runner = { git = "https://github.com/MahmoodKhalil57/tauri-runner.git", tag = "v1.0.2" }

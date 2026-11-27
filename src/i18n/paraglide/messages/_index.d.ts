@@ -44,7 +44,7 @@ export const tour_replace_2_title: ((inputs?: Tour_Replace_2_TitleInputs, option
 /**
 * | output |
 * | --- |
-* | "Golden Sea's login photo was swapped for a warmer one. It went live as soon as it was saved." |
+* | "Every file you replace shows up here with who changed it. It goes live as soon as it's saved." |
 *
 */
 export const tour_replace_3_body: ((inputs?: Tour_Replace_3_BodyInputs, options?: { locale?: "en" | "ar" }) => LocalizedString) & __ParaglideMessageMetadata<Tour_Replace_3_BodyInputs, { locale?: "en" | "ar" }, {}>;

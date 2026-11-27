@@ -19,7 +19,6 @@ Feature: Your projects folder
     When I scan my projects folder
     Then "Golden Sea" has the file "public/menu.pdf"
     And "Golden Sea" no longer has the file "public/estimate.html"
-    And "public/backgrounds/waves.jpg" on "Golden Sea" now shows "seaport.jpg"
     And the project "Golden Sea" has folder on this computer "C:\Sites\goldensea"
 
   Scenario: A folder that isn't a GitHub repository is skipped
@@ -31,6 +30,7 @@ Feature: Your projects folder
 
   Scenario: The projects folder has to be set first
     Given I am signed in as "You"
+    And my projects folder is ""
     When I scan my projects folder
     Then I am stopped with "Set your projects folder first."
 

@@ -1,9 +1,9 @@
 import type { Endpoint, PayloadRequest } from "payload";
 import { inLanguage, scalar } from "../collections/shared.ts";
 import { pagesUrl, repoOf, siteFile, slug } from "../files.ts";
+import { hostOf } from "../host.ts";
 
 type Row = Record<string, unknown>;
-type Host = (command: string, args?: Record<string, unknown>) => Promise<unknown>;
 
 export interface LocalProject {
   folder: string;
@@ -42,11 +42,11 @@ const scanProjects: Endpoint = {
     const workspace = (await req.payload.findGlobal({ slug: "workspace", depth: 0 } as never)) as Row;
     const folder = scalar(workspace.projectsFolder).trim();
     if (!folder) return deny(say(req, { en: "Set your projects folder first.", ar: "حدّد مجلد مشاريعك أولًا." }), 400);
-    const host = req.context?.host as Host | undefined;
+    const host = hostOf(req);
     if (!host)
       return deny(
         say(req, { en: "Scanning a folder works in the desktop app.", ar: "فحص المجلد يعمل في تطبيق سطح المكتب." }),
-        501,
+        400,
       );
     let found: LocalProject[];
     try {

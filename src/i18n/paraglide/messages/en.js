@@ -41,7 +41,7 @@ export const tour_replace_2_title = /** @type {(inputs: Tour_Replace_2_TitleInpu
 };
 
 export const tour_replace_3_body = /** @type {(inputs: Tour_Replace_3_BodyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Golden Sea's login photo was swapped for a warmer one. It went live as soon as it was saved.`)
+	return /** @type {LocalizedString} */ (`Every file you replace shows up here with who changed it. It goes live as soon as it's saved.`)
 };
 
 export const tour_replace_3_target = /** @type {(inputs: Tour_Replace_3_TargetInputs) => LocalizedString} */ () => {

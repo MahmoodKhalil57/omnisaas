@@ -7,7 +7,7 @@
       "dependencies": {
         "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.0.1",
         "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.0.1",
-        "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.0.1",
+        "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.0.2",
         "zod": "4.6.7",
       },
       "devDependencies": {
@@ -854,7 +854,7 @@
 
     "tapable": ["tapable@2.3.4", "", {}, "sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg=="],
 
-    "tauri-runner": ["tauri-runner@github:MahmoodKhalil57/tauri-runner#0d9c65a", { "dependencies": { "@tauri-apps/api": "^2.12.5", "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.0.1" }, "hasInstallScript": true }, "MahmoodKhalil57-tauri-runner-0d9c65a", "sha512-pMIlCHKaE8BZq6KwC+Xqe0caR34/jDv7Tt85MnyWNVmvotFWpVBBQSyfTRFGatAAyf+N022TMhMD4X444lu1mA=="],
+    "tauri-runner": ["tauri-runner@github:MahmoodKhalil57/tauri-runner#55556f7", { "dependencies": { "@tauri-apps/api": "^2.12.5", "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.0.1" }, "hasInstallScript": true }, "MahmoodKhalil57-tauri-runner-55556f7", "sha512-iScZZq4sB7hwqKU/AGPGXgxq2UUCBaNeS27pIKsirXoqGScD4xAEr3fKK+47Y58fZiGxR9z13I55Tj3CoIEX+A=="],
 
     "test-runner": ["test-runner@github:MahmoodKhalil57/test-runner#210381c", { "dependencies": { "@cucumber/gherkin": "32.2.0", "@cucumber/messages": "27.2.0", "axe-core": "4.14.1", "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.0.1", "quickpickle": "1.11.2", "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.0.1" }, "peerDependencies": { "payload": "3.94.0", "vite-plus": "1.7.0" }, "hasInstallScript": true }, "MahmoodKhalil57-test-runner-210381c", "sha512-pMhn2Brrpw+C8ybwW5tt405Po5t9eeK/VpXeRvy3G3YXI7WXsu5DSxmBx2sgv/38FBgZ/HNG+5OhmKTvpESnYA=="],
 
