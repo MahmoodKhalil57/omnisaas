@@ -1,4 +1,4 @@
 {
   "extends": "saastemlycrm-design-system/tsconfig.json",
-  "include": ["src", "app", "features", "vite.config.ts", "seed-files.ts"]
+  "include": ["src", "features", "vite.config.ts", "seed-files.ts"]
 }
