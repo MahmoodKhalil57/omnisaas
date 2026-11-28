@@ -9,7 +9,7 @@ export default defineProject({
   base: "/omnisaas/",
   properNouns: ["OmniSaaS", "Golden Sea", "GitHub"],
   apps: { desktop: "dist-desktop" },
-  backend: ({ banner }) => mockBackend({ banner }),
+  backend: ({ banner, mode }) => mockBackend({ banner, precache: mode !== "desktop" }),
   clients: ["tauri-runner/client", "mock-runner/client"],
   test: { projects: testRunner({ playwright }), coverage: impactCoverage() },
 });
