@@ -5,9 +5,9 @@ import type { CollectionConfig } from "payload";
 export const PROJECTS = t("collections_catalogs_projects");
 export const READ_ONLY: Config<CollectionConfig["access"]> = {
   read: "#lib.collections.loggedIn",
-  create: "#collections.catalogs.readOnlyCreate",
-  update: "#collections.catalogs.readOnlyUpdate",
-  delete: "#collections.catalogs.readOnlyDelete",
+  create: "#backend.collections.catalogs.readOnlyCreate",
+  update: "#backend.collections.catalogs.readOnlyUpdate",
+  delete: "#backend.collections.catalogs.readOnlyDelete",
 };
 
 export const project = {

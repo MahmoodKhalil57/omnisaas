@@ -39,8 +39,8 @@ export const Projects: Config<CollectionConfig> = {
           type: "text",
           label: t("collections_projects_projects_1_repo_label"),
           required: true,
-          validate: "#collections.projects.projectsRepoValidate",
-          hooks: { beforeValidate: ["#collections.projects.projectsRepoBeforeValidate"] },
+          validate: "#backend.collections.projects.projectsRepoValidate",
+          hooks: { beforeValidate: ["#backend.collections.projects.projectsRepoBeforeValidate"] },
           admin: {
             description: t("collections_projects_projects_1_repo_description"),
             placeholder: t("collections_projects_projects_1_repo_placeholder"),
@@ -64,8 +64,8 @@ export const Projects: Config<CollectionConfig> = {
       type: "text",
       label: t("collections_projects_projects_site_url_label"),
       required: true,
-      validate: "#collections.projects.projectsSiteUrlValidate",
-      hooks: { beforeValidate: ["#collections.projects.projectsSiteUrlBeforeValidate"] },
+      validate: "#backend.collections.projects.projectsSiteUrlValidate",
+      hooks: { beforeValidate: ["#backend.collections.projects.projectsSiteUrlBeforeValidate"] },
       admin: {
         description: t("collections_projects_projects_site_url_description"),
         placeholder: t("collections_projects_projects_site_url_placeholder"),
@@ -110,12 +110,12 @@ export const SiteFiles: Config<CollectionConfig> = {
   },
   access: {
     read: "#lib.collections.loggedIn",
-    create: "#collections.projects.siteFilesAccessCreate",
-    update: "#collections.projects.siteFilesAccessUpdate",
-    delete: "#collections.projects.siteFilesAccessDelete",
+    create: "#backend.collections.projects.siteFilesAccessCreate",
+    update: "#backend.collections.projects.siteFilesAccessUpdate",
+    delete: "#backend.collections.projects.siteFilesAccessDelete",
   },
   hooks: {
-    afterRead: ["#collections.projects.siteFilesAfterRead"],
+    afterRead: ["#backend.collections.projects.siteFilesAfterRead"],
   },
   fields: [
     {

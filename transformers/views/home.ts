@@ -1,6 +1,6 @@
 import { view, type ViewHeader } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
-import { homeActions } from "../../payloadcms-config/actions/projects.ts";
+import { homeActions } from "../../payloadcms-config-frontend/actions/projects.ts";
 import { m } from "#i18n/messages.js";
 import { home } from "../../validators/home.ts";
 

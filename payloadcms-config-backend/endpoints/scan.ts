@@ -4,5 +4,5 @@ import type { Endpoint } from "payload";
 export const scanProjects: Config<Endpoint> = {
   path: "/scan-projects",
   method: "post",
-  handler: "#endpoints.scan.scanProjects",
+  handler: "#backend.endpoints.scan.scanProjects",
 };

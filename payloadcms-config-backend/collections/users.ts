@@ -17,9 +17,9 @@ export const Users: Config<CollectionConfig> = {
   },
   access: {
     read: "#lib.collections.loggedIn",
-    create: "#collections.users.usersAccessCreate",
+    create: "#backend.collections.users.usersAccessCreate",
     update: "#lib.collections.loggedIn",
-    delete: "#collections.users.usersAccessDelete",
+    delete: "#backend.collections.users.usersAccessDelete",
   },
   fields: [
     {
