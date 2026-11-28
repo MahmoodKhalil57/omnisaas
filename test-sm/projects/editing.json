@@ -88,15 +88,22 @@
             "text": "\"harbour-cafe\" has the collection \"orders\" with the field \"total\" labelled by \"orders_total\""
           }
         },
-        "When I change the label key of \"total\" in the collection \"orders\" of \"harbour-cafe\" to \"orders_amount\"": {
+        "When I label \"total\" in the collection \"orders\" of \"harbour-cafe\" as \"Order total\" and \"إجمالي الطلب\"": {
           "target": "7",
           "meta": {
             "keyword": "When ",
-            "text": "I change the label key of \"total\" in the collection \"orders\" of \"harbour-cafe\" to \"orders_amount\""
+            "text": "I label \"total\" in the collection \"orders\" of \"harbour-cafe\" as \"Order total\" and \"إجمالي الطلب\""
+          }
+        },
+        "When I add the text field \"note\" labelled \"Note\" and \"ملاحظة\" to the collection \"orders\" of \"harbour-cafe\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "When ",
+            "text": "I add the text field \"note\" labelled \"Note\" and \"ملاحظة\" to the collection \"orders\" of \"harbour-cafe\""
           }
         },
         "When I write the test \"test-sm/orders.json\" of \"harbour-cafe\" as:": {
-          "target": "9",
+          "target": "14",
           "meta": {
             "keyword": "When ",
             "text": "I write the test \"test-sm/orders.json\" of \"harbour-cafe\" as:",
@@ -105,18 +112,15 @@
             }
           }
         },
-        "When I write the test \"test-sm/orders.json\" of \"harbour-cafe\" as: (2)": {
-          "target": "12",
+        "When I clear the first step of \"test-sm/orders.json\" in \"harbour-cafe\"": {
+          "target": "17",
           "meta": {
             "keyword": "When ",
-            "text": "I write the test \"test-sm/orders.json\" of \"harbour-cafe\" as:",
-            "docString": {
-              "content": "This is not Gherkin"
-            }
+            "text": "I clear the first step of \"test-sm/orders.json\" in \"harbour-cafe\""
           }
         },
         "Then every value in \"../goldensea\" and \".\" opens in the editors and saves back unchanged": {
-          "target": "14",
+          "target": "20",
           "meta": {
             "keyword": "Then ",
             "text": "every value in \"../goldensea\" and \".\" opens in the editors and saves back unchanged"
@@ -143,11 +147,11 @@
         "label": ""
       },
       "on": {
-        "Then the folder \"harbour-cafe\" has \"payloadcms-config-backend/collections/orders.json\" holding the label key \"orders_amount\"": {
+        "Then the folder \"harbour-cafe\" has \"messages/config/collections/orders/en.json\" with \"orders_total\" reading \"Order total\"": {
           "target": "8",
           "meta": {
             "keyword": "Then ",
-            "text": "the folder \"harbour-cafe\" has \"payloadcms-config-backend/collections/orders.json\" holding the label key \"orders_amount\""
+            "text": "the folder \"harbour-cafe\" has \"messages/config/collections/orders/en.json\" with \"orders_total\" reading \"Order total\""
           }
         }
       }
@@ -157,11 +161,11 @@
         "label": ""
       },
       "on": {
-        "✓ Changing a field's label key writes the collection file": {
-          "target": "Changing a field's label key writes the collection file",
+        "And the folder \"harbour-cafe\" has \"messages/config/collections/orders/ar.json\" with \"orders_total\" reading \"إجمالي الطلب\"": {
+          "target": "9",
           "meta": {
-            "end": true,
-            "label": ""
+            "keyword": "And ",
+            "text": "the folder \"harbour-cafe\" has \"messages/config/collections/orders/ar.json\" with \"orders_total\" reading \"إجمالي الطلب\""
           }
         }
       }
@@ -171,11 +175,11 @@
         "label": ""
       },
       "on": {
-        "Then the test \"test-sm/orders.json\" of \"harbour-cafe\" has 2 scenarios": {
+        "And \"harbour-cafe\" has the collection \"orders\" with the field \"total\" labelled by \"orders_total\"": {
           "target": "10",
           "meta": {
-            "keyword": "Then ",
-            "text": "the test \"test-sm/orders.json\" of \"harbour-cafe\" has 2 scenarios"
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" has the collection \"orders\" with the field \"total\" labelled by \"orders_total\""
           }
         }
       }
@@ -185,11 +189,11 @@
         "label": ""
       },
       "on": {
-        "And the folder \"harbour-cafe\" has \"test-sm/orders.json\" as a test with 2 scenarios": {
-          "target": "11",
+        "✓ Changing a field's label writes its English and Arabic text": {
+          "target": "Changing a field's label writes its English and Arabic text",
           "meta": {
-            "keyword": "And ",
-            "text": "the folder \"harbour-cafe\" has \"test-sm/orders.json\" as a test with 2 scenarios"
+            "end": true,
+            "label": ""
           }
         }
       }
@@ -199,11 +203,11 @@
         "label": ""
       },
       "on": {
-        "✓ Editing a test's Gherkin writes the test machine": {
-          "target": "Editing a test's Gherkin writes the test machine",
+        "Then the folder \"harbour-cafe\" has \"payloadcms-config-backend/collections/orders.json\" holding the label key \"collections_orders_orders_fields_1_label\"": {
+          "target": "12",
           "meta": {
-            "end": true,
-            "label": ""
+            "keyword": "Then ",
+            "text": "the folder \"harbour-cafe\" has \"payloadcms-config-backend/collections/orders.json\" holding the label key \"collections_orders_orders_fields_1_label\""
           }
         }
       }
@@ -213,11 +217,11 @@
         "label": ""
       },
       "on": {
-        "Then the test \"test-sm/orders.json\" of \"harbour-cafe\" has 1 scenarios": {
+        "And the folder \"harbour-cafe\" has \"messages/config/collections/orders/en.json\" with \"collections_orders_orders_fields_1_label\" reading \"Note\"": {
           "target": "13",
           "meta": {
-            "keyword": "Then ",
-            "text": "the test \"test-sm/orders.json\" of \"harbour-cafe\" has 1 scenarios"
+            "keyword": "And ",
+            "text": "the folder \"harbour-cafe\" has \"messages/config/collections/orders/en.json\" with \"collections_orders_orders_fields_1_label\" reading \"Note\""
           }
         }
       }
@@ -227,8 +231,8 @@
         "label": ""
       },
       "on": {
-        "✓ Gherkin that doesn't parse is refused": {
-          "target": "Gherkin that doesn't parse is refused",
+        "✓ A new field gets a text key of its own": {
+          "target": "A new field gets a text key of its own",
           "meta": {
             "end": true,
             "label": ""
@@ -237,6 +241,90 @@
       }
     },
     "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the test \"test-sm/orders.json\" of \"harbour-cafe\" has 2 scenarios": {
+          "target": "15",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the test \"test-sm/orders.json\" of \"harbour-cafe\" has 2 scenarios"
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the folder \"harbour-cafe\" has \"test-sm/orders.json\" as a test with 2 scenarios": {
+          "target": "16",
+          "meta": {
+            "keyword": "And ",
+            "text": "the folder \"harbour-cafe\" has \"test-sm/orders.json\" as a test with 2 scenarios"
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Editing a test's scenarios writes the test machine": {
+          "target": "Editing a test's scenarios writes the test machine",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the test \"test-sm/orders.json\" of \"harbour-cafe\" has 1 scenarios": {
+          "target": "18",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the test \"test-sm/orders.json\" of \"harbour-cafe\" has 1 scenarios"
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the folder \"harbour-cafe\" has \"test-sm/orders.json\" as a test with 1 scenarios": {
+          "target": "19",
+          "meta": {
+            "keyword": "And ",
+            "text": "the folder \"harbour-cafe\" has \"test-sm/orders.json\" as a test with 1 scenarios"
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A step with no words is refused": {
+          "target": "A step with no words is refused",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "20": {
       "meta": {
         "label": ""
       },
@@ -275,33 +363,43 @@
         }
       }
     },
-    "Changing a field's label key writes the collection file": {
+    "Changing a field's label writes its English and Arabic text": {
       "type": "final",
       "meta": {
-        "label": "Changing a field's label key writes the collection file",
+        "label": "Changing a field's label writes its English and Arabic text",
         "scenario": {
           "keyword": "Scenario",
-          "name": "Changing a field's label key writes the collection file"
+          "name": "Changing a field's label writes its English and Arabic text"
         }
       }
     },
-    "Editing a test's Gherkin writes the test machine": {
+    "A new field gets a text key of its own": {
       "type": "final",
       "meta": {
-        "label": "Editing a test's Gherkin writes the test machine",
+        "label": "A new field gets a text key of its own",
         "scenario": {
           "keyword": "Scenario",
-          "name": "Editing a test's Gherkin writes the test machine"
+          "name": "A new field gets a text key of its own"
         }
       }
     },
-    "Gherkin that doesn't parse is refused": {
+    "Editing a test's scenarios writes the test machine": {
       "type": "final",
       "meta": {
-        "label": "Gherkin that doesn't parse is refused",
+        "label": "Editing a test's scenarios writes the test machine",
         "scenario": {
           "keyword": "Scenario",
-          "name": "Gherkin that doesn't parse is refused"
+          "name": "Editing a test's scenarios writes the test machine"
+        }
+      }
+    },
+    "A step with no words is refused": {
+      "type": "final",
+      "meta": {
+        "label": "A step with no words is refused",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A step with no words is refused"
         }
       }
     },

@@ -102,6 +102,6 @@ Then(
     const project = await projectNamed(world, projectName);
     const collection = kind === "tour" ? "tour-scripts" : "tests";
     const [row] = await find(world, collection, { project: { equals: project.id }, feature: { equals: feature } });
-    expect(row?.scenarios).toBe(scenarios);
+    expect(row?.scenarioCount).toBe(scenarios);
   },
 );

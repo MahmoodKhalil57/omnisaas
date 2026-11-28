@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { messageRows } from "./transformers/catalogs.ts";
-import { KIND_COLLECTION, entriesOf, type Row } from "./custom-ts-frontend/lenses.ts";
+import { KIND_COLLECTION, type Row } from "./custom-ts-frontend/lenses.ts";
+import { editorRows } from "./custom-ts-backend/collections/editors.ts";
 import { siteFile, slug } from "./transformers/files.ts";
 import type { Text } from "./validators/scan.ts";
 
@@ -54,10 +55,7 @@ const editors = new Map<string, Row[]>(Object.values(KIND_COLLECTION).map((c) =>
 const cached: Row[] = [];
 for (const p of projects.filter((x) => x.id === "omnisaas")) {
   const texts = textsOf(rootOf(p.id));
-  const words: Record<string, string> = {};
-  for (const f of texts.filter((x) => x.path.startsWith("messages/config/") && x.path.endsWith("/en.json")))
-    Object.assign(words, JSON.parse(f.text));
-  for (const f of texts.filter((x) => !x.path.startsWith("messages/"))) {
+  for (const f of texts)
     cached.push({
       id: `${p.id}--${slug.parse(f.path)}`,
       project: p.id,
@@ -65,15 +63,7 @@ for (const p of projects.filter((x) => x.id === "omnisaas")) {
       area: f.path.split("/")[0],
       text: f.text,
     });
-    for (const e of entriesOf(f.path, f.text, (k) => words[k] ?? k))
-      editors.get(KIND_COLLECTION[e.kind])!.push({
-        id: `${p.id}--${slug.parse(`${f.path} ${e.name || "file"}`)}`,
-        project: p.id,
-        file: f.path,
-        name: e.name,
-        ...e.row,
-      });
-  }
+  for (const [collection, rows] of editorRows(p.id, texts)) editors.get(collection)!.push(...rows);
 }
 
 const write = (name: string, rows: unknown[]) => writeFileSync(seed(name), JSON.stringify(rows, null, 2) + "\n");

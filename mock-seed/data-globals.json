@@ -35,7 +35,10 @@
         "rest": "",
         "order": "name,type,label,admin",
         "path": "0",
-        "depth": 0
+        "depth": 0,
+        "labelAr": "مجلد المشاريع",
+        "description": "The folder that holds your projects, one subfolder each. Scan it from the home page to bring them in.",
+        "descriptionAr": "المجلد الذي يضم مشاريعك، مجلد فرعي لكل مشروع. افحصه من الصفحة الرئيسية لإضافتها."
       },
       {
         "blockType": "field",
@@ -55,12 +58,25 @@
         "rest": "",
         "order": "name,type,label,admin",
         "path": "1",
-        "depth": 0
+        "depth": 0,
+        "labelAr": "آخر فحص",
+        "description": "When the folder was last scanned.",
+        "descriptionAr": "آخر مرة فُحص فيها المجلد."
       }
     ],
     "adminRest": "",
     "adminOrder": "group,description",
     "rest": "",
-    "order": "slug,label,admin,access,fields"
+    "order": "slug,label,admin,access,fields",
+    "singular": "",
+    "singularAr": "",
+    "plural": "",
+    "pluralAr": "",
+    "label": "Workspace",
+    "labelAr": "مساحة العمل",
+    "group": "Configuration",
+    "groupAr": "الإعدادات",
+    "description": "Where your projects live on this computer.",
+    "descriptionAr": "مكان مشاريعك على هذا الكمبيوتر."
   }
 ]

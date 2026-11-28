@@ -4,55 +4,482 @@
     "project": "omnisaas",
     "file": "payloadcms-config-frontend/pages/home.json",
     "name": "homePage",
-    "json": "{\n  \"$use\": \"#lib.ds.widgets\",\n  \"with\": [\n    {\n      \"header\": {\n        \"$use\": \"#lib.ds.header\",\n        \"with\": [\n          {\n            \"rows\": 2,\n            \"data\": {\n              \"$ref\": \"payloadcms-config-frontend/queries/home.json#/home\"\n            },\n            \"format\": {\n              \"$fn\": \"#transformers.views.home.homeHeader\"\n            }\n          }\n        ]\n      },\n      \"widgets\": [\n        {\n          \"$use\": \"#frontend.widgets.connections.connectionCard\",\n          \"with\": [\n            {\n              \"provider\": \"github\",\n              \"label\": {\n                \"$t\": \"pages_home_github\"\n              },\n              \"title\": {\n                \"$t\": \"pages_home_home_page_widgets_0_title\"\n              },\n              \"subhead\": {\n                \"$t\": \"pages_home_home_page_widgets_0_subhead\"\n              }\n            }\n          ]\n        },\n        {\n          \"$use\": \"#frontend.widgets.connections.connectionCard\",\n          \"with\": [\n            {\n              \"provider\": \"cloudflare\",\n              \"label\": {\n                \"$t\": \"pages_home_cloudflare\"\n              },\n              \"title\": {\n                \"$t\": \"pages_home_home_page_widgets_1_title\"\n              },\n              \"subhead\": {\n                \"$t\": \"pages_home_home_page_widgets_1_subhead\"\n              }\n            }\n          ]\n        },\n        {\n          \"title\": {\n            \"$t\": \"pages_home_home_page_widgets_2_title\"\n          },\n          \"subhead\": {\n            \"$t\": \"pages_home_home_page_widgets_2_subhead\"\n          },\n          \"size\": \"full\",\n          \"rows\": 6,\n          \"collection\": {\n            \"collection\": \"projects\",\n            \"key\": \"projects\",\n            \"layout\": \"cards\",\n            \"columns\": [\n              \"name\",\n              \"repo\",\n              \"siteUrl\",\n              \"lastChangedAt\"\n            ],\n            \"sort\": \"name\",\n            \"hide\": [\n              \"export\",\n              \"around\",\n              \"select\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}"
+    "value": {
+      "$use": "#lib.ds.widgets",
+      "with": [
+        {
+          "header": {
+            "$use": "#lib.ds.header",
+            "with": [
+              {
+                "rows": 2,
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/home"
+                },
+                "format": {
+                  "$fn": "#transformers.views.home.homeHeader"
+                }
+              }
+            ]
+          },
+          "widgets": [
+            {
+              "$use": "#frontend.widgets.connections.connectionCard",
+              "with": [
+                {
+                  "provider": "github",
+                  "label": {
+                    "$t": "pages_home_github"
+                  },
+                  "title": {
+                    "$t": "pages_home_home_page_widgets_0_title"
+                  },
+                  "subhead": {
+                    "$t": "pages_home_home_page_widgets_0_subhead"
+                  }
+                }
+              ]
+            },
+            {
+              "$use": "#frontend.widgets.connections.connectionCard",
+              "with": [
+                {
+                  "provider": "cloudflare",
+                  "label": {
+                    "$t": "pages_home_cloudflare"
+                  },
+                  "title": {
+                    "$t": "pages_home_home_page_widgets_1_title"
+                  },
+                  "subhead": {
+                    "$t": "pages_home_home_page_widgets_1_subhead"
+                  }
+                }
+              ]
+            },
+            {
+              "title": {
+                "$t": "pages_home_home_page_widgets_2_title"
+              },
+              "subhead": {
+                "$t": "pages_home_home_page_widgets_2_subhead"
+              },
+              "size": "full",
+              "rows": 6,
+              "collection": {
+                "collection": "projects",
+                "key": "projects",
+                "layout": "cards",
+                "columns": ["name", "repo", "siteUrl", "lastChangedAt"],
+                "sort": "name",
+                "hide": ["export", "around", "select"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "words": {
+      "pages_home_github": "GitHub",
+      "pages_home_home_page_widgets_0_title": "GitHub",
+      "pages_home_home_page_widgets_0_subhead": "Uses your GitHub CLI (gh) sign-in to read and replace files in your site repositories.",
+      "pages_home_cloudflare": "Cloudflare",
+      "pages_home_home_page_widgets_1_title": "Cloudflare",
+      "pages_home_home_page_widgets_1_subhead": "Uses your Wrangler sign-in to work with your Cloudflare account.",
+      "pages_home_home_page_widgets_2_title": "Projects",
+      "pages_home_home_page_widgets_2_subhead": "Each website you own."
+    }
   },
   {
     "id": "omnisaas--payloadcms-config-frontend-pages-project-json-data",
     "project": "omnisaas",
     "file": "payloadcms-config-frontend/pages/project.json",
     "name": "data",
-    "json": "{\n  \"$use\": \"#lib.ds.widgets\",\n  \"with\": [\n    {\n      \"widgets\": [\n        {\n          \"title\": {\n            \"$t\": \"pages_project_data_collections\"\n          },\n          \"size\": \"full\",\n          \"rows\": 8,\n          \"collection\": {\n            \"collection\": \"data-collections\",\n            \"key\": \"data-collections\",\n            \"layout\": \"table\",\n            \"where\": {\n              \"project\": {\n                \"equals\": \"$doc.id\"\n              }\n            },\n            \"columns\": [\n              \"title\",\n              \"slug\",\n              \"file\"\n            ],\n            \"hide\": [\n              \"export\",\n              \"around\",\n              \"select\"\n            ],\n            \"sort\": \"slug\"\n          }\n        },\n        {\n          \"title\": {\n            \"$t\": \"pages_project_data_globals\"\n          },\n          \"size\": \"full\",\n          \"rows\": 8,\n          \"collection\": {\n            \"collection\": \"data-globals\",\n            \"key\": \"data-globals\",\n            \"layout\": \"table\",\n            \"where\": {\n              \"project\": {\n                \"equals\": \"$doc.id\"\n              }\n            },\n            \"columns\": [\n              \"title\",\n              \"slug\",\n              \"file\"\n            ],\n            \"hide\": [\n              \"export\",\n              \"around\",\n              \"select\"\n            ],\n            \"sort\": \"slug\"\n          }\n        }\n      ]\n    }\n  ]\n}"
+    "value": {
+      "$use": "#lib.ds.widgets",
+      "with": [
+        {
+          "widgets": [
+            {
+              "title": {
+                "$t": "pages_project_data_collections"
+              },
+              "size": "full",
+              "rows": 8,
+              "collection": {
+                "collection": "data-collections",
+                "key": "data-collections",
+                "layout": "table",
+                "where": {
+                  "project": {
+                    "equals": "$doc.id"
+                  }
+                },
+                "columns": ["title", "slug", "file"],
+                "hide": ["export", "around", "select"],
+                "sort": "slug"
+              }
+            },
+            {
+              "title": {
+                "$t": "pages_project_data_globals"
+              },
+              "size": "full",
+              "rows": 8,
+              "collection": {
+                "collection": "data-globals",
+                "key": "data-globals",
+                "layout": "table",
+                "where": {
+                  "project": {
+                    "equals": "$doc.id"
+                  }
+                },
+                "columns": ["title", "slug", "file"],
+                "hide": ["export", "around", "select"],
+                "sort": "slug"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "words": {
+      "pages_project_data_collections": "Collections",
+      "pages_project_data_globals": "Settings"
+    }
   },
   {
     "id": "omnisaas--payloadcms-config-frontend-pages-project-json-screens",
     "project": "omnisaas",
     "file": "payloadcms-config-frontend/pages/project.json",
     "name": "screens",
-    "json": "{\n  \"$use\": \"#lib.ds.widgets\",\n  \"with\": [\n    {\n      \"widgets\": [\n        {\n          \"title\": {\n            \"$t\": \"pages_project_pages\"\n          },\n          \"size\": \"full\",\n          \"rows\": 8,\n          \"collection\": {\n            \"collection\": \"pages\",\n            \"key\": \"pages\",\n            \"layout\": \"table\",\n            \"where\": {\n              \"project\": {\n                \"equals\": \"$doc.id\"\n              }\n            },\n            \"columns\": [\n              \"name\",\n              \"file\"\n            ],\n            \"hide\": [\n              \"export\",\n              \"around\",\n              \"select\"\n            ],\n            \"sort\": \"name\"\n          }\n        },\n        {\n          \"title\": {\n            \"$t\": \"pages_project_endpoints\"\n          },\n          \"size\": \"full\",\n          \"rows\": 8,\n          \"collection\": {\n            \"collection\": \"endpoints\",\n            \"key\": \"endpoints\",\n            \"layout\": \"table\",\n            \"where\": {\n              \"project\": {\n                \"equals\": \"$doc.id\"\n              }\n            },\n            \"columns\": [\n              \"method\",\n              \"path\",\n              \"handler\"\n            ],\n            \"hide\": [\n              \"export\",\n              \"around\",\n              \"select\"\n            ],\n            \"sort\": \"path\"\n          }\n        }\n      ]\n    }\n  ]\n}"
+    "value": {
+      "$use": "#lib.ds.widgets",
+      "with": [
+        {
+          "widgets": [
+            {
+              "title": {
+                "$t": "pages_project_pages"
+              },
+              "size": "full",
+              "rows": 8,
+              "collection": {
+                "collection": "pages",
+                "key": "pages",
+                "layout": "table",
+                "where": {
+                  "project": {
+                    "equals": "$doc.id"
+                  }
+                },
+                "columns": ["name", "file"],
+                "hide": ["export", "around", "select"],
+                "sort": "name"
+              }
+            },
+            {
+              "title": {
+                "$t": "pages_project_endpoints"
+              },
+              "size": "full",
+              "rows": 8,
+              "collection": {
+                "collection": "endpoints",
+                "key": "endpoints",
+                "layout": "table",
+                "where": {
+                  "project": {
+                    "equals": "$doc.id"
+                  }
+                },
+                "columns": ["method", "path", "handler"],
+                "hide": ["export", "around", "select"],
+                "sort": "path"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "words": {
+      "pages_project_pages": "Screens",
+      "pages_project_endpoints": "Endpoints"
+    }
   },
   {
     "id": "omnisaas--payloadcms-config-frontend-pages-project-json-rules",
     "project": "omnisaas",
     "file": "payloadcms-config-frontend/pages/project.json",
     "name": "rules",
-    "json": "{\n  \"$use\": \"#lib.ds.widgets\",\n  \"with\": [\n    {\n      \"widgets\": [\n        {\n          \"title\": {\n            \"$t\": \"pages_project_machines\"\n          },\n          \"size\": \"full\",\n          \"rows\": 8,\n          \"collection\": {\n            \"collection\": \"machines\",\n            \"key\": \"machines\",\n            \"layout\": \"table\",\n            \"where\": {\n              \"project\": {\n                \"equals\": \"$doc.id\"\n              }\n            },\n            \"columns\": [\n              \"machineId\",\n              \"initial\",\n              \"file\"\n            ],\n            \"hide\": [\n              \"export\",\n              \"around\",\n              \"select\"\n            ],\n            \"sort\": \"machineId\"\n          }\n        },\n        {\n          \"title\": {\n            \"$t\": \"pages_project_values\"\n          },\n          \"size\": \"full\",\n          \"rows\": 8,\n          \"collection\": {\n            \"collection\": \"values\",\n            \"key\": \"values\",\n            \"layout\": \"table\",\n            \"where\": {\n              \"project\": {\n                \"equals\": \"$doc.id\"\n              }\n            },\n            \"columns\": [\n              \"name\",\n              \"file\"\n            ],\n            \"hide\": [\n              \"export\",\n              \"around\",\n              \"select\"\n            ],\n            \"sort\": \"file\"\n          }\n        }\n      ]\n    }\n  ]\n}"
+    "value": {
+      "$use": "#lib.ds.widgets",
+      "with": [
+        {
+          "widgets": [
+            {
+              "title": {
+                "$t": "pages_project_machines"
+              },
+              "size": "full",
+              "rows": 8,
+              "collection": {
+                "collection": "machines",
+                "key": "machines",
+                "layout": "table",
+                "where": {
+                  "project": {
+                    "equals": "$doc.id"
+                  }
+                },
+                "columns": ["machineId", "initial", "file"],
+                "hide": ["export", "around", "select"],
+                "sort": "machineId"
+              }
+            },
+            {
+              "title": {
+                "$t": "pages_project_values"
+              },
+              "size": "full",
+              "rows": 8,
+              "collection": {
+                "collection": "values",
+                "key": "values",
+                "layout": "table",
+                "where": {
+                  "project": {
+                    "equals": "$doc.id"
+                  }
+                },
+                "columns": ["name", "file"],
+                "hide": ["export", "around", "select"],
+                "sort": "file"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "words": {
+      "pages_project_machines": "Business rules",
+      "pages_project_values": "Values"
+    }
   },
   {
     "id": "omnisaas--payloadcms-config-frontend-pages-project-json-tests",
     "project": "omnisaas",
     "file": "payloadcms-config-frontend/pages/project.json",
     "name": "tests",
-    "json": "{\n  \"$use\": \"#lib.ds.widgets\",\n  \"with\": [\n    {\n      \"widgets\": [\n        {\n          \"title\": {\n            \"$t\": \"pages_project_tests\"\n          },\n          \"size\": \"full\",\n          \"rows\": 8,\n          \"collection\": {\n            \"collection\": \"tests\",\n            \"key\": \"tests\",\n            \"layout\": \"table\",\n            \"where\": {\n              \"project\": {\n                \"equals\": \"$doc.id\"\n              }\n            },\n            \"columns\": [\n              \"feature\",\n              \"scenarios\",\n              \"file\"\n            ],\n            \"hide\": [\n              \"export\",\n              \"around\",\n              \"select\"\n            ],\n            \"sort\": \"file\"\n          }\n        }\n      ]\n    }\n  ]\n}"
+    "value": {
+      "$use": "#lib.ds.widgets",
+      "with": [
+        {
+          "widgets": [
+            {
+              "title": {
+                "$t": "pages_project_tests"
+              },
+              "size": "full",
+              "rows": 8,
+              "collection": {
+                "collection": "tests",
+                "key": "tests",
+                "layout": "table",
+                "where": {
+                  "project": {
+                    "equals": "$doc.id"
+                  }
+                },
+                "columns": ["feature", "scenarios", "file"],
+                "hide": ["export", "around", "select"],
+                "sort": "file"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "words": {
+      "pages_project_tests": "Tests"
+    }
   },
   {
     "id": "omnisaas--payloadcms-config-frontend-pages-project-json-tours",
     "project": "omnisaas",
     "file": "payloadcms-config-frontend/pages/project.json",
     "name": "tours",
-    "json": "{\n  \"$use\": \"#lib.ds.widgets\",\n  \"with\": [\n    {\n      \"widgets\": [\n        {\n          \"title\": {\n            \"$t\": \"pages_project_tours\"\n          },\n          \"size\": \"full\",\n          \"rows\": 8,\n          \"collection\": {\n            \"collection\": \"tours\",\n            \"key\": \"tours\",\n            \"layout\": \"table\",\n            \"where\": {\n              \"project\": {\n                \"equals\": \"$doc.id\"\n              }\n            },\n            \"columns\": [\n              \"feature\",\n              \"scenarios\",\n              \"file\"\n            ],\n            \"hide\": [\n              \"export\",\n              \"around\",\n              \"select\"\n            ],\n            \"sort\": \"file\"\n          }\n        }\n      ]\n    }\n  ]\n}"
+    "value": {
+      "$use": "#lib.ds.widgets",
+      "with": [
+        {
+          "widgets": [
+            {
+              "title": {
+                "$t": "pages_project_tours"
+              },
+              "size": "full",
+              "rows": 8,
+              "collection": {
+                "collection": "tours",
+                "key": "tours",
+                "layout": "table",
+                "where": {
+                  "project": {
+                    "equals": "$doc.id"
+                  }
+                },
+                "columns": ["feature", "scenarios", "file"],
+                "hide": ["export", "around", "select"],
+                "sort": "file"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "words": {
+      "pages_project_tours": "Tours"
+    }
   },
   {
     "id": "omnisaas--payloadcms-config-frontend-pages-project-json-text",
     "project": "omnisaas",
     "file": "payloadcms-config-frontend/pages/project.json",
     "name": "text",
-    "json": "{\n  \"$use\": \"#lib.ds.widgets\",\n  \"with\": [\n    {\n      \"widgets\": [\n        {\n          \"title\": {\n            \"$t\": \"pages_project_i18n_messages\"\n          },\n          \"size\": \"full\",\n          \"rows\": 8,\n          \"collection\": {\n            \"collection\": \"i18n-messages\",\n            \"key\": \"i18n-messages\",\n            \"layout\": \"table\",\n            \"where\": {\n              \"project\": {\n                \"equals\": \"$doc.id\"\n              }\n            },\n            \"columns\": [\n              \"key\",\n              \"en\",\n              \"ar\",\n              \"catalog\"\n            ],\n            \"hide\": [\n              \"export\",\n              \"around\",\n              \"select\"\n            ],\n            \"sort\": \"key\"\n          }\n        }\n      ]\n    }\n  ]\n}"
+    "value": {
+      "$use": "#lib.ds.widgets",
+      "with": [
+        {
+          "widgets": [
+            {
+              "title": {
+                "$t": "pages_project_i18n_messages"
+              },
+              "size": "full",
+              "rows": 8,
+              "collection": {
+                "collection": "i18n-messages",
+                "key": "i18n-messages",
+                "layout": "table",
+                "where": {
+                  "project": {
+                    "equals": "$doc.id"
+                  }
+                },
+                "columns": ["key", "en", "ar", "catalog"],
+                "hide": ["export", "around", "select"],
+                "sort": "key"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "words": {
+      "pages_project_i18n_messages": "Messages"
+    }
   },
   {
     "id": "omnisaas--payloadcms-config-frontend-pages-project-json-ship",
     "project": "omnisaas",
     "file": "payloadcms-config-frontend/pages/project.json",
     "name": "ship",
-    "json": "{\n  \"$use\": \"#lib.ds.widgets\",\n  \"with\": [\n    {\n      \"widgets\": [\n        {\n          \"title\": {\n            \"$t\": \"pages_project_changes\"\n          },\n          \"size\": \"full\",\n          \"rows\": 8,\n          \"collection\": {\n            \"collection\": \"changes\",\n            \"key\": \"changes\",\n            \"layout\": \"table\",\n            \"where\": {\n              \"project\": {\n                \"equals\": \"$doc.id\"\n              }\n            },\n            \"columns\": [\n              \"path\",\n              \"area\",\n              \"status\"\n            ],\n            \"hide\": [\n              \"export\",\n              \"around\",\n              \"select\"\n            ],\n            \"sort\": \"area\"\n          }\n        },\n        {\n          \"title\": {\n            \"$t\": \"pages_project_readiness\"\n          },\n          \"size\": \"full\",\n          \"rows\": 8,\n          \"collection\": {\n            \"collection\": \"readiness\",\n            \"key\": \"readiness\",\n            \"layout\": \"table\",\n            \"where\": {\n              \"project\": {\n                \"equals\": \"$doc.id\"\n              }\n            },\n            \"columns\": [\n              \"kind\",\n              \"item\"\n            ],\n            \"hide\": [\n              \"export\",\n              \"around\",\n              \"select\"\n            ],\n            \"sort\": \"kind\"\n          }\n        },\n        {\n          \"title\": {\n            \"$t\": \"pages_project_branches\"\n          },\n          \"size\": \"full\",\n          \"rows\": 8,\n          \"collection\": {\n            \"collection\": \"branches\",\n            \"key\": \"branches\",\n            \"layout\": \"table\",\n            \"where\": {\n              \"project\": {\n                \"equals\": \"$doc.id\"\n              }\n            },\n            \"columns\": [\n              \"name\",\n              \"current\",\n              \"remote\",\n              \"upstream\"\n            ],\n            \"hide\": [\n              \"export\",\n              \"around\",\n              \"select\"\n            ],\n            \"sort\": \"name\"\n          }\n        },\n        {\n          \"title\": {\n            \"$t\": \"pages_project_stashes\"\n          },\n          \"size\": \"full\",\n          \"rows\": 8,\n          \"collection\": {\n            \"collection\": \"stashes\",\n            \"key\": \"stashes\",\n            \"layout\": \"table\",\n            \"where\": {\n              \"project\": {\n                \"equals\": \"$doc.id\"\n              }\n            },\n            \"columns\": [\n              \"index\",\n              \"message\"\n            ],\n            \"hide\": [\n              \"export\",\n              \"around\",\n              \"select\"\n            ],\n            \"sort\": \"index\"\n          }\n        }\n      ]\n    }\n  ]\n}"
+    "value": {
+      "$use": "#lib.ds.widgets",
+      "with": [
+        {
+          "widgets": [
+            {
+              "title": {
+                "$t": "pages_project_changes"
+              },
+              "size": "full",
+              "rows": 8,
+              "collection": {
+                "collection": "changes",
+                "key": "changes",
+                "layout": "table",
+                "where": {
+                  "project": {
+                    "equals": "$doc.id"
+                  }
+                },
+                "columns": ["path", "area", "status"],
+                "hide": ["export", "around", "select"],
+                "sort": "area"
+              }
+            },
+            {
+              "title": {
+                "$t": "pages_project_readiness"
+              },
+              "size": "full",
+              "rows": 8,
+              "collection": {
+                "collection": "readiness",
+                "key": "readiness",
+                "layout": "table",
+                "where": {
+                  "project": {
+                    "equals": "$doc.id"
+                  }
+                },
+                "columns": ["kind", "item"],
+                "hide": ["export", "around", "select"],
+                "sort": "kind"
+              }
+            },
+            {
+              "title": {
+                "$t": "pages_project_branches"
+              },
+              "size": "full",
+              "rows": 8,
+              "collection": {
+                "collection": "branches",
+                "key": "branches",
+                "layout": "table",
+                "where": {
+                  "project": {
+                    "equals": "$doc.id"
+                  }
+                },
+                "columns": ["name", "current", "remote", "upstream"],
+                "hide": ["export", "around", "select"],
+                "sort": "name"
+              }
+            },
+            {
+              "title": {
+                "$t": "pages_project_stashes"
+              },
+              "size": "full",
+              "rows": 8,
+              "collection": {
+                "collection": "stashes",
+                "key": "stashes",
+                "layout": "table",
+                "where": {
+                  "project": {
+                    "equals": "$doc.id"
+                  }
+                },
+                "columns": ["index", "message"],
+                "hide": ["export", "around", "select"],
+                "sort": "index"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "words": {
+      "pages_project_changes": "Changes",
+      "pages_project_readiness": "Release blockers",
+      "pages_project_branches": "Branches",
+      "pages_project_stashes": "Stashes"
+    }
   }
 ]

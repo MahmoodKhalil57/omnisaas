@@ -272,6 +272,22 @@
     "ar": "المشاريع"
   },
   {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_advanced",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_advanced",
+    "en": "Advanced",
+    "ar": "متقدم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_advanced_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_advanced_d",
+    "en": "Details OmniSaaS fills in for you. Change them only if you know why.",
+    "ar": "تفاصيل يملؤها OmniSaaS لك. لا تغيّرها إلا إذا كنت تعرف السبب."
+  },
+  {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_b_field",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
@@ -340,64 +356,64 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_accessCreate",
-    "en": "Create",
-    "ar": "الإنشاء"
+    "en": "Who can create",
+    "ar": "من ينشئ"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_accessCreate_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_accessCreate_d",
-    "en": "Registered code that decides who may do this, like #lib.collections.loggedIn.",
-    "ar": "كود مسجّل يقرر من يحق له ذلك، مثل #lib.collections.loggedIn."
+    "en": "Code that decides who may do this, like #lib.collections.loggedIn for anyone signed in.",
+    "ar": "كود يقرر من يحق له ذلك، مثل #lib.collections.loggedIn لأي شخص مسجّل الدخول."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_accessDelete",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_accessDelete",
-    "en": "Delete",
-    "ar": "الحذف"
+    "en": "Who can delete",
+    "ar": "من يحذف"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_accessDelete_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_accessDelete_d",
-    "en": "Registered code that decides who may do this, like #lib.collections.loggedIn.",
-    "ar": "كود مسجّل يقرر من يحق له ذلك، مثل #lib.collections.loggedIn."
+    "en": "Code that decides who may do this, like #lib.collections.loggedIn for anyone signed in.",
+    "ar": "كود يقرر من يحق له ذلك، مثل #lib.collections.loggedIn لأي شخص مسجّل الدخول."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_accessRead",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_accessRead",
-    "en": "Read",
-    "ar": "القراءة"
+    "en": "Who can read",
+    "ar": "من يقرأ"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_accessRead_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_accessRead_d",
-    "en": "Registered code that decides who may do this, like #lib.collections.loggedIn.",
-    "ar": "كود مسجّل يقرر من يحق له ذلك، مثل #lib.collections.loggedIn."
+    "en": "Code that decides who may do this, like #lib.collections.loggedIn for anyone signed in.",
+    "ar": "كود يقرر من يحق له ذلك، مثل #lib.collections.loggedIn لأي شخص مسجّل الدخول."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_accessUpdate",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_accessUpdate",
-    "en": "Update",
-    "ar": "التعديل"
+    "en": "Who can change",
+    "ar": "من يعدّل"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_accessUpdate_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_accessUpdate_d",
-    "en": "Registered code that decides who may do this, like #lib.collections.loggedIn.",
-    "ar": "كود مسجّل يقرر من يحق له ذلك، مثل #lib.collections.loggedIn."
+    "en": "Code that decides who may do this, like #lib.collections.loggedIn for anyone signed in.",
+    "ar": "كود يقرر من يحق له ذلك، مثل #lib.collections.loggedIn لأي شخص مسجّل الدخول."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_defaultColumns",
@@ -408,20 +424,52 @@
     "ar": "أعمدة القائمة"
   },
   {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_description",
+    "en": "Description",
+    "ar": "الوصف"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_descriptionAr",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_descriptionAr",
+    "en": "Description in Arabic",
+    "ar": "الوصف بالعربية"
+  },
+  {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_descriptionKey",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_descriptionKey",
     "en": "Description key",
-    "ar": "مفتاح الوصف"
+    "ar": "الوصف (المفتاح)"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_descriptionKey_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_descriptionKey_d",
-    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
-    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+    "en": "Where this text lives in messages/config. Filled in for you when you write new text.",
+    "ar": "مكان هذا النص في messages/config. يُملأ تلقائيًا حين تكتب نصًا جديدًا."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_group",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_group",
+    "en": "Menu group",
+    "ar": "مجموعة القائمة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_groupAr",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_groupAr",
+    "en": "Menu group in Arabic",
+    "ar": "مجموعة القائمة بالعربية"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_groupKey",
@@ -429,15 +477,15 @@
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_groupKey",
     "en": "Menu group key",
-    "ar": "مفتاح مجموعة القائمة"
+    "ar": "مجموعة القائمة (المفتاح)"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_groupKey_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_groupKey_d",
-    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
-    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+    "en": "Where this text lives in messages/config. Filled in for you when you write new text.",
+    "ar": "مكان هذا النص في messages/config. يُملأ تلقائيًا حين تكتب نصًا جديدًا."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_name",
@@ -448,20 +496,36 @@
     "ar": "الحقل"
   },
   {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_plural",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_plural",
+    "en": "Name of many records",
+    "ar": "اسم السجلات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_pluralAr",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_pluralAr",
+    "en": "Name of many records in Arabic",
+    "ar": "اسم السجلات بالعربية"
+  },
+  {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_pluralKey",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_pluralKey",
-    "en": "Many records key",
-    "ar": "مفتاح السجلات"
+    "en": "Name of many records key",
+    "ar": "اسم السجلات (المفتاح)"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_pluralKey_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_pluralKey_d",
-    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
-    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+    "en": "Where this text lives in messages/config. Filled in for you when you write new text.",
+    "ar": "مكان هذا النص في messages/config. يُملأ تلقائيًا حين تكتب نصًا جديدًا."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_rest",
@@ -476,24 +540,40 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_rest_d",
-    "en": "Settings these fields don't cover, kept exactly as they are. Edit as JSON.",
-    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا. عدّلها بصيغة JSON."
+    "en": "Settings these fields don't cover, kept exactly as they are, in JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا، بصيغة JSON."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_singular",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_singular",
+    "en": "Name of one record",
+    "ar": "اسم السجل الواحد"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_singularAr",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_singularAr",
+    "en": "Name of one record in Arabic",
+    "ar": "اسم السجل الواحد بالعربية"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_singularKey",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_singularKey",
-    "en": "One record key",
-    "ar": "مفتاح السجل الواحد"
+    "en": "Name of one record key",
+    "ar": "اسم السجل الواحد (المفتاح)"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_singularKey_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_singularKey_d",
-    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
-    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+    "en": "Where this text lives in messages/config. Filled in for you when you write new text.",
+    "ar": "مكان هذا النص في messages/config. يُملأ تلقائيًا حين تكتب نصًا جديدًا."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_slug",
@@ -524,8 +604,8 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collection_f_useAsTitle",
-    "en": "Title field",
-    "ar": "حقل العنوان"
+    "en": "Record title from",
+    "ar": "عنوان السجل من"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_useAsTitle_d",
@@ -548,8 +628,8 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_collections_d",
-    "en": "The records a project keeps: each collection's fields, labels and who may read or change them.",
-    "ar": "السجلات التي يحفظها المشروع: حقول كل مجموعة وتسمياتها ومن يحق له قراءتها أو تغييرها."
+    "en": "The records a project keeps: each collection's fields, names and who may read or change them.",
+    "ar": "السجلات التي يحفظها المشروع: حقول كل مجموعة وأسماؤها ومن يحق له قراءتها أو تغييرها."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_common_f_file",
@@ -604,24 +684,32 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_endpoint_f_handler_d",
-    "en": "Registered code, like #backend.endpoints.scan.scanProjects.",
-    "ar": "كود مسجّل، مثل #backend.endpoints.scan.scanProjects."
+    "en": "Code like #backend.endpoints.scan.scanProjects.",
+    "ar": "كود مثل #backend.endpoints.scan.scanProjects."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_endpoint_f_method",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_endpoint_f_method",
-    "en": "Method",
-    "ar": "الطريقة"
+    "en": "Kind of call",
+    "ar": "نوع الطلب"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_endpoint_f_path",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_endpoint_f_path",
-    "en": "Path",
-    "ar": "المسار"
+    "en": "Address",
+    "ar": "العنوان"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_endpoint_f_path_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_endpoint_f_path_d",
+    "en": "Like /scan-projects. :id stands for a record's id.",
+    "ar": "مثل /scan-projects. يرمز :id لمعرّف السجل."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_endpoint_f_rest",
@@ -636,8 +724,8 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_endpoint_f_rest_d",
-    "en": "Settings these fields don't cover, kept exactly as they are. Edit as JSON.",
-    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا. عدّلها بصيغة JSON."
+    "en": "Settings these fields don't cover, kept exactly as they are, in JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا، بصيغة JSON."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_endpoints",
@@ -656,28 +744,52 @@
     "ar": "عناوين يستدعيها التطبيق غير السجلات العادية، والكود الذي يجيب كلًا منها."
   },
   {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_description",
+    "en": "Help text",
+    "ar": "نص المساعدة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_descriptionAr",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_descriptionAr",
+    "en": "Help text in Arabic",
+    "ar": "نص المساعدة بالعربية"
+  },
+  {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_descriptionKey",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_field_f_descriptionKey",
-    "en": "Help key",
-    "ar": "مفتاح المساعدة"
+    "en": "Help text key",
+    "ar": "نص المساعدة (المفتاح)"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_descriptionKey_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_field_f_descriptionKey_d",
-    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
-    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+    "en": "Where this text lives in messages/config. Filled in for you when you write new text.",
+    "ar": "مكان هذا النص في messages/config. يُملأ تلقائيًا حين تكتب نصًا جديدًا."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_description_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_description_d",
+    "en": "Shown under the field to explain it.",
+    "ar": "يظهر تحت الحقل لشرحه."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_hasMany",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_field_f_hasMany",
-    "en": "Many",
-    "ar": "متعدد"
+    "en": "Allows several",
+    "ar": "يقبل أكثر من واحد"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_index",
@@ -696,36 +808,68 @@
     "ar": "التسمية"
   },
   {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_labelAr",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_labelAr",
+    "en": "Label in Arabic",
+    "ar": "التسمية بالعربية"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_labelAr_2",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_labelAr_2",
+    "en": "Shown as in Arabic",
+    "ar": "يظهر باسم بالعربية"
+  },
+  {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_labelKey",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_field_f_labelKey",
     "en": "Label key",
-    "ar": "مفتاح التسمية"
+    "ar": "التسمية (المفتاح)"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_labelKey_2",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_labelKey_2",
+    "en": "Shown as key",
+    "ar": "يظهر باسم (المفتاح)"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_labelKey_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_field_f_labelKey_d",
-    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
-    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+    "en": "Where this text lives in messages/config. Filled in for you when you write new text.",
+    "ar": "مكان هذا النص في messages/config. يُملأ تلقائيًا حين تكتب نصًا جديدًا."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_label_2",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_label_2",
+    "en": "Shown as",
+    "ar": "يظهر باسم"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_name",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_field_f_name",
-    "en": "Name",
-    "ar": "الاسم"
+    "en": "Stored as",
+    "ar": "يُخزّن باسم"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_name_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_field_f_name_d",
-    "en": "How the data stores it.",
-    "ar": "الاسم الذي تُخزّن به البيانات."
+    "en": "The name the data uses. Changing it after records exist loses their values.",
+    "ar": "الاسم الذي تستخدمه البيانات. تغييره بعد وجود سجلات يُفقد قيمها."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_options",
@@ -734,6 +878,14 @@
     "key": "collections_editors_field_f_options",
     "en": "Choices",
     "ar": "الخيارات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_options_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_options_d",
+    "en": "For a list: the choices people can pick.",
+    "ar": "للقائمة: الخيارات المتاحة."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_path",
@@ -748,8 +900,8 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_field_f_path_d",
-    "en": "Its place in the form: 0, 2.fields.1, 3.tabs.0.fields.2.",
-    "ar": "مكانه في النموذج: 0، 2.fields.1، 3.tabs.0.fields.2."
+    "en": "Its place in the form, like 2.fields.1.",
+    "ar": "مكانه في النموذج، مثل 2.fields.1."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_position",
@@ -772,16 +924,16 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_field_f_relationTo",
-    "en": "Points to",
-    "ar": "يشير إلى"
+    "en": "Links to",
+    "ar": "يرتبط بـ"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_relationTo_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_field_f_relationTo_d",
-    "en": "The collection a relationship or upload points to.",
-    "ar": "المجموعة التي تشير إليها العلاقة أو الرفع."
+    "en": "For a link or file: the collection it points to.",
+    "ar": "للربط أو الملف: المجموعة التي يشير إليها."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_required",
@@ -804,15 +956,15 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_field_f_rest_d",
-    "en": "Settings these fields don't cover, kept exactly as they are. Edit as JSON.",
-    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا. عدّلها بصيغة JSON."
+    "en": "Settings these fields don't cover, kept exactly as they are, in JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا، بصيغة JSON."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_type",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_field_f_type",
-    "en": "Type",
+    "en": "Kind",
     "ar": "النوع"
   },
   {
@@ -820,16 +972,16 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_field_f_unique",
-    "en": "Unique",
-    "ar": "فريد"
+    "en": "No duplicates",
+    "ar": "بلا تكرار"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_value",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_field_f_value",
-    "en": "Value",
-    "ar": "القيمة"
+    "en": "Stored value",
+    "ar": "القيمة المخزّنة"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_global",
@@ -844,32 +996,48 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_global_f_accessRead",
-    "en": "Read",
-    "ar": "القراءة"
+    "en": "Who can read",
+    "ar": "من يقرأ"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_accessRead_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_global_f_accessRead_d",
-    "en": "Registered code that decides who may do this, like #lib.collections.loggedIn.",
-    "ar": "كود مسجّل يقرر من يحق له ذلك، مثل #lib.collections.loggedIn."
+    "en": "Code that decides who may do this, like #lib.collections.loggedIn for anyone signed in.",
+    "ar": "كود يقرر من يحق له ذلك، مثل #lib.collections.loggedIn لأي شخص مسجّل الدخول."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_accessUpdate",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_global_f_accessUpdate",
-    "en": "Update",
-    "ar": "التعديل"
+    "en": "Who can change",
+    "ar": "من يعدّل"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_accessUpdate_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_global_f_accessUpdate_d",
-    "en": "Registered code that decides who may do this, like #lib.collections.loggedIn.",
-    "ar": "كود مسجّل يقرر من يحق له ذلك، مثل #lib.collections.loggedIn."
+    "en": "Code that decides who may do this, like #lib.collections.loggedIn for anyone signed in.",
+    "ar": "كود يقرر من يحق له ذلك، مثل #lib.collections.loggedIn لأي شخص مسجّل الدخول."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_description",
+    "en": "Description",
+    "ar": "الوصف"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_descriptionAr",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_descriptionAr",
+    "en": "Description in Arabic",
+    "ar": "الوصف بالعربية"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_descriptionKey",
@@ -877,15 +1045,31 @@
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_global_f_descriptionKey",
     "en": "Description key",
-    "ar": "مفتاح الوصف"
+    "ar": "الوصف (المفتاح)"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_descriptionKey_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_global_f_descriptionKey_d",
-    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
-    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+    "en": "Where this text lives in messages/config. Filled in for you when you write new text.",
+    "ar": "مكان هذا النص في messages/config. يُملأ تلقائيًا حين تكتب نصًا جديدًا."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_group",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_group",
+    "en": "Menu group",
+    "ar": "مجموعة القائمة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_groupAr",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_groupAr",
+    "en": "Menu group in Arabic",
+    "ar": "مجموعة القائمة بالعربية"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_groupKey",
@@ -893,15 +1077,31 @@
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_global_f_groupKey",
     "en": "Menu group key",
-    "ar": "مفتاح مجموعة القائمة"
+    "ar": "مجموعة القائمة (المفتاح)"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_groupKey_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_global_f_groupKey_d",
-    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
-    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+    "en": "Where this text lives in messages/config. Filled in for you when you write new text.",
+    "ar": "مكان هذا النص في messages/config. يُملأ تلقائيًا حين تكتب نصًا جديدًا."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_label",
+    "en": "Name",
+    "ar": "الاسم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_labelAr",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_labelAr",
+    "en": "Name in Arabic",
+    "ar": "الاسم بالعربية"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_labelKey",
@@ -909,15 +1109,15 @@
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_global_f_labelKey",
     "en": "Name key",
-    "ar": "مفتاح الاسم"
+    "ar": "الاسم (المفتاح)"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_labelKey_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_global_f_labelKey_d",
-    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
-    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+    "en": "Where this text lives in messages/config. Filled in for you when you write new text.",
+    "ar": "مكان هذا النص في messages/config. يُملأ تلقائيًا حين تكتب نصًا جديدًا."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_rest",
@@ -932,8 +1132,8 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_global_f_rest_d",
-    "en": "Settings these fields don't cover, kept exactly as they are. Edit as JSON.",
-    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا. عدّلها بصيغة JSON."
+    "en": "Settings these fields don't cover, kept exactly as they are, in JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا، بصيغة JSON."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_slug",
@@ -968,6 +1168,54 @@
     "ar": "سجلات فريدة يحفظها المشروع مرة واحدة، مثل مساحة العمل أو العلامة."
   },
   {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_kw_and",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_kw_and",
+    "en": "And",
+    "ar": "و"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_kw_any",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_kw_any",
+    "en": "*",
+    "ar": "*"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_kw_but",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_kw_but",
+    "en": "But",
+    "ar": "لكن"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_kw_given",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_kw_given",
+    "en": "Given",
+    "ar": "بفرض"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_kw_then",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_kw_then",
+    "en": "Then",
+    "ar": "إذن"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_kw_when",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_kw_when",
+    "en": "When",
+    "ar": "عندما"
+  },
+  {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_list_f_fields",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
@@ -980,8 +1228,48 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_list_f_fields_d",
-    "en": "Every field in order, nested ones too. 'Where' shows where each sits.",
-    "ar": "كل الحقول بالترتيب، حتى المتداخلة منها. يبيّن 'الموضع' مكان كل حقل."
+    "en": "What each record holds, in the order the form shows it.",
+    "ar": "ما يحفظه كل سجل، بالترتيب الذي يظهر به النموذج."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_m_delete",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_m_delete",
+    "en": "Delete (DELETE)",
+    "ar": "حذف (DELETE)"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_m_get",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_m_get",
+    "en": "Read (GET)",
+    "ar": "قراءة (GET)"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_m_patch",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_m_patch",
+    "en": "Change (PATCH)",
+    "ar": "تعديل (PATCH)"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_m_post",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_m_post",
+    "en": "Do something (POST)",
+    "ar": "تنفيذ (POST)"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_m_put",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_m_put",
+    "en": "Replace (PUT)",
+    "ar": "استبدال (PUT)"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine",
@@ -996,31 +1284,39 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machine_f_description",
-    "en": "Description",
-    "ar": "الوصف"
+    "en": "What it covers",
+    "ar": "ما تغطيه"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_descriptionAr",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_descriptionAr",
+    "en": "What it covers in Arabic",
+    "ar": "ما تغطيه بالعربية"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_descriptionKey",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machine_f_descriptionKey",
-    "en": "Description key",
-    "ar": "مفتاح الوصف"
+    "en": "What it covers key",
+    "ar": "ما تغطيه (المفتاح)"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_descriptionKey_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machine_f_descriptionKey_d",
-    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
-    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+    "en": "Where this text lives in messages/config. Filled in for you when you write new text.",
+    "ar": "مكان هذا النص في messages/config. يُملأ تلقائيًا حين تكتب نصًا جديدًا."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_event",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machine_f_event",
-    "en": "On",
+    "en": "When",
     "ar": "عند"
   },
   {
@@ -1036,16 +1332,16 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machine_f_events_d",
-    "en": "What can happen, with its label.",
-    "ar": "ما يمكن أن يحدث، مع تسميته."
+    "en": "What can happen, and how people see it named.",
+    "ar": "ما يمكن أن يحدث، وكيف يراه الناس."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_guard",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machine_f_guard",
-    "en": "Only when",
-    "ar": "فقط عندما"
+    "en": "Only if",
+    "ar": "فقط إذا"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_guards",
@@ -1068,40 +1364,48 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machine_f_initial",
-    "en": "Starts in",
-    "ar": "يبدأ في"
+    "en": "New records start in",
+    "ar": "تبدأ السجلات الجديدة في"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_label",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machine_f_label",
-    "en": "Label",
-    "ar": "التسمية"
+    "en": "Shown as",
+    "ar": "يظهر باسم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_labelAr",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_labelAr",
+    "en": "Shown as in Arabic",
+    "ar": "يظهر باسم بالعربية"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_labelKey",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machine_f_labelKey",
-    "en": "Label key",
-    "ar": "مفتاح التسمية"
+    "en": "Shown as key",
+    "ar": "يظهر باسم (المفتاح)"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_labelKey_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machine_f_labelKey_d",
-    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
-    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+    "en": "Where this text lives in messages/config. Filled in for you when you write new text.",
+    "ar": "مكان هذا النص في messages/config. يُملأ تلقائيًا حين تكتب نصًا جديدًا."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_machineId",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machine_f_machineId",
-    "en": "Machine",
-    "ar": "الآلة"
+    "en": "Rule",
+    "ar": "القاعدة"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_moves",
@@ -1116,24 +1420,24 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machine_f_name",
-    "en": "Event",
-    "ar": "الحدث"
+    "en": "State",
+    "ar": "الحالة"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_name_2",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machine_f_name_2",
-    "en": "Condition",
-    "ar": "الشرط"
+    "en": "Event",
+    "ar": "الحدث"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_name_3",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machine_f_name_3",
-    "en": "State",
-    "ar": "الحالة"
+    "en": "Condition",
+    "ar": "الشرط"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_rest",
@@ -1148,8 +1452,8 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machine_f_rest_d",
-    "en": "Settings these fields don't cover, kept exactly as they are. Edit as JSON.",
-    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا. عدّلها بصيغة JSON."
+    "en": "Settings these fields don't cover, kept exactly as they are, in JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا، بصيغة JSON."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_states",
@@ -1158,6 +1462,14 @@
     "key": "collections_editors_machine_f_states",
     "en": "States",
     "ar": "الحالات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_states_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_states_d",
+    "en": "Each state and the moves out of it.",
+    "ar": "كل حالة والانتقالات منها."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_target",
@@ -1180,8 +1492,8 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_machines_d",
-    "en": "State machines: the states a record moves through and the moves allowed between them.",
-    "ar": "آلات الحالة: الحالات التي يمر بها السجل والانتقالات المسموح بها بينها."
+    "en": "The states a record moves through, and which moves are allowed between them.",
+    "ar": "الحالات التي يمر بها السجل، والانتقالات المسموح بها بينها."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_o_sidebar",
@@ -1196,16 +1508,16 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_other_f_json",
-    "en": "JSON",
-    "ar": "JSON"
+    "en": "Settings",
+    "ar": "الإعدادات"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_other_f_json_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_other_f_json_d",
-    "en": "A field these editors don't model, kept as JSON.",
-    "ar": "حقل لا تمثّله هذه المحررات، يبقى بصيغة JSON."
+    "en": "A field these editors don't model yet.",
+    "ar": "حقل لا تمثّله هذه المحررات بعد."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_other_f_path",
@@ -1224,20 +1536,20 @@
     "ar": "شاشة"
   },
   {
-    "id": "omnisaas--messages-config-collections-editors--collections_editors_page_f_json",
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_page_f_value",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
-    "key": "collections_editors_page_f_json",
-    "en": "JSON",
-    "ar": "JSON"
+    "key": "collections_editors_page_f_value",
+    "en": "Screen",
+    "ar": "الشاشة"
   },
   {
-    "id": "omnisaas--messages-config-collections-editors--collections_editors_page_f_json_d",
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_page_f_value_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
-    "key": "collections_editors_page_f_json_d",
-    "en": "Edit as JSON. Text is { \"$t\": key }, code is \"#name\", a value from another file is { \"$ref\" }.",
-    "ar": "عدّل بصيغة JSON. النص { \"$t\": key }، والكود \"#name\"، والقيمة من ملف آخر { \"$ref\" }."
+    "key": "collections_editors_page_f_value_d",
+    "en": "The settings, as a form. Text shows in English; links to other files and code show as chips.",
+    "ar": "الإعدادات كنموذج. يظهر النص بالإنجليزية؛ والروابط لملفات أخرى وللكود تظهر كشارات."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_pages",
@@ -1268,24 +1580,32 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_tab_f_label",
-    "en": "Label",
-    "ar": "التسمية"
+    "en": "Tab name",
+    "ar": "اسم التبويب"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tab_f_labelAr",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tab_f_labelAr",
+    "en": "Tab name in Arabic",
+    "ar": "اسم التبويب بالعربية"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_tab_f_labelKey",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_tab_f_labelKey",
-    "en": "Label key",
-    "ar": "مفتاح التسمية"
+    "en": "Tab name key",
+    "ar": "اسم التبويب (المفتاح)"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_tab_f_labelKey_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_tab_f_labelKey_d",
-    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
-    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+    "en": "Where this text lives in messages/config. Filled in for you when you write new text.",
+    "ar": "مكان هذا النص في messages/config. يُملأ تلقائيًا حين تكتب نصًا جديدًا."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_tab_f_path",
@@ -1308,8 +1628,48 @@
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
     "key": "collections_editors_tab_f_rest_d",
-    "en": "Settings these fields don't cover, kept exactly as they are. Edit as JSON.",
-    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا. عدّلها بصيغة JSON."
+    "en": "Settings these fields don't cover, kept exactly as they are, in JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا، بصيغة JSON."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_backgroundName",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_backgroundName",
+    "en": "First steps title",
+    "ar": "عنوان الخطوات الأولى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_backgroundSteps",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_backgroundSteps",
+    "en": "First steps",
+    "ar": "الخطوات الأولى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_description",
+    "en": "Notes",
+    "ar": "ملاحظات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_docString",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_docString",
+    "en": "Attached text",
+    "ar": "نص مرفق"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_docString_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_docString_d",
+    "en": "Longer text the step uses, like an email body.",
+    "ar": "نص أطول تستخدمه الخطوة، مثل نص بريد."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_feature",
@@ -1320,20 +1680,92 @@
     "ar": "الميزة"
   },
   {
-    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_gherkin",
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_featureDescription",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
-    "key": "collections_editors_test_f_gherkin",
-    "en": "Gherkin",
-    "ar": "Gherkin"
+    "key": "collections_editors_test_f_featureDescription",
+    "en": "What it's for",
+    "ar": "الغرض منها"
   },
   {
-    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_gherkin_d",
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_featureRest",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
-    "key": "collections_editors_test_f_gherkin_d",
-    "en": "The scenarios in Gherkin. Saving turns them back into the test machine.",
-    "ar": "السيناريوهات بلغة Gherkin. الحفظ يعيدها إلى آلة الاختبار."
+    "key": "collections_editors_test_f_featureRest",
+    "en": "Other settings",
+    "ar": "إعدادات أخرى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_featureRest_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_featureRest_d",
+    "en": "Settings these fields don't cover, kept exactly as they are, in JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا، بصيغة JSON."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_featureTags",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_featureTags",
+    "en": "Tags",
+    "ar": "الوسوم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_hasBackground",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_hasBackground",
+    "en": "Shared first steps",
+    "ar": "خطوات أولى مشتركة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_hasBackground_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_hasBackground_d",
+    "en": "Steps every scenario starts with.",
+    "ar": "خطوات يبدأ بها كل سيناريو."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_keyword",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_keyword",
+    "en": "Step",
+    "ar": "الخطوة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_name",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_name",
+    "en": "Scenario",
+    "ar": "السيناريو"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_scenarioCount",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_scenarioCount",
+    "en": "Scenarios",
+    "ar": "السيناريوهات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_scenarioRest",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_scenarioRest",
+    "en": "Other settings",
+    "ar": "إعدادات أخرى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_scenarioRest_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_scenarioRest_d",
+    "en": "Settings these fields don't cover, kept exactly as they are, in JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا، بصيغة JSON."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_scenarios",
@@ -1342,6 +1774,78 @@
     "key": "collections_editors_test_f_scenarios",
     "en": "Scenarios",
     "ar": "السيناريوهات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_scenarios_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_scenarios_d",
+    "en": "One example each, step by step.",
+    "ar": "مثال واحد لكل منها، خطوة بخطوة."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_stepRest",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_stepRest",
+    "en": "Other settings",
+    "ar": "إعدادات أخرى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_stepRest_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_stepRest_d",
+    "en": "Settings these fields don't cover, kept exactly as they are, in JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا، بصيغة JSON."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_steps",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_steps",
+    "en": "Steps",
+    "ar": "الخطوات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_table",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_table",
+    "en": "Table",
+    "ar": "جدول"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_table_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_table_d",
+    "en": "One row per line, cells split by |.",
+    "ar": "صف في كل سطر، والخلايا مفصولة بـ |."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_tags",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_tags",
+    "en": "Tags",
+    "ar": "الوسوم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_tags_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_tags_d",
+    "en": "Like @skip.",
+    "ar": "مثل @skip."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_text",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_text",
+    "en": "Says",
+    "ar": "النص"
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_tests_d",
@@ -1392,6 +1896,46 @@
     "ar": "جولة"
   },
   {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_backgroundName",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_backgroundName",
+    "en": "First steps title",
+    "ar": "عنوان الخطوات الأولى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_backgroundSteps",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_backgroundSteps",
+    "en": "First steps",
+    "ar": "الخطوات الأولى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_description",
+    "en": "Notes",
+    "ar": "ملاحظات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_docString",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_docString",
+    "en": "Attached text",
+    "ar": "نص مرفق"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_docString_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_docString_d",
+    "en": "Longer text the step uses, like an email body.",
+    "ar": "نص أطول تستخدمه الخطوة، مثل نص بريد."
+  },
+  {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_feature",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
@@ -1400,20 +1944,92 @@
     "ar": "الميزة"
   },
   {
-    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_gherkin",
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_featureDescription",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
-    "key": "collections_editors_tour_f_gherkin",
-    "en": "Gherkin",
-    "ar": "Gherkin"
+    "key": "collections_editors_tour_f_featureDescription",
+    "en": "What it's for",
+    "ar": "الغرض منها"
   },
   {
-    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_gherkin_d",
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_featureRest",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
-    "key": "collections_editors_tour_f_gherkin_d",
-    "en": "The scenarios in Gherkin. Saving turns them back into the test machine.",
-    "ar": "السيناريوهات بلغة Gherkin. الحفظ يعيدها إلى آلة الاختبار."
+    "key": "collections_editors_tour_f_featureRest",
+    "en": "Other settings",
+    "ar": "إعدادات أخرى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_featureRest_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_featureRest_d",
+    "en": "Settings these fields don't cover, kept exactly as they are, in JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا، بصيغة JSON."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_featureTags",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_featureTags",
+    "en": "Tags",
+    "ar": "الوسوم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_hasBackground",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_hasBackground",
+    "en": "Shared first steps",
+    "ar": "خطوات أولى مشتركة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_hasBackground_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_hasBackground_d",
+    "en": "Steps every scenario starts with.",
+    "ar": "خطوات يبدأ بها كل سيناريو."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_keyword",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_keyword",
+    "en": "Step",
+    "ar": "الخطوة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_name",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_name",
+    "en": "Scenario",
+    "ar": "السيناريو"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_scenarioCount",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_scenarioCount",
+    "en": "Scenarios",
+    "ar": "السيناريوهات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_scenarioRest",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_scenarioRest",
+    "en": "Other settings",
+    "ar": "إعدادات أخرى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_scenarioRest_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_scenarioRest_d",
+    "en": "Settings these fields don't cover, kept exactly as they are, in JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا، بصيغة JSON."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_scenarios",
@@ -1424,6 +2040,254 @@
     "ar": "السيناريوهات"
   },
   {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_scenarios_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_scenarios_d",
+    "en": "One example each, step by step.",
+    "ar": "مثال واحد لكل منها، خطوة بخطوة."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_stepRest",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_stepRest",
+    "en": "Other settings",
+    "ar": "إعدادات أخرى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_stepRest_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_stepRest_d",
+    "en": "Settings these fields don't cover, kept exactly as they are, in JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا، بصيغة JSON."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_steps",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_steps",
+    "en": "Steps",
+    "ar": "الخطوات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_table",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_table",
+    "en": "Table",
+    "ar": "جدول"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_table_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_table_d",
+    "en": "One row per line, cells split by |.",
+    "ar": "صف في كل سطر، والخلايا مفصولة بـ |."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_tags",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_tags",
+    "en": "Tags",
+    "ar": "الوسوم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_tags_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_tags_d",
+    "en": "Like @skip.",
+    "ar": "مثل @skip."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_text",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_text",
+    "en": "Says",
+    "ar": "النص"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_array",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_array",
+    "en": "List of rows",
+    "ar": "قائمة صفوف"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_blocks",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_blocks",
+    "en": "Blocks",
+    "ar": "كتل"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_checkbox",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_checkbox",
+    "en": "Yes or no",
+    "ar": "نعم أو لا"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_code",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_code",
+    "en": "Code",
+    "ar": "كود"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_collapsible",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_collapsible",
+    "en": "Foldable section",
+    "ar": "قسم قابل للطي"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_date",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_date",
+    "en": "Date",
+    "ar": "تاريخ"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_email",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_email",
+    "en": "Email",
+    "ar": "بريد إلكتروني"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_group",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_group",
+    "en": "Group",
+    "ar": "مجموعة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_join",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_join",
+    "en": "Linked records",
+    "ar": "سجلات مرتبطة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_json",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_json",
+    "en": "Data (JSON)",
+    "ar": "بيانات (JSON)"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_number",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_number",
+    "en": "Number",
+    "ar": "رقم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_point",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_point",
+    "en": "Map point",
+    "ar": "نقطة على الخريطة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_radio",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_radio",
+    "en": "Pick one",
+    "ar": "اختيار واحد"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_relationship",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_relationship",
+    "en": "Link to another record",
+    "ar": "ربط بسجل آخر"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_richText",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_richText",
+    "en": "Formatted text",
+    "ar": "نص منسّق"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_row",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_row",
+    "en": "Side by side",
+    "ar": "جنبًا إلى جنب"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_select",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_select",
+    "en": "Pick from a list",
+    "ar": "اختيار من قائمة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_tabs",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_tabs",
+    "en": "Tabs",
+    "ar": "تبويبات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_text",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_text",
+    "en": "Short text",
+    "ar": "نص قصير"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_textarea",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_textarea",
+    "en": "Long text",
+    "ar": "نص طويل"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_ui",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_ui",
+    "en": "Display only",
+    "ar": "للعرض فقط"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_type_upload",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_type_upload",
+    "en": "File",
+    "ar": "ملف"
+  },
+  {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_value",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
@@ -1432,20 +2296,20 @@
     "ar": "قيمة"
   },
   {
-    "id": "omnisaas--messages-config-collections-editors--collections_editors_value_f_json",
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_value_f_value",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
-    "key": "collections_editors_value_f_json",
-    "en": "JSON",
-    "ar": "JSON"
+    "key": "collections_editors_value_f_value",
+    "en": "Value",
+    "ar": "القيمة"
   },
   {
-    "id": "omnisaas--messages-config-collections-editors--collections_editors_value_f_json_d",
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_value_f_value_d",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
-    "key": "collections_editors_value_f_json_d",
-    "en": "Edit as JSON. Text is { \"$t\": key }, code is \"#name\", a value from another file is { \"$ref\" }.",
-    "ar": "عدّل بصيغة JSON. النص { \"$t\": key }، والكود \"#name\"، والقيمة من ملف آخر { \"$ref\" }."
+    "key": "collections_editors_value_f_value_d",
+    "en": "The settings, as a form. Text shows in English; links to other files and code show as chips.",
+    "ar": "الإعدادات كنموذج. يظهر النص بالإنجليزية؛ والروابط لملفات أخرى وللكود تظهر كشارات."
   },
   {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_values",

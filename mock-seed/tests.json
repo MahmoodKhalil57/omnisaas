@@ -6,8 +6,440 @@
     "name": "",
     "machineId": "projects/changes",
     "feature": "Changes in a project",
-    "scenarios": 11,
-    "gherkin": "Feature: Changes in a project\n  OmniSaaS shows each project's checkout the way git sees it: staged, changed and new files apart,\n  what is waiting to be pushed or pulled, its branches and its stashes.\n  A commit runs the project's checks first, and a release needs every move tested and everything signed off.\n\n  Background:\n    Given I am signed in as \"You\"\n    And \"harbour-cafe\" is checked out in \"C:\\Sites\\harbour-cafe\" on \"main\" tracking \"origin/main\"\n\n  Scenario: Refreshing shows staged, changed and new files apart\n    Given \"harbour-cafe\" has \"messages/en.json\" staged, \"test-sm/orders.json\" changed and \"notes.txt\" new\n    And \"harbour-cafe\" is 2 commits ahead of origin\n    When I refresh \"harbour-cafe\"\n    Then I am told \"harbour-cafe is on main: 1 staged, 1 changed, 1 new, 2 to push, 0 to pull.\"\n    And \"harbour-cafe\" lists \"test-sm/orders.json\" as \"unstaged\"\n\n  Scenario: Staging a file moves it into the next commit\n    Given \"harbour-cafe\" has \"test-sm/orders.json\" changed\n    When I stage \"test-sm/orders.json\" in \"harbour-cafe\"\n    Then \"harbour-cafe\" lists \"test-sm/orders.json\" as \"staged\"\n\n  Scenario: A commit runs the checks first and stops when they fail\n    Given \"harbour-cafe\" has \"messages/en.json\" staged\n    And the checks for \"harbour-cafe\" fail\n    When I commit \"harbour-cafe\" with \"Friendlier greeting\"\n    Then I am stopped with \"The checks failed, so nothing was committed.\"\n    And \"harbour-cafe\" has no commits from OmniSaaS\n\n  Scenario: A commit with passing checks commits the staged files\n    Given \"harbour-cafe\" has \"messages/en.json\" staged\n    When I commit \"harbour-cafe\" with \"Friendlier greeting\"\n    Then I am told \"Committed 1 files on main after the checks passed.\"\n    And \"harbour-cafe\" has the commit \"Friendlier greeting\"\n\n  Scenario: A release is blocked until every move is tested and everything is signed off\n    Given the release gate for \"harbour-cafe\" reports \"untested move: order Placed → Paid (pay)\"\n    And the release gate for \"harbour-cafe\" reports \"not signed off: business-sm/orders.json#order\"\n    When I release \"harbour-cafe\" as \"1.2.0\"\n    Then I am stopped with \"Release blocked by 2 items.\"\n    And \"harbour-cafe\" has the release blocker \"business-sm/orders.json#order\"\n    And \"harbour-cafe\" has no tags\n\n  Scenario: A clean, pushed project that passes the gate is tagged\n    When I release \"harbour-cafe\" as \"1.2.0\"\n    Then I am told \"Released harbour-cafe as v1.2.0.\"\n    And \"harbour-cafe\" has the tag \"v1.2.0\"\n\n  Scenario: A release waits for every change to be committed\n    Given \"harbour-cafe\" has \"notes.txt\" new\n    When I release \"harbour-cafe\" as \"1.2.0\"\n    Then I am stopped with \"Commit or stash every change before releasing.\"\n\n  Scenario: Editing a config file writes it into the project folder\n    Given the folder \"harbour-cafe\" has the file \"business-sm/orders.json\" reading \"{}\"\n    And I refresh \"harbour-cafe\"\n    When I change \"business-sm/orders.json\" in \"harbour-cafe\" to \"{ \\\"order\\\": {} }\"\n    Then the folder \"harbour-cafe\" has \"business-sm/orders.json\" reading \"{ \\\"order\\\": {} }\"\n\n  Scenario: Text that isn't JSON is refused\n    Given the folder \"harbour-cafe\" has the file \"business-sm/orders.json\" reading \"{}\"\n    And I refresh \"harbour-cafe\"\n    When I change \"business-sm/orders.json\" in \"harbour-cafe\" to \"{ order\"\n    Then the folder \"harbour-cafe\" has \"business-sm/orders.json\" reading \"{}\"\n\n  Scenario: Stashing puts every change aside\n    Given \"harbour-cafe\" has \"notes.txt\" new\n    When I stash \"harbour-cafe\" with \"half-done menu\"\n    Then \"harbour-cafe\" has the stash \"half-done menu\"\n    And \"harbour-cafe\" has no changes\n\n  Scenario: Signing off everything clears the sign-off blockers under my name\n    Given the release gate for \"harbour-cafe\" reports \"not signed off: business-sm/orders.json#order\"\n    And I check the release of \"harbour-cafe\"\n    When I sign off everything in \"harbour-cafe\"\n    Then I am told \"Signed off 1 items as You.\"\n    And \"harbour-cafe\" was signed off by \"You\" for \"business-sm/orders.json#order\"\n"
+    "featureDescription": "OmniSaaS shows each project's checkout the way git sees it: staged, changed and new files apart,\nwhat is waiting to be pushed or pulled, its branches and its stashes.\nA commit runs the project's checks first, and a release needs every move tested and everything signed off.",
+    "featureTags": "",
+    "scenarioCount": 11,
+    "hasBackground": true,
+    "backgroundName": "",
+    "backgroundSteps": [
+      {
+        "keyword": "Given",
+        "text": "I am signed in as \"You\"",
+        "docString": "",
+        "table": "",
+        "stepRest": "{\"background\":true}"
+      },
+      {
+        "keyword": "And",
+        "text": "\"harbour-cafe\" is checked out in \"C:\\Sites\\harbour-cafe\" on \"main\" tracking \"origin/main\"",
+        "docString": "",
+        "table": "",
+        "stepRest": "{\"background\":true}"
+      }
+    ],
+    "scenarios": [
+      {
+        "name": "Refreshing shows staged, changed and new files apart",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "\"harbour-cafe\" has \"messages/en.json\" staged, \"test-sm/orders.json\" changed and \"notes.txt\" new",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" is 2 commits ahead of origin",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I refresh \"harbour-cafe\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "I am told \"harbour-cafe is on main: 1 staged, 1 changed, 1 new, 2 to push, 0 to pull.\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" lists \"test-sm/orders.json\" as \"unstaged\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "Staging a file moves it into the next commit",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "\"harbour-cafe\" has \"test-sm/orders.json\" changed",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I stage \"test-sm/orders.json\" in \"harbour-cafe\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "\"harbour-cafe\" lists \"test-sm/orders.json\" as \"staged\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "A commit runs the checks first and stops when they fail",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "\"harbour-cafe\" has \"messages/en.json\" staged",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "the checks for \"harbour-cafe\" fail",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I commit \"harbour-cafe\" with \"Friendlier greeting\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "I am stopped with \"The checks failed, so nothing was committed.\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" has no commits from OmniSaaS",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "A commit with passing checks commits the staged files",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "\"harbour-cafe\" has \"messages/en.json\" staged",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I commit \"harbour-cafe\" with \"Friendlier greeting\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "I am told \"Committed 1 files on main after the checks passed.\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" has the commit \"Friendlier greeting\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "A release is blocked until every move is tested and everything is signed off",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the release gate for \"harbour-cafe\" reports \"untested move: order Placed → Paid (pay)\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "the release gate for \"harbour-cafe\" reports \"not signed off: business-sm/orders.json#order\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I release \"harbour-cafe\" as \"1.2.0\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "I am stopped with \"Release blocked by 2 items.\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" has the release blocker \"business-sm/orders.json#order\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" has no tags",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "A clean, pushed project that passes the gate is tagged",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "When",
+            "text": "I release \"harbour-cafe\" as \"1.2.0\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "I am told \"Released harbour-cafe as v1.2.0.\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" has the tag \"v1.2.0\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "A release waits for every change to be committed",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "\"harbour-cafe\" has \"notes.txt\" new",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I release \"harbour-cafe\" as \"1.2.0\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "I am stopped with \"Commit or stash every change before releasing.\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "Editing a config file writes it into the project folder",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the folder \"harbour-cafe\" has the file \"business-sm/orders.json\" reading \"{}\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "I refresh \"harbour-cafe\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I change \"business-sm/orders.json\" in \"harbour-cafe\" to \"{ \\\"order\\\": {} }\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "the folder \"harbour-cafe\" has \"business-sm/orders.json\" reading \"{ \\\"order\\\": {} }\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "Text that isn't JSON is refused",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the folder \"harbour-cafe\" has the file \"business-sm/orders.json\" reading \"{}\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "I refresh \"harbour-cafe\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I change \"business-sm/orders.json\" in \"harbour-cafe\" to \"{ order\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "the folder \"harbour-cafe\" has \"business-sm/orders.json\" reading \"{}\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "Stashing puts every change aside",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "\"harbour-cafe\" has \"notes.txt\" new",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I stash \"harbour-cafe\" with \"half-done menu\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "\"harbour-cafe\" has the stash \"half-done menu\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" has no changes",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "Signing off everything clears the sign-off blockers under my name",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the release gate for \"harbour-cafe\" reports \"not signed off: business-sm/orders.json#order\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "I check the release of \"harbour-cafe\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I sign off everything in \"harbour-cafe\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "I am told \"Signed off 1 items as You.\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" was signed off by \"You\" for \"business-sm/orders.json#order\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      }
+    ],
+    "featureRest": "{\"keyword\":\"Feature\",\"background\":{\"keyword\":\"Background\"}}"
   },
   {
     "id": "omnisaas--test-sm-projects-connecting-projects-json-file",
@@ -16,8 +448,145 @@
     "name": "",
     "machineId": "projects/connecting-projects",
     "feature": "Connecting a project",
-    "scenarios": 4,
-    "gherkin": "Feature: Connecting a project\n  Each website the business owns is a project: its GitHub repository and the address people visit.\n\n  Scenario: Connecting a website\n    Given I am signed in as \"You\"\n    When I connect \"Harbour Cafe\" from \"layla/harbour-cafe\" at \"https://layla.github.io/harbour-cafe/\"\n    Then the project \"Harbour Cafe\" has GitHub repository \"layla/harbour-cafe\"\n    And the project \"Harbour Cafe\" has branch \"main\"\n\n  Scenario: The repository is written as owner and name\n    Given I am signed in as \"You\"\n    When I connect \"Harbour Cafe\" from \"harbour-cafe\" at \"https://layla.github.io/harbour-cafe/\"\n    Then the form shows \"Write the repository as owner/name, for example MahmoodKhalil57/goldensea.\"\n\n  Scenario: The site address is a full https address\n    Given I am signed in as \"You\"\n    When I connect \"Harbour Cafe\" from \"layla/harbour-cafe\" at \"layla.github.io/harbour-cafe\"\n    Then the form shows \"Write the full site address, starting with https:// and ending with /.\"\n\n  Scenario: The files of a connected project are listed\n    Given I am signed in as \"You\"\n    Then \"Golden Sea\" has the file \"public/backgrounds/waves.jpg\"\n    And \"Golden Sea\" has the file \"public/icons/icon.svg\"\n    And \"OmniSaaS\" has the file \"public/backgrounds/lighthouse.jpg\"\n"
+    "featureDescription": "Each website the business owns is a project: its GitHub repository and the address people visit.",
+    "featureTags": "",
+    "scenarioCount": 4,
+    "hasBackground": false,
+    "backgroundName": "",
+    "backgroundSteps": [],
+    "scenarios": [
+      {
+        "name": "Connecting a website",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "I am signed in as \"You\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I connect \"Harbour Cafe\" from \"layla/harbour-cafe\" at \"https://layla.github.io/harbour-cafe/\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "the project \"Harbour Cafe\" has GitHub repository \"layla/harbour-cafe\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "the project \"Harbour Cafe\" has branch \"main\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "The repository is written as owner and name",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "I am signed in as \"You\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I connect \"Harbour Cafe\" from \"harbour-cafe\" at \"https://layla.github.io/harbour-cafe/\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "the form shows \"Write the repository as owner/name, for example MahmoodKhalil57/goldensea.\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "The site address is a full https address",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "I am signed in as \"You\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I connect \"Harbour Cafe\" from \"layla/harbour-cafe\" at \"layla.github.io/harbour-cafe\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "the form shows \"Write the full site address, starting with https:// and ending with /.\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "The files of a connected project are listed",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "I am signed in as \"You\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "\"Golden Sea\" has the file \"public/backgrounds/waves.jpg\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"Golden Sea\" has the file \"public/icons/icon.svg\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"OmniSaaS\" has the file \"public/backgrounds/lighthouse.jpg\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      }
+    ],
+    "featureRest": "{\"keyword\":\"Feature\"}"
   },
   {
     "id": "omnisaas--test-sm-projects-editing-json-file",
@@ -26,8 +595,204 @@
     "name": "",
     "machineId": "projects/editing",
     "feature": "Editing a project",
-    "scenarios": 5,
-    "gherkin": "Feature: Editing a project\n  Every JSON file that defines a project opens in an editor with proper fields:\n  collections and settings, endpoints, screens, business rules, tests, tours and shared values.\n  Saving writes the value back into its file in the project folder, ready to commit from Ship.\n\n  Background:\n    Given I am signed in as \"You\"\n    And \"harbour-cafe\" is checked out in \"C:\\Sites\\harbour-cafe\" on \"main\" tracking \"origin/main\"\n    And the folder \"harbour-cafe\" has the file \"payloadcms-config-backend/collections/orders.json\" reading \"{ \\\"Orders\\\": { \\\"slug\\\": \\\"orders\\\", \\\"fields\\\": [{ \\\"name\\\": \\\"total\\\", \\\"type\\\": \\\"number\\\", \\\"label\\\": { \\\"$t\\\": \\\"orders_total\\\" } }] } }\"\n    And the folder \"harbour-cafe\" has the file \"test-sm/orders.json\" reading the test:\n      \"\"\"\n      Feature: Ordering\n\n        Scenario: A latte\n          Given I order a latte\n      \"\"\"\n    And I refresh \"harbour-cafe\"\n\n  Scenario: A collection opens with its fields\n    Then \"harbour-cafe\" has the collection \"orders\" with the field \"total\" labelled by \"orders_total\"\n\n  Scenario: Changing a field's label key writes the collection file\n    When I change the label key of \"total\" in the collection \"orders\" of \"harbour-cafe\" to \"orders_amount\"\n    Then the folder \"harbour-cafe\" has \"payloadcms-config-backend/collections/orders.json\" holding the label key \"orders_amount\"\n\n  Scenario: Editing a test's Gherkin writes the test machine\n    When I write the test \"test-sm/orders.json\" of \"harbour-cafe\" as:\n      \"\"\"\n      Feature: Ordering\n\n        Scenario: A latte\n          Given I order a latte\n\n        Scenario: A tea\n          Given I order a tea\n      \"\"\"\n    Then the test \"test-sm/orders.json\" of \"harbour-cafe\" has 2 scenarios\n    And the folder \"harbour-cafe\" has \"test-sm/orders.json\" as a test with 2 scenarios\n\n  Scenario: Gherkin that doesn't parse is refused\n    When I write the test \"test-sm/orders.json\" of \"harbour-cafe\" as:\n      \"\"\"\n      This is not Gherkin\n      \"\"\"\n    Then the test \"test-sm/orders.json\" of \"harbour-cafe\" has 1 scenarios\n\n  Scenario: Every value in Golden Sea and OmniSaaS saves back unchanged\n    Then every value in \"../goldensea\" and \".\" opens in the editors and saves back unchanged\n"
+    "featureDescription": "Every JSON file that defines a project opens in an editor with proper fields:\ncollections and settings, endpoints, screens, business rules, tests, tours and shared values.\nSaving writes the value back into its file in the project folder, ready to commit from Ship.",
+    "featureTags": "",
+    "scenarioCount": 6,
+    "hasBackground": true,
+    "backgroundName": "",
+    "backgroundSteps": [
+      {
+        "keyword": "Given",
+        "text": "I am signed in as \"You\"",
+        "docString": "",
+        "table": "",
+        "stepRest": "{\"background\":true}"
+      },
+      {
+        "keyword": "And",
+        "text": "\"harbour-cafe\" is checked out in \"C:\\Sites\\harbour-cafe\" on \"main\" tracking \"origin/main\"",
+        "docString": "",
+        "table": "",
+        "stepRest": "{\"background\":true}"
+      },
+      {
+        "keyword": "And",
+        "text": "the folder \"harbour-cafe\" has the file \"payloadcms-config-backend/collections/orders.json\" reading \"{ \\\"Orders\\\": { \\\"slug\\\": \\\"orders\\\", \\\"fields\\\": [{ \\\"name\\\": \\\"total\\\", \\\"type\\\": \\\"number\\\", \\\"label\\\": { \\\"$t\\\": \\\"orders_total\\\" } }] } }\"",
+        "docString": "",
+        "table": "",
+        "stepRest": "{\"background\":true}"
+      },
+      {
+        "keyword": "And",
+        "text": "the folder \"harbour-cafe\" has the file \"test-sm/orders.json\" reading the test:",
+        "docString": "Feature: Ordering\n\n  Scenario: A latte\n    Given I order a latte",
+        "table": "",
+        "stepRest": "{\"docString\":{},\"background\":true}"
+      },
+      {
+        "keyword": "And",
+        "text": "I refresh \"harbour-cafe\"",
+        "docString": "",
+        "table": "",
+        "stepRest": "{\"background\":true}"
+      }
+    ],
+    "scenarios": [
+      {
+        "name": "A collection opens with its fields",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Then",
+            "text": "\"harbour-cafe\" has the collection \"orders\" with the field \"total\" labelled by \"orders_total\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "Changing a field's label writes its English and Arabic text",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "When",
+            "text": "I label \"total\" in the collection \"orders\" of \"harbour-cafe\" as \"Order total\" and \"إجمالي الطلب\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "the folder \"harbour-cafe\" has \"messages/config/collections/orders/en.json\" with \"orders_total\" reading \"Order total\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "the folder \"harbour-cafe\" has \"messages/config/collections/orders/ar.json\" with \"orders_total\" reading \"إجمالي الطلب\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" has the collection \"orders\" with the field \"total\" labelled by \"orders_total\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "A new field gets a text key of its own",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "When",
+            "text": "I add the text field \"note\" labelled \"Note\" and \"ملاحظة\" to the collection \"orders\" of \"harbour-cafe\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "the folder \"harbour-cafe\" has \"payloadcms-config-backend/collections/orders.json\" holding the label key \"collections_orders_orders_fields_1_label\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "the folder \"harbour-cafe\" has \"messages/config/collections/orders/en.json\" with \"collections_orders_orders_fields_1_label\" reading \"Note\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "Editing a test's scenarios writes the test machine",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "When",
+            "text": "I write the test \"test-sm/orders.json\" of \"harbour-cafe\" as:",
+            "docString": "Feature: Ordering\n\n  Scenario: A latte\n    Given I order a latte\n\n  Scenario: A tea\n    Given I order a tea",
+            "table": "",
+            "stepRest": "{\"docString\":{}}"
+          },
+          {
+            "keyword": "Then",
+            "text": "the test \"test-sm/orders.json\" of \"harbour-cafe\" has 2 scenarios",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "the folder \"harbour-cafe\" has \"test-sm/orders.json\" as a test with 2 scenarios",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "A step with no words is refused",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "When",
+            "text": "I clear the first step of \"test-sm/orders.json\" in \"harbour-cafe\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "the test \"test-sm/orders.json\" of \"harbour-cafe\" has 1 scenarios",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "the folder \"harbour-cafe\" has \"test-sm/orders.json\" as a test with 1 scenarios",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "Every value in Golden Sea and OmniSaaS saves back unchanged",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Then",
+            "text": "every value in \"../goldensea\" and \".\" opens in the editors and saves back unchanged",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      }
+    ],
+    "featureRest": "{\"keyword\":\"Feature\",\"background\":{\"keyword\":\"Background\"}}"
   },
   {
     "id": "omnisaas--test-sm-projects-projects-folder-json-file",
@@ -36,7 +801,349 @@
     "name": "",
     "machineId": "projects/projects-folder",
     "feature": "Your projects folder",
-    "scenarios": 6,
-    "gherkin": "Feature: Your projects folder\n  OmniSaaS finds the websites you work on in one folder on your computer.\n  Each subfolder that is a GitHub repository becomes a project, with the files in its public folder,\n  its interface text in English and Arabic, and its Gherkin tests and tours.\n\n  Scenario: Scanning brings in a new project with its files\n    Given I am signed in as \"You\"\n    And my projects folder is \"C:\\Sites\"\n    And \"C:\\Sites\" holds \"harbour-cafe\" from \"https://github.com/layla/harbour-cafe.git\" with the files \"public/menu.pdf, public/photos/front.jpg\"\n    When I scan my projects folder\n    Then I am told \"Scanned C:\\Sites: 1 new, 0 updated, 2 files added, 0 removed. Read 0 messages, 0 Gherkin tests and 0 tours.\"\n    And the project \"harbour-cafe\" has GitHub repository \"layla/harbour-cafe\"\n    And the project \"harbour-cafe\" has live site \"https://layla.github.io/harbour-cafe/\"\n    And \"harbour-cafe\" has the file \"public/photos/front.jpg\"\n\n  Scenario: Scanning reads the interface text, tests and tours\n    Given I am signed in as \"You\"\n    And my projects folder is \"C:\\Sites\"\n    And \"C:\\Sites\" holds \"harbour-cafe\" from \"https://github.com/layla/harbour-cafe.git\" with the files \"public/menu.pdf\"\n    And the folder \"harbour-cafe\" has \"messages/en.json\" reading:\n      \"\"\"\n      { \"greeting\": \"Welcome in\", \"closing\": \"See you soon\" }\n      \"\"\"\n    And the folder \"harbour-cafe\" has \"messages/ar.json\" reading:\n      \"\"\"\n      { \"greeting\": \"أهلًا بك\" }\n      \"\"\"\n    And the folder \"harbour-cafe\" has the test \"test-sm/orders/ordering.json\" written as:\n      \"\"\"\n      Feature: Ordering a coffee\n\n        Scenario: A latte\n          Given I order a latte\n\n        Scenario: A flat white\n          Given I order a flat white\n      \"\"\"\n    And the folder \"harbour-cafe\" has the test \"tour-sm/01-welcome.json\" written as:\n      \"\"\"\n      @tour\n      Feature: Welcome to the cafe\n\n        Scenario: The tour\n          Given I am signed in as \"You\"\n      \"\"\"\n    When I scan my projects folder\n    Then I am told \"Scanned C:\\Sites: 1 new, 0 updated, 1 files added, 0 removed. Read 2 messages, 1 Gherkin tests and 1 tours.\"\n    And \"harbour-cafe\" has the message \"greeting\" reading \"Welcome in\" in English and \"أهلًا بك\" in Arabic\n    And \"harbour-cafe\" has the message \"closing\" reading \"See you soon\" in English and \"\" in Arabic\n    And \"harbour-cafe\" has the test \"Ordering a coffee\" with 2 scenarios\n    And \"harbour-cafe\" has the tour \"Welcome to the cafe\" with 1 scenario\n\n  Scenario: A project already in OmniSaaS is matched by its repository\n    Given I am signed in as \"You\"\n    And my projects folder is \"C:\\Sites\"\n    And \"C:\\Sites\" holds \"goldensea\" from \"git@github.com:MahmoodKhalil57/goldensea.git\" with the files \"public/backgrounds/waves.jpg, public/menu.pdf\"\n    When I scan my projects folder\n    Then \"Golden Sea\" has the file \"public/menu.pdf\"\n    And \"Golden Sea\" no longer has the file \"public/estimate.html\"\n    And the project \"Golden Sea\" has folder on this computer \"C:\\Sites\\goldensea\"\n\n  Scenario: A folder that isn't a GitHub repository is skipped\n    Given I am signed in as \"You\"\n    And my projects folder is \"C:\\Sites\"\n    And \"C:\\Sites\" holds \"notes\" with no GitHub remote\n    When I scan my projects folder\n    Then I am told \"Scanned C:\\Sites: 0 new, 0 updated, 0 files added, 0 removed. Read 0 messages, 0 Gherkin tests and 0 tours. Skipped 1 folder that isn't a GitHub repository.\"\n\n  Scenario: The projects folder has to be set first\n    Given I am signed in as \"You\"\n    And my projects folder is \"\"\n    When I scan my projects folder\n    Then I am stopped with \"Set your projects folder first.\"\n\n  Scenario: Scanning needs the desktop app\n    Given I am signed in as \"You\"\n    And my projects folder is \"C:\\Sites\"\n    When I scan my projects folder in the browser\n    Then I am told this needs the desktop app\n"
+    "featureDescription": "OmniSaaS finds the websites you work on in one folder on your computer.\nEach subfolder that is a GitHub repository becomes a project, with the files in its public folder,\nits interface text in English and Arabic, and its Gherkin tests and tours.",
+    "featureTags": "",
+    "scenarioCount": 6,
+    "hasBackground": false,
+    "backgroundName": "",
+    "backgroundSteps": [],
+    "scenarios": [
+      {
+        "name": "Scanning brings in a new project with its files",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "I am signed in as \"You\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "my projects folder is \"C:\\Sites\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"C:\\Sites\" holds \"harbour-cafe\" from \"https://github.com/layla/harbour-cafe.git\" with the files \"public/menu.pdf, public/photos/front.jpg\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I scan my projects folder",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "I am told \"Scanned C:\\Sites: 1 new, 0 updated, 2 files added, 0 removed. Read 0 messages, 0 Gherkin tests and 0 tours.\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "the project \"harbour-cafe\" has GitHub repository \"layla/harbour-cafe\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "the project \"harbour-cafe\" has live site \"https://layla.github.io/harbour-cafe/\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" has the file \"public/photos/front.jpg\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "Scanning reads the interface text, tests and tours",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "I am signed in as \"You\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "my projects folder is \"C:\\Sites\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"C:\\Sites\" holds \"harbour-cafe\" from \"https://github.com/layla/harbour-cafe.git\" with the files \"public/menu.pdf\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "the folder \"harbour-cafe\" has \"messages/en.json\" reading:",
+            "docString": "{ \"greeting\": \"Welcome in\", \"closing\": \"See you soon\" }",
+            "table": "",
+            "stepRest": "{\"docString\":{}}"
+          },
+          {
+            "keyword": "And",
+            "text": "the folder \"harbour-cafe\" has \"messages/ar.json\" reading:",
+            "docString": "{ \"greeting\": \"أهلًا بك\" }",
+            "table": "",
+            "stepRest": "{\"docString\":{}}"
+          },
+          {
+            "keyword": "And",
+            "text": "the folder \"harbour-cafe\" has the test \"test-sm/orders/ordering.json\" written as:",
+            "docString": "Feature: Ordering a coffee\n\n  Scenario: A latte\n    Given I order a latte\n\n  Scenario: A flat white\n    Given I order a flat white",
+            "table": "",
+            "stepRest": "{\"docString\":{}}"
+          },
+          {
+            "keyword": "And",
+            "text": "the folder \"harbour-cafe\" has the test \"tour-sm/01-welcome.json\" written as:",
+            "docString": "@tour\nFeature: Welcome to the cafe\n\n  Scenario: The tour\n    Given I am signed in as \"You\"",
+            "table": "",
+            "stepRest": "{\"docString\":{}}"
+          },
+          {
+            "keyword": "When",
+            "text": "I scan my projects folder",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "I am told \"Scanned C:\\Sites: 1 new, 0 updated, 1 files added, 0 removed. Read 2 messages, 1 Gherkin tests and 1 tours.\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" has the message \"greeting\" reading \"Welcome in\" in English and \"أهلًا بك\" in Arabic",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" has the message \"closing\" reading \"See you soon\" in English and \"\" in Arabic",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" has the test \"Ordering a coffee\" with 2 scenarios",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" has the tour \"Welcome to the cafe\" with 1 scenario",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "A project already in OmniSaaS is matched by its repository",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "I am signed in as \"You\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "my projects folder is \"C:\\Sites\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"C:\\Sites\" holds \"goldensea\" from \"git@github.com:MahmoodKhalil57/goldensea.git\" with the files \"public/backgrounds/waves.jpg, public/menu.pdf\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I scan my projects folder",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "\"Golden Sea\" has the file \"public/menu.pdf\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"Golden Sea\" no longer has the file \"public/estimate.html\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "the project \"Golden Sea\" has folder on this computer \"C:\\Sites\\goldensea\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "A folder that isn't a GitHub repository is skipped",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "I am signed in as \"You\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "my projects folder is \"C:\\Sites\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"C:\\Sites\" holds \"notes\" with no GitHub remote",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I scan my projects folder",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "I am told \"Scanned C:\\Sites: 0 new, 0 updated, 0 files added, 0 removed. Read 0 messages, 0 Gherkin tests and 0 tours. Skipped 1 folder that isn't a GitHub repository.\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "The projects folder has to be set first",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "I am signed in as \"You\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "my projects folder is \"\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I scan my projects folder",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "I am stopped with \"Set your projects folder first.\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "Scanning needs the desktop app",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "I am signed in as \"You\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "my projects folder is \"C:\\Sites\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I scan my projects folder in the browser",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "I am told this needs the desktop app",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      }
+    ],
+    "featureRest": "{\"keyword\":\"Feature\"}"
   }
 ]

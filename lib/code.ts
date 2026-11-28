@@ -9,6 +9,7 @@ import * as backend_endpoints_scan from "../custom-ts-backend/endpoints/scan.ts"
 import * as frontend_actions_projects from "../custom-ts-frontend/actions/projects.ts";
 import * as frontend_endpoints_home from "../custom-ts-frontend/endpoints/home.ts";
 import * as frontend_lenses from "../custom-ts-frontend/lenses.ts";
+import * as frontend_texts from "../custom-ts-frontend/texts.ts";
 import * as frontend_widgets_connections from "../custom-ts-frontend/widgets/connections.ts";
 import * as lib_branding from "./branding.ts";
 import * as lib_collections from "./collections.ts";
@@ -34,6 +35,7 @@ export const code = registry({
   "frontend.actions.projects": frontend_actions_projects,
   "frontend.endpoints.home": frontend_endpoints_home,
   "frontend.lenses": frontend_lenses,
+  "frontend.texts": frontend_texts,
   "frontend.widgets.connections": frontend_widgets_connections,
   "lib.branding": lib_branding,
   "lib.collections": lib_collections,

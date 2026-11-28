@@ -1,4 +1,12 @@
-import { fromGherkin, toGherkin, type FeatureMachine } from "test-runner/gherkin";
+import {
+  featureForm,
+  fromGherkin,
+  gherkinOf,
+  type FeatureForm,
+  type FeatureMachine,
+  type Scenario,
+  type StepMeta,
+} from "test-runner/gherkin";
 
 export type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
 type Obj = { [k: string]: Json };
@@ -49,7 +57,7 @@ export type Say = (key: string) => string;
 
 function fieldRow(f: Json, say: Say): Row {
   if (!isObj(f) || typeof f.type !== "string" || ("name" in f && typeof f.name !== "string"))
-    return { blockType: "other", json: JSON.stringify(f) };
+    return { blockType: "other", json: f };
   const taken: string[] = ["type"];
   const take = <T>(key: string, got: T | undefined): T | undefined => {
     if (got !== undefined) taken.push(key);
@@ -166,7 +174,7 @@ export function treeFields(rows: Row[], at = ""): Json[] {
 }
 
 function fieldValue(row: Row): Json {
-  if (row.blockType === "other") return JSON.parse(String(row.json)) as Json;
+  if (row.blockType === "other") return (typeof row.json === "string" ? JSON.parse(row.json) : row.json) as Json;
   const made: Obj = { type: String(row.type) };
   put(made, "name", row.name as string);
   put(made, "label", textOf(row.labelKey));
@@ -348,20 +356,116 @@ function machineValue(row: Row): Json {
   return rebuild(row.rest, row.order, made);
 }
 
+const STEP = /^(Given|When|Then|And|But|\*) $/;
+
+const stepRow = (step: StepMeta): Row => ({
+  keyword: STEP.test(step.keyword) ? step.keyword.trim() : step.keyword,
+  text: step.text,
+  docString: step.docString?.content ?? "",
+  table: step.table
+    ? step.table.map((r) => r.map((c) => c.replace(/\\/g, "\\\\").replace(/\|/g, "\\|")).join(" | ")).join("\n")
+    : "",
+  stepRest: JSON.stringify({
+    ...(step.docString ? { docString: { ...step.docString, content: undefined } } : {}),
+    ...(step.background ? { background: true } : {}),
+    ...(STEP.test(step.keyword) ? {} : { keyword: step.keyword }),
+  }),
+});
+
+const cells = (line: string) => line.split(/(?<!\\) \| /).map((c) => c.replace(/\\\|/g, "|").replace(/\\\\/g, "\\"));
+
+const stepOf = (row: Row): StepMeta => {
+  const kept = JSON.parse(said(row.stepRest) || "{}") as {
+    docString?: { delimiter?: string; mediaType?: string };
+    background?: true;
+    keyword?: string;
+  };
+  const doc = said(row.docString);
+  const table = said(row.table);
+  return {
+    keyword: kept.keyword ?? `${said(row.keyword)} `,
+    text: said(row.text),
+    ...(kept.docString || doc ? { docString: { ...kept.docString, content: doc } } : {}),
+    ...(table ? { table: table.split("\n").map(cells) } : {}),
+    ...(kept.background ? { background: true as const } : {}),
+  };
+};
+
+const tagsOf = (tags: string[] | undefined) => (tags ?? []).join(" ");
+const tagList = (text: unknown) => {
+  const list = said(text).split(/\s+/).filter(Boolean);
+  return list.length ? list : undefined;
+};
+
 function featureRow(value: Obj): Row {
   const machine = value as unknown as FeatureMachine;
-  const gherkin = toGherkin(machine);
+  const form = featureForm(machine);
+  const { keyword, name, description, tags, ...featureRest } = form.feature;
   return {
     machineId: machine.id,
-    feature: machine.meta?.feature?.name ?? String(machine.description ?? ""),
-    scenarios: Object.values(machine.states ?? {}).filter(
-      (s) => (s as { meta?: { scenario?: unknown } }).meta?.scenario,
-    ).length,
-    gherkin,
+    feature: name,
+    featureDescription: description ?? "",
+    featureTags: tagsOf(tags),
+    scenarioCount: form.scenarios.length,
+    hasBackground: !!form.background,
+    backgroundName: form.background?.name ?? "",
+    backgroundSteps: (form.background?.steps ?? []).map(stepRow),
+    scenarios: form.scenarios.map(({ steps, keyword: k, name: n, description: d, tags: t, ...scenarioRest }) => ({
+      name: n,
+      description: d ?? "",
+      tags: tagsOf(t),
+      steps: steps.map(stepRow),
+      scenarioRest: JSON.stringify({ keyword: k, ...scenarioRest }),
+    })),
+    featureRest: JSON.stringify({
+      keyword,
+      ...featureRest,
+      ...(form.background ? { background: { ...form.background, steps: undefined, name: undefined } } : {}),
+      description: description === undefined ? null : undefined,
+    }),
   };
 }
 
-const featureValue = (row: Row): Json => fromGherkin(String(row.gherkin), String(row.machineId)) as unknown as Json;
+function featureValue(row: Row): Json {
+  const kept = JSON.parse(said(row.featureRest) || "{}") as {
+    keyword: string;
+    language?: string;
+    background?: { keyword: string; description?: string };
+    description?: null;
+  };
+  const description = said(row.featureDescription);
+  const form: FeatureForm = {
+    feature: {
+      keyword: kept.keyword ?? "Feature",
+      name: said(row.feature),
+      ...(description || kept.description !== null ? { description } : {}),
+      ...(tagList(row.featureTags) ? { tags: tagList(row.featureTags) } : {}),
+      ...(kept.language ? { language: kept.language } : {}),
+    },
+    ...(row.hasBackground
+      ? {
+          background: {
+            keyword: kept.background?.keyword ?? "Background",
+            ...(said(row.backgroundName) ? { name: said(row.backgroundName) } : {}),
+            ...(kept.background?.description ? { description: kept.background.description } : {}),
+            steps: ((row.backgroundSteps as Row[] | undefined) ?? []).map(stepOf),
+          },
+        }
+      : {}),
+    scenarios: ((row.scenarios as Row[] | undefined) ?? []).map((sc) => {
+      const keep = JSON.parse(said(sc.scenarioRest) || "{}") as Omit<Scenario, "name">;
+      return {
+        ...keep,
+        keyword: keep.keyword ?? "Scenario",
+        name: said(sc.name),
+        ...(said(sc.description) ? { description: said(sc.description) } : {}),
+        ...(tagList(sc.tags) ? { tags: tagList(sc.tags) } : {}),
+        steps: ((sc.steps as Row[] | undefined) ?? []).map(stepOf),
+      };
+    }),
+  };
+  return fromGherkin(gherkinOf(form), said(row.machineId)) as unknown as Json;
+}
 
 export function kindOf(path: string, value: Json): Kind {
   if (path.startsWith("business-sm/")) return "machine";
@@ -391,7 +495,7 @@ export function rowOf(kind: Kind, value: Json, say: Say): Row {
   if (kind === "endpoint") return endpointRow(value as Obj);
   if (kind === "machine") return machineRow(value as Obj, say);
   if (kind === "test" || kind === "tour") return featureRow(value as Obj);
-  return { json: JSON.stringify(value, null, 2) };
+  return { value };
 }
 
 export function valueOf(kind: Kind, row: Row): Json {
@@ -400,7 +504,7 @@ export function valueOf(kind: Kind, row: Row): Json {
     return rebuild(row.rest, row.order, { path: said(row.path), method: said(row.method), handler: said(row.handler) });
   if (kind === "machine") return machineValue(row);
   if (kind === "test" || kind === "tour") return featureValue(row);
-  return JSON.parse(String(row.json)) as Json;
+  return (row.value ?? null) as Json;
 }
 
 export interface Entry {
