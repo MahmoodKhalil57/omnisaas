@@ -1,0 +1,8 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "home": {
+    "path": "/home",
+    "method": "get",
+    "handler": "#frontend.endpoints.home.homeHandler"
+  }
+}

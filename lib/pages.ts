@@ -1,11 +1,11 @@
-import { collectionPage, documentPage, globalPage, type PageView } from "saastemlycrm-design-system/contracts";
+import { collectionPage, documentPage, globalPage, helper, type PageView } from "saastemlycrm-design-system/contracts";
 
 interface Listed {
   slug: string;
   admin?: { hidden?: unknown };
 }
 
-export function pages(
+export const pages = helper(function pages(
   collections: Listed[],
   globals: { slug: string }[],
   lists: Record<string, Parameters<typeof collectionPage>[1]> = {},
@@ -17,4 +17,4 @@ export function pages(
     ...collections.map((c) => [`doc:${c.slug}`, documentPage(c.slug)]),
     ...globals.map((g) => [`global:${g.slug}`, globalPage(g.slug)]),
   ]);
-}
+});

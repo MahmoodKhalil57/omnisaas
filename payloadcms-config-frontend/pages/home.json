@@ -1,0 +1,58 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "homePage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "$use": "#lib.ds.header",
+          "with": [
+            {
+              "rows": 2,
+              "data": { "$ref": "payloadcms-config-frontend/queries/home.json#/home" },
+              "format": { "$fn": "#transformers.views.home.homeHeader" }
+            }
+          ]
+        },
+        "widgets": [
+          {
+            "$use": "#frontend.widgets.connections.connectionCard",
+            "with": [
+              {
+                "provider": "github",
+                "label": { "$t": "pages_home_github" },
+                "title": { "$t": "pages_home_home_page_widgets_0_title" },
+                "subhead": { "$t": "pages_home_home_page_widgets_0_subhead" }
+              }
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.connections.connectionCard",
+            "with": [
+              {
+                "provider": "cloudflare",
+                "label": { "$t": "pages_home_cloudflare" },
+                "title": { "$t": "pages_home_home_page_widgets_1_title" },
+                "subhead": { "$t": "pages_home_home_page_widgets_1_subhead" }
+              }
+            ]
+          },
+          {
+            "title": { "$t": "pages_home_home_page_widgets_2_title" },
+            "subhead": { "$t": "pages_home_home_page_widgets_2_subhead" },
+            "size": "full",
+            "rows": 6,
+            "collection": {
+              "collection": "projects",
+              "key": "projects",
+              "layout": "cards",
+              "columns": ["name", "repo", "siteUrl", "lastChangedAt"],
+              "sort": "name",
+              "hide": ["export", "around", "select"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

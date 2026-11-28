@@ -1,20 +1,36 @@
 import { registry } from "saastemlycrm-design-system/contracts";
+import * as frontend_actions_projects from "../custom-ts-frontend/actions/projects.ts";
 import * as frontend_endpoints_home from "../custom-ts-frontend/endpoints/home.ts";
+import * as frontend_widgets_connections from "../custom-ts-frontend/widgets/connections.ts";
+import * as lib_branding from "./branding.ts";
 import * as lib_collections from "./collections.ts";
+import * as lib_ds from "./ds.ts";
 import * as lib_i18n from "./i18n.ts";
 import * as lib_l10n from "./l10n.ts";
+import * as lib_links from "./links.ts";
 import * as lib_looks from "./looks.ts";
 import * as lib_pages from "./pages.ts";
 import * as lib_seed from "./seed.ts";
+import * as transformers_catalogs from "../transformers/catalogs.ts";
+import * as transformers_files from "../transformers/files.ts";
+import * as transformers_views_home from "../transformers/views/home.ts";
 
 export const code = registry({
+  "frontend.actions.projects": frontend_actions_projects,
   "frontend.endpoints.home": frontend_endpoints_home,
+  "frontend.widgets.connections": frontend_widgets_connections,
+  "lib.branding": lib_branding,
   "lib.collections": lib_collections,
+  "lib.ds": lib_ds,
   "lib.i18n": lib_i18n,
   "lib.l10n": lib_l10n,
+  "lib.links": lib_links,
   "lib.looks": lib_looks,
   "lib.pages": lib_pages,
   "lib.seed": lib_seed,
+  "transformers.catalogs": transformers_catalogs,
+  "transformers.files": transformers_files,
+  "transformers.views.home": transformers_views_home,
 });
 
 export type FrontendCode = typeof code;

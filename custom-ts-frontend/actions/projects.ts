@@ -1,6 +1,6 @@
 import type { Action } from "saastemlycrm-design-system/contracts";
 import { m } from "#i18n/messages.js";
-import * as link from "../links.ts";
+import * as link from "../../lib/links.ts";
 
 export const scanFolder = (): Action => ({
   label: m.action_scan_folder(),
