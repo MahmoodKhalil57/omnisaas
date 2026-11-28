@@ -35,7 +35,7 @@
     "i18n": "vpx node_modules/saastemlycrm-design-system/vite/compile-i18n.ts ."
   },
   "dependencies": {
-    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.3.3",
+    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.3.4",
     "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.8.0",
     "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.3.3",
     "zod": "4.6.7"
