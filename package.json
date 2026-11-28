@@ -37,7 +37,7 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.4.10",
+    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.4.11",
     "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.16.1",
     "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.6.0",
     "zod": "4.6.7"
