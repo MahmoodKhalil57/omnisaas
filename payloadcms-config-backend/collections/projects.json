@@ -832,6 +832,9 @@
           ]
         }
       ]
+    },
+    "hooks": {
+      "afterRead": ["#backend.collections.git.projectRunning"]
     }
   },
   "SiteFiles": {

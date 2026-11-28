@@ -289,6 +289,12 @@ Then(
   "the project {string} shows {string} as {string}",
   async (world: BusinessWorld, name: string, field: string, value: string) => {
     const project = await projectNamed(world, name);
-    expect(JSON.stringify(project[field] ?? "").replace(/^"|"$/g, "")).toBe(value);
+    const read = await world.backend.send("GET", `/projects/${String(project.id)}?depth=0`, { as: world.person });
+    const shown = (read.body as Record<string, unknown>)[field];
+    expect(JSON.stringify(shown ?? "").replace(/^"|"$/g, "")).toBe(value);
   },
 );
+
+Given("{string} is already running {string}", (world: BusinessWorld, name: string, script: string) => {
+  repoOf(world, name).running.push(script);
+});

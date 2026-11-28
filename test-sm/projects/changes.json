@@ -1075,6 +1075,13 @@
             "keyword": "When ",
             "text": "I run the script \"mock:dev\" in \"harbour-cafe\""
           }
+        },
+        "And \"harbour-cafe\" is already running \"mock:dev\"": {
+          "target": "72",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" is already running \"mock:dev\""
+          }
         }
       }
     },
@@ -1113,6 +1120,76 @@
       "on": {
         "✓ Starting the dev script marks dev as running": {
           "target": "Starting the dev script marks dev as running",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "72": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the project \"harbour-cafe\" shows \"devRunning\" as \"true\"": {
+          "target": "73",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the project \"harbour-cafe\" shows \"devRunning\" as \"true\""
+          }
+        }
+      }
+    },
+    "73": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I stop the script \"mock:dev\" in \"harbour-cafe\"": {
+          "target": "74",
+          "meta": {
+            "keyword": "When ",
+            "text": "I stop the script \"mock:dev\" in \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "74": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"harbour-cafe\" is running nothing": {
+          "target": "75",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"harbour-cafe\" is running nothing"
+          }
+        }
+      }
+    },
+    "75": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the project \"harbour-cafe\" shows \"devRunning\" as \"false\"": {
+          "target": "76",
+          "meta": {
+            "keyword": "And ",
+            "text": "the project \"harbour-cafe\" shows \"devRunning\" as \"false\""
+          }
+        }
+      }
+    },
+    "76": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A script started from a desktop shortcut shows as running and can be stopped": {
+          "target": "A script started from a desktop shortcut shows as running and can be stopped",
           "meta": {
             "end": true,
             "label": ""
@@ -1302,6 +1379,16 @@
         "scenario": {
           "keyword": "Scenario",
           "name": "Starting the dev script marks dev as running"
+        }
+      }
+    },
+    "A script started from a desktop shortcut shows as running and can be stopped": {
+      "type": "final",
+      "meta": {
+        "label": "A script started from a desktop shortcut shows as running and can be stopped",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A script started from a desktop shortcut shows as running and can be stopped"
         }
       }
     }

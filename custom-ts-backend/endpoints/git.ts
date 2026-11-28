@@ -72,22 +72,6 @@ async function fillScripts(req: PayloadRequest, { id, project }: Ready, names: s
   if (Object.keys(data).length) await req.payload.update({ collection: "projects", id, data } as never);
 }
 
-export async function syncRunning(req: PayloadRequest, { host, id, folder }: Ready) {
-  const running = runningScripts.parse(await host("running_scripts", { folder }));
-  for (const row of await findAll(req, "scripts", { project: { equals: id } })) {
-    const now = running.includes(scalar(row.name));
-    if (!!row.running !== now)
-      await req.payload.update({ collection: "scripts", id: String(row.id), data: { running: now } } as never);
-  }
-  const [project] = await findAll(req, "projects", { id: { equals: id } });
-  const on = (field: string) => !!project && running.includes(scalar(project[field]));
-  await req.payload.update({
-    collection: "projects",
-    id,
-    data: { devRunning: on("devScript"), desktopRunning: on("desktopScript"), building: on("buildScript") },
-  } as never);
-}
-
 const failed = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 export async function refresh(req: PayloadRequest, at: Ready): Promise<GitState> {
@@ -134,7 +118,6 @@ export async function refresh(req: PayloadRequest, at: Ready): Promise<GitState>
     id,
     state.stashes.map((s) => ({ id: `${id}--stash-${s.index}`, project: id, index: s.index, message: s.message })),
   );
-  await syncRunning(req, at);
   return state;
 }
 
@@ -341,7 +324,6 @@ export const runScript: At<Endpoint, ["handler"]> = async (req) => {
   if (!known) return refuse(say(req, t("endpoints_git_no_script", { name: at.name, script })), 400);
   try {
     await at.host("run_script", { folder: at.folder, script });
-    await syncRunning(req, at);
     return reply({ message: say(req, t("endpoints_git_started", { name: at.name, script })) });
   } catch (e) {
     return refuse(failed(e), 400);
@@ -357,7 +339,6 @@ export const stopScript: At<Endpoint, ["handler"]> = async (req) => {
     return refuse(say(req, t("endpoints_git_not_running", { name: at.name, script })), 400);
   try {
     await at.host("stop_script", { folder: at.folder, script });
-    await syncRunning(req, at);
     return reply({ message: say(req, t("endpoints_git_stopped", { name: at.name, script })) });
   } catch (e) {
     return refuse(failed(e), 400);
