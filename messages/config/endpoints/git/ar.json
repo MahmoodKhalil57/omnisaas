@@ -23,5 +23,7 @@
   "endpoints_git_started": "بدأ {script} للمشروع {name} في نافذة طرفية.",
   "endpoints_git_no_script": "لا يوجد في {name} سكربت باسم {script}.",
   "endpoints_git_stopped": "أُوقف {script} للمشروع {name}.",
-  "endpoints_git_not_running": "{script} لا يعمل للمشروع {name}."
+  "endpoints_git_not_running": "{script} لا يعمل للمشروع {name}.",
+  "endpoints_git_app_started": "بدأ تطبيق سطح المكتب لـ {name}.",
+  "endpoints_git_app_quit": "أُغلق تطبيق سطح المكتب لـ {name}."
 }

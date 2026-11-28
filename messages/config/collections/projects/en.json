@@ -94,5 +94,8 @@
   "collections_projects_quick_cf_worker_description": "Whether the project's Cloudflare Worker exists. Refresh from disk checks it when the project has a cf:publish button.",
   "collections_projects_quick_cf_worker_live": "Set up",
   "collections_projects_quick_cf_worker_missing": "Not set up",
-  "collections_projects_quick_cf_worker_unknown": "Couldn't check"
+  "collections_projects_quick_cf_worker_unknown": "Couldn't check",
+  "collections_projects_quick_app_start": "Start desktop app",
+  "collections_projects_quick_app_quit": "Quit desktop app",
+  "collections_projects_quick_app_not_built": "Build the desktop app first with Build desktop."
 }

@@ -94,5 +94,8 @@
   "collections_projects_quick_cf_worker_description": "هل Cloudflare Worker الخاص بالمشروع موجود. يفحصه التحديث من القرص عندما يكون للمشروع زر cf:publish.",
   "collections_projects_quick_cf_worker_live": "مُعدّ",
   "collections_projects_quick_cf_worker_missing": "غير مُعدّ",
-  "collections_projects_quick_cf_worker_unknown": "تعذّر الفحص"
+  "collections_projects_quick_cf_worker_unknown": "تعذّر الفحص",
+  "collections_projects_quick_app_start": "تشغيل تطبيق سطح المكتب",
+  "collections_projects_quick_app_quit": "إغلاق تطبيق سطح المكتب",
+  "collections_projects_quick_app_not_built": "ابنِ تطبيق سطح المكتب أولاً عبر بناء desktop."
 }

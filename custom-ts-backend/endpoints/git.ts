@@ -363,3 +363,22 @@ export const stopScript: At<Endpoint, ["handler"]> = async (req) => {
     return refuse(failed(e), 400);
   }
 };
+
+export const appAction: At<Endpoint, ["handler"]> = async (req) => {
+  const at = await ready(req);
+  if (at instanceof Response) return at;
+  const verb = scalar(req.routeParams?.do);
+  if (verb !== "start" && verb !== "quit")
+    return refuse(say(req, t("endpoints_git_unknown_action", { action: verb })), 400);
+  try {
+    await at.host(verb === "start" ? "start_app" : "quit_app", { folder: at.folder });
+    return reply({
+      message: say(
+        req,
+        t(verb === "start" ? "endpoints_git_app_started" : "endpoints_git_app_quit", { name: at.name }),
+      ),
+    });
+  } catch (e) {
+    return refuse(failed(e), 400);
+  }
+};

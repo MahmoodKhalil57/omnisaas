@@ -137,6 +137,13 @@
             "keyword": "Given ",
             "text": "the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:dev\\\": \\\"vp dev\\\" } }\""
           }
+        },
+        "Given the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"desktop:build\\\": \\\"tauri build\\\" } }\"": {
+          "target": "81",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"desktop:build\\\": \\\"tauri build\\\" } }\""
+          }
         }
       }
     },
@@ -1097,11 +1104,11 @@
         "label": ""
       },
       "on": {
-        "Then \"harbour-cafe\" has the quick buttons \"Start mock dev, Start desktop dev, Build desktop\"": {
+        "Then \"harbour-cafe\" has the quick buttons \"Start mock dev, Start desktop dev, Build desktop, Start desktop app (disabled)\"": {
           "target": "70",
           "meta": {
             "keyword": "Then ",
-            "text": "\"harbour-cafe\" has the quick buttons \"Start mock dev, Start desktop dev, Build desktop\""
+            "text": "\"harbour-cafe\" has the quick buttons \"Start mock dev, Start desktop dev, Build desktop, Start desktop app (disabled)\""
           }
         }
       }
@@ -1260,6 +1267,167 @@
       "on": {
         "✓ A script started from a desktop shortcut shows as running and can be stopped": {
           "target": "A script started from a desktop shortcut shows as running and can be stopped",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "81": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I refresh \"harbour-cafe\"": {
+          "target": "82",
+          "meta": {
+            "keyword": "When ",
+            "text": "I refresh \"harbour-cafe\""
+          }
+        },
+        "And \"harbour-cafe\" has its desktop app installed": {
+          "target": "84",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" has its desktop app installed"
+          }
+        }
+      }
+    },
+    "82": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"harbour-cafe\" has the quick buttons \"Build desktop, Start desktop app (disabled)\"": {
+          "target": "83",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"harbour-cafe\" has the quick buttons \"Build desktop, Start desktop app (disabled)\""
+          }
+        }
+      }
+    },
+    "83": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The desktop app can't start before it's built": {
+          "target": "The desktop app can't start before it's built",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "84": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I refresh \"harbour-cafe\"": {
+          "target": "85",
+          "meta": {
+            "keyword": "And ",
+            "text": "I refresh \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "85": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I start the desktop app of \"harbour-cafe\"": {
+          "target": "86",
+          "meta": {
+            "keyword": "When ",
+            "text": "I start the desktop app of \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "86": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Started the harbour-cafe desktop app.\"": {
+          "target": "87",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Started the harbour-cafe desktop app.\""
+          }
+        }
+      }
+    },
+    "87": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the desktop app of \"harbour-cafe\" is running": {
+          "target": "88",
+          "meta": {
+            "keyword": "And ",
+            "text": "the desktop app of \"harbour-cafe\" is running"
+          }
+        }
+      }
+    },
+    "88": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" has the quick buttons \"Build desktop, Quit desktop app\"": {
+          "target": "89",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" has the quick buttons \"Build desktop, Quit desktop app\""
+          }
+        }
+      }
+    },
+    "89": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I quit the desktop app of \"harbour-cafe\"": {
+          "target": "90",
+          "meta": {
+            "keyword": "When ",
+            "text": "I quit the desktop app of \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "90": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"harbour-cafe\" has the quick buttons \"Build desktop, Start desktop app\"": {
+          "target": "91",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"harbour-cafe\" has the quick buttons \"Build desktop, Start desktop app\""
+          }
+        }
+      }
+    },
+    "91": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The built desktop app starts and quits from the project page": {
+          "target": "The built desktop app starts and quits from the project page",
           "meta": {
             "end": true,
             "label": ""
@@ -1479,6 +1647,26 @@
         "scenario": {
           "keyword": "Scenario",
           "name": "A script started from a desktop shortcut shows as running and can be stopped"
+        }
+      }
+    },
+    "The desktop app can't start before it's built": {
+      "type": "final",
+      "meta": {
+        "label": "The desktop app can't start before it's built",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The desktop app can't start before it's built"
+        }
+      }
+    },
+    "The built desktop app starts and quits from the project page": {
+      "type": "final",
+      "meta": {
+        "label": "The built desktop app starts and quits from the project page",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The built desktop app starts and quits from the project page"
         }
       }
     }

@@ -3,7 +3,7 @@ import { findAll, hostOf } from "saastemlycrm-design-system/payload";
 import type { At } from "saastemlycrm-design-system/contracts";
 import { scalar } from "../../lib/collections.ts";
 import { t } from "../../lib/i18n.ts";
-import { editable, runningScripts } from "../../validators/git.ts";
+import { appState, editable, runningScripts } from "../../validators/git.ts";
 import { say, type Row } from "../endpoints/scan.ts";
 
 const failed = (e: unknown) => (e instanceof Error ? e.message : String(e));
@@ -116,6 +116,45 @@ function blockOf(req: PayloadRequest, script: string, worker: string) {
   );
 }
 
+const apps = new WeakMap<object, Map<string, Promise<{ installed: boolean; running: boolean }>>>();
+
+function appIn(req: PayloadRequest, folder: string) {
+  const host = hostOf(req);
+  const none = { installed: false, running: false };
+  if (!host || !folder) return Promise.resolve(none);
+  let byFolder = apps.get(req);
+  if (!byFolder) apps.set(req, (byFolder = new Map()));
+  let found = byFolder.get(folder);
+  if (!found) {
+    found = host("app_state", { folder }).then(
+      (answer) => appState.parse(answer),
+      () => none,
+    );
+    byFolder.set(folder, found);
+  }
+  return found;
+}
+
+async function appItem(req: PayloadRequest, row: Row) {
+  const built = await plain(req, "scripts", {
+    project: { equals: scalar(row.id) },
+    name: { equals: "desktop:build" },
+  });
+  if (!built.length) return [];
+  const app = await appIn(req, scalar(row.folder));
+  const kind = app.running ? "app-quit" : "app-start";
+  const reason = app.installed ? "" : say(req, t("collections_projects_quick_app_not_built"));
+  return [
+    {
+      script: "",
+      kind,
+      label: say(req, t(app.running ? "collections_projects_quick_app_quit" : "collections_projects_quick_app_start")),
+      blocked: !!reason,
+      reason,
+    },
+  ];
+}
+
 export const projectQuick: At<CollectionConfig, ["hooks", "afterRead", number]> = async ({ doc, req, context }) => {
   const row = doc as Row;
   if ((context as Row | undefined)?.plain) return row;
@@ -131,6 +170,8 @@ export const projectQuick: At<CollectionConfig, ["hooks", "afterRead", number]> 
     const reason = on ? "" : blockOf(req, script, scalar(row.cfWorker));
     return { script, kind, label: labelOf(req, script, kind), blocked: !!reason, reason };
   });
+  const after = quick.findIndex((q) => q.script === "desktop:build") + 1 || quick.length;
+  quick.splice(after, 0, ...(await appItem(req, row)));
   return { ...row, quick };
 };
 

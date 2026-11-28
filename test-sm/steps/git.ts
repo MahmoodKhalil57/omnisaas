@@ -13,6 +13,7 @@ interface Repo extends GitState {
   ran: string[];
   running: string[];
   worker: boolean;
+  app: { installed: boolean; running: boolean };
 }
 
 const repos = new WeakMap<BusinessWorld, Map<string, Repo>>();
@@ -44,6 +45,7 @@ const state = ({
   ran: _ran,
   running: _running,
   worker: _worker,
+  app: _app,
   ...git
 }: Repo) => structuredClone(git);
 
@@ -81,6 +83,16 @@ async function answer(made: Map<string, Repo>, command: string, args: Record<str
     return null;
   }
   if (command === "running_scripts") return [...repo.running];
+  if (command === "app_state") return { ...repo.app };
+  if (command === "start_app") {
+    if (!repo.app.installed) throw new Error("Build the desktop app first.");
+    repo.app.running = true;
+    return null;
+  }
+  if (command === "quit_app") {
+    repo.app.running = false;
+    return null;
+  }
   if (command === "git_do") {
     const action = args.action as { kind: string; paths?: string[]; message?: string; name?: string };
     if (action.kind === "stage")
@@ -126,6 +138,7 @@ Given(
       ran: [],
       running: [],
       worker: true,
+      app: { installed: false, running: false },
     });
     await world.backend.engine.create({
       collection: "projects",
@@ -307,4 +320,20 @@ Given("the Cloudflare Worker for {string} doesn't exist", (world: BusinessWorld,
 
 Given("{string} is already running {string}", (world: BusinessWorld, name: string, script: string) => {
   repoOf(world, name).running.push(script);
+});
+
+Given("{string} has its desktop app installed", (world: BusinessWorld, name: string) => {
+  repoOf(world, name).app.installed = true;
+});
+
+When("I start the desktop app of {string}", (world: BusinessWorld, name: string) =>
+  world.send("POST", `/git/${name}/app/start`),
+);
+
+When("I quit the desktop app of {string}", (world: BusinessWorld, name: string) =>
+  world.send("POST", `/git/${name}/app/quit`),
+);
+
+Then("the desktop app of {string} is running", (world: BusinessWorld, name: string) => {
+  expect(repoOf(world, name).app.running).toBe(true);
 });
