@@ -550,7 +550,12 @@
             "devRunning": {
               "not_equals": true
             }
-          }
+          },
+          "group": {
+            "$t": "collections_projects_group_run"
+          },
+          "icon": "play",
+          "tone": "success"
         },
         {
           "label": {
@@ -567,7 +572,12 @@
             "devRunning": {
               "equals": true
             }
-          }
+          },
+          "group": {
+            "$t": "collections_projects_group_run"
+          },
+          "icon": "stop",
+          "tone": "error"
         },
         {
           "label": {
@@ -587,7 +597,12 @@
             "desktopRunning": {
               "not_equals": true
             }
-          }
+          },
+          "group": {
+            "$t": "collections_projects_group_run"
+          },
+          "icon": "play",
+          "tone": "success"
         },
         {
           "label": {
@@ -604,7 +619,12 @@
             "desktopRunning": {
               "equals": true
             }
-          }
+          },
+          "group": {
+            "$t": "collections_projects_group_run"
+          },
+          "icon": "stop",
+          "tone": "error"
         },
         {
           "label": {
@@ -624,7 +644,11 @@
             "building": {
               "not_equals": true
             }
-          }
+          },
+          "group": {
+            "$t": "collections_projects_group_run"
+          },
+          "icon": "tool"
         },
         {
           "label": {
@@ -641,7 +665,12 @@
             "building": {
               "equals": true
             }
-          }
+          },
+          "group": {
+            "$t": "collections_projects_group_run"
+          },
+          "icon": "stop",
+          "tone": "error"
         },
         {
           "label": {
@@ -651,7 +680,11 @@
             "path": "/git/$row.id/refresh"
           },
           "reply": true,
-          "main": true
+          "main": true,
+          "group": {
+            "$t": "collections_projects_group_git"
+          },
+          "icon": "sync"
         },
         {
           "label": {
@@ -678,7 +711,11 @@
               },
               "required": true
             }
-          ]
+          ],
+          "group": {
+            "$t": "collections_projects_group_git"
+          },
+          "icon": "check"
         },
         {
           "label": {
@@ -692,7 +729,12 @@
             "ahead": {
               "greater_than": 0
             }
-          }
+          },
+          "group": {
+            "$t": "collections_projects_group_git"
+          },
+          "icon": "arrow-up",
+          "tone": "warning"
         },
         {
           "label": {
@@ -706,7 +748,12 @@
             "behind": {
               "greater_than": 0
             }
-          }
+          },
+          "group": {
+            "$t": "collections_projects_group_git"
+          },
+          "icon": "arrow-down",
+          "tone": "warning"
         },
         {
           "label": {
@@ -715,7 +762,11 @@
           "call": {
             "path": "/git/$row.id/do/fetch"
           },
-          "reply": true
+          "reply": true,
+          "group": {
+            "$t": "collections_projects_group_git"
+          },
+          "icon": "cloud"
         },
         {
           "label": {
@@ -737,7 +788,11 @@
               },
               "required": true
             }
-          ]
+          ],
+          "group": {
+            "$t": "collections_projects_group_git"
+          },
+          "icon": "archive"
         },
         {
           "label": {
@@ -759,7 +814,11 @@
               },
               "required": true
             }
-          ]
+          ],
+          "group": {
+            "$t": "collections_projects_group_git"
+          },
+          "icon": "route"
         },
         {
           "label": {
@@ -768,7 +827,11 @@
           "call": {
             "path": "/git/$row.id/checks"
           },
-          "reply": true
+          "reply": true,
+          "group": {
+            "$t": "collections_projects_group_ship"
+          },
+          "icon": "shield"
         },
         {
           "label": {
@@ -777,7 +840,11 @@
           "call": {
             "path": "/git/$row.id/gate"
           },
-          "reply": true
+          "reply": true,
+          "group": {
+            "$t": "collections_projects_group_ship"
+          },
+          "icon": "flag"
         },
         {
           "label": {
@@ -802,7 +869,11 @@
             "label": {
               "$t": "collections_projects_git_sign_label"
             }
-          }
+          },
+          "group": {
+            "$t": "collections_projects_group_ship"
+          },
+          "icon": "thumb-up"
         },
         {
           "label": {
@@ -829,7 +900,12 @@
               },
               "required": true
             }
-          ]
+          ],
+          "group": {
+            "$t": "collections_projects_group_ship"
+          },
+          "icon": "sparkles",
+          "tone": "success"
         }
       ]
     },

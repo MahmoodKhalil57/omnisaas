@@ -546,7 +546,6 @@
           "label": {
             "$t": "collections_git_run"
           },
-          "main": true,
           "call": {
             "path": "/git/$row.project/run",
             "body": {
@@ -558,7 +557,9 @@
             "running": {
               "not_equals": true
             }
-          }
+          },
+          "icon": "play",
+          "tone": "success"
         },
         {
           "label": {
@@ -575,7 +576,9 @@
             "running": {
               "equals": true
             }
-          }
+          },
+          "icon": "stop",
+          "tone": "error"
         }
       ]
     },
