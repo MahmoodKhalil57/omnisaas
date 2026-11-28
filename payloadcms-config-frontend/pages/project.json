@@ -343,7 +343,7 @@
                   "equals": "$doc.id"
                 }
               },
-              "columns": ["name", "command"],
+              "columns": ["name", "command", "running"],
               "sort": "name",
               "hide": ["export", "around", "select"]
             }

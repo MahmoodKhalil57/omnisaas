@@ -34,5 +34,10 @@
     "path": "/git/:id/run",
     "method": "post",
     "handler": "#backend.endpoints.git.runScript"
+  },
+  "stop": {
+    "path": "/git/:id/stop",
+    "method": "post",
+    "handler": "#backend.endpoints.git.stopScript"
   }
 }

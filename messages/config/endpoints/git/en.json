@@ -21,5 +21,7 @@
   "endpoints_git_unknown_action": "There is no git action {action}.",
   "endpoints_editors_invalid": "That doesn't save: {problem}",
   "endpoints_git_started": "Started {script} for {name} in a terminal window.",
-  "endpoints_git_no_script": "{name} has no script called {script}."
+  "endpoints_git_no_script": "{name} has no script called {script}.",
+  "endpoints_git_stopped": "Stopped {script} for {name}.",
+  "endpoints_git_not_running": "{script} isn't running for {name}."
 }

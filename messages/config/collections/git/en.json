@@ -64,5 +64,8 @@
   "collections_git_script_name_description": "Its name in package.json.",
   "collections_git_script_command_label": "Runs",
   "collections_git_script_command_description": "The command it runs.",
-  "collections_git_run": "Run in a terminal"
+  "collections_git_run": "Run in a terminal",
+  "collections_git_script_running_label": "Running",
+  "collections_git_script_running_description": "It is running in a terminal window that OmniSaaS opened.",
+  "collections_git_stop": "Stop"
 }

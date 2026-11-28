@@ -4,7 +4,15 @@ import type { At } from "saastemlycrm-design-system/contracts";
 import { scalar } from "../../lib/collections.ts";
 import { t } from "../../lib/i18n.ts";
 import { slug } from "../../transformers/files.ts";
-import { gateLine, gitState, texts as textList, toolResult, version, type GitState } from "../../validators/git.ts";
+import {
+  gateLine,
+  gitState,
+  runningScripts,
+  texts as textList,
+  toolResult,
+  version,
+  type GitState,
+} from "../../validators/git.ts";
 import { say, syncRows, type Row } from "./scan.ts";
 import { syncEditors } from "../collections/editors.ts";
 import { messageRows } from "../../transformers/catalogs.ts";
@@ -55,9 +63,35 @@ export const scriptsOf = (id: string, text: string | undefined) => {
     .map(([name, command]) => ({ id: `${id}--${slug.parse(name)}`, project: id, name, command: command as string }));
 };
 
+const DEFAULTS = { devScript: "mock:dev", desktopScript: "desktop:dev", buildScript: "desktop:build" } as const;
+
+async function fillScripts(req: PayloadRequest, { id, project }: Ready, names: string[]) {
+  const data = Object.fromEntries(
+    Object.entries(DEFAULTS).filter(([field, script]) => !scalar(project[field]) && names.includes(script)),
+  );
+  if (Object.keys(data).length) await req.payload.update({ collection: "projects", id, data } as never);
+}
+
+export async function syncRunning(req: PayloadRequest, { host, id, folder }: Ready) {
+  const running = runningScripts.parse(await host("running_scripts", { folder }));
+  for (const row of await findAll(req, "scripts", { project: { equals: id } })) {
+    const now = running.includes(scalar(row.name));
+    if (!!row.running !== now)
+      await req.payload.update({ collection: "scripts", id: String(row.id), data: { running: now } } as never);
+  }
+  const [project] = await findAll(req, "projects", { id: { equals: id } });
+  const on = (field: string) => !!project && running.includes(scalar(project[field]));
+  await req.payload.update({
+    collection: "projects",
+    id,
+    data: { devRunning: on("devScript"), desktopRunning: on("desktopScript"), building: on("buildScript") },
+  } as never);
+}
+
 const failed = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
-export async function refresh(req: PayloadRequest, { host, id, folder }: Ready): Promise<GitState> {
+export async function refresh(req: PayloadRequest, at: Ready): Promise<GitState> {
+  const { host, id, folder } = at;
   const state = gitState.parse(await host("git_state", { folder }));
   const count = (area: string) => state.changes.filter((c) => c.area === area).length;
   await req.payload.update({
@@ -100,14 +134,22 @@ export async function refresh(req: PayloadRequest, { host, id, folder }: Ready):
     id,
     state.stashes.map((s) => ({ id: `${id}--stash-${s.index}`, project: id, index: s.index, message: s.message })),
   );
+  await syncRunning(req, at);
   return state;
 }
 
-export async function readFiles(req: PayloadRequest, { host, id, folder }: Ready): Promise<number> {
+export async function readFiles(req: PayloadRequest, ready: Ready): Promise<number> {
+  const { host, id, folder } = ready;
   const found = textList.parse(await host("read_texts", { folder }));
   await syncRows(req, "i18n-messages", id, messageRows.parse({ project: id, texts: found }));
   await syncEditors(req, id, found);
-  await syncRows(req, "scripts", id, scriptsOf(id, found.find((f) => f.path === "package.json")?.text));
+  const scripts = scriptsOf(id, found.find((f) => f.path === "package.json")?.text);
+  await syncRows(req, "scripts", id, scripts);
+  await fillScripts(
+    req,
+    ready,
+    scripts.map((s) => s.name),
+  );
   return syncRows(
     req,
     "config-files",
@@ -299,7 +341,24 @@ export const runScript: At<Endpoint, ["handler"]> = async (req) => {
   if (!known) return refuse(say(req, t("endpoints_git_no_script", { name: at.name, script })), 400);
   try {
     await at.host("run_script", { folder: at.folder, script });
+    await syncRunning(req, at);
     return reply({ message: say(req, t("endpoints_git_started", { name: at.name, script })) });
+  } catch (e) {
+    return refuse(failed(e), 400);
+  }
+};
+
+export const stopScript: At<Endpoint, ["handler"]> = async (req) => {
+  const at = await ready(req);
+  if (at instanceof Response) return at;
+  const script = scalar((await bodyOf(req)).script);
+  const running = runningScripts.parse(await at.host("running_scripts", { folder: at.folder }));
+  if (!running.includes(script))
+    return refuse(say(req, t("endpoints_git_not_running", { name: at.name, script })), 400);
+  try {
+    await at.host("stop_script", { folder: at.folder, script });
+    await syncRunning(req, at);
+    return reply({ message: say(req, t("endpoints_git_stopped", { name: at.name, script })) });
   } catch (e) {
     return refuse(failed(e), 400);
   }

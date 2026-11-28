@@ -64,5 +64,8 @@
   "collections_git_script_name_description": "اسمه في package.json.",
   "collections_git_script_command_label": "يشغّل",
   "collections_git_script_command_description": "الأمر الذي يشغّله.",
-  "collections_git_run": "تشغيل في نافذة طرفية"
+  "collections_git_run": "تشغيل في نافذة طرفية",
+  "collections_git_script_running_label": "يعمل",
+  "collections_git_script_running_description": "يعمل في نافذة طرفية فتحها OmniSaaS.",
+  "collections_git_stop": "إيقاف"
 }

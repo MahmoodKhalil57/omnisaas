@@ -526,7 +526,7 @@
     },
     "admin": {
       "useAsTitle": "name",
-      "defaultColumns": ["name", "command", "project"],
+      "defaultColumns": ["name", "command", "running", "project"],
       "group": {
         "$ref": "payloadcms-config-backend/collections/editors.json#/SHIP_GROUP"
       },
@@ -553,7 +553,29 @@
               "script": "$row.name"
             }
           },
-          "reply": true
+          "reply": true,
+          "when": {
+            "running": {
+              "not_equals": true
+            }
+          }
+        },
+        {
+          "label": {
+            "$t": "collections_git_stop"
+          },
+          "call": {
+            "path": "/git/$row.project/stop",
+            "body": {
+              "script": "$row.name"
+            }
+          },
+          "reply": true,
+          "when": {
+            "running": {
+              "equals": true
+            }
+          }
         }
       ]
     },
@@ -582,6 +604,19 @@
           "readOnly": true,
           "description": {
             "$t": "collections_git_script_command_description"
+          }
+        }
+      },
+      {
+        "name": "running",
+        "type": "checkbox",
+        "label": {
+          "$t": "collections_git_script_running_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_script_running_description"
           }
         }
       },

@@ -26,6 +26,7 @@ const disk = (world: BusinessWorld) => {
           stashes: [],
           branches: [],
         };
+      if (local && command === "running_scripts") return [];
       throw new Error(`No host command ${command}.`);
     };
     found = made;

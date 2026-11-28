@@ -21,5 +21,7 @@
   "endpoints_git_unknown_action": "لا يوجد إجراء Git باسم {action}.",
   "endpoints_editors_invalid": "لا يمكن الحفظ: {problem}",
   "endpoints_git_started": "بدأ {script} للمشروع {name} في نافذة طرفية.",
-  "endpoints_git_no_script": "لا يوجد في {name} سكربت باسم {script}."
+  "endpoints_git_no_script": "لا يوجد في {name} سكربت باسم {script}.",
+  "endpoints_git_stopped": "أُوقف {script} للمشروع {name}.",
+  "endpoints_git_not_running": "{script} لا يعمل للمشروع {name}."
 }

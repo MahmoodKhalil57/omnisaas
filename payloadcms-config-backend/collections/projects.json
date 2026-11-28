@@ -209,6 +209,87 @@
         }
       },
       {
+        "name": "devScript",
+        "type": "text",
+        "label": {
+          "$t": "collections_projects_run_dev_script_label"
+        },
+        "admin": {
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_run_dev_script_description"
+          }
+        }
+      },
+      {
+        "name": "desktopScript",
+        "type": "text",
+        "label": {
+          "$t": "collections_projects_run_desktop_script_label"
+        },
+        "admin": {
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_run_desktop_script_description"
+          }
+        }
+      },
+      {
+        "name": "buildScript",
+        "type": "text",
+        "label": {
+          "$t": "collections_projects_run_build_script_label"
+        },
+        "admin": {
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_run_build_script_description"
+          }
+        }
+      },
+      {
+        "name": "devRunning",
+        "type": "checkbox",
+        "label": {
+          "$t": "collections_projects_run_dev_running_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_run_dev_running_description"
+          }
+        }
+      },
+      {
+        "name": "desktopRunning",
+        "type": "checkbox",
+        "label": {
+          "$t": "collections_projects_run_desktop_running_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_run_desktop_running_description"
+          }
+        }
+      },
+      {
+        "name": "building",
+        "type": "checkbox",
+        "label": {
+          "$t": "collections_projects_run_building_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_run_building_description"
+          }
+        }
+      },
+      {
         "name": "folder",
         "type": "text",
         "label": {
@@ -451,6 +532,117 @@
     ],
     "custom": {
       "actions": [
+        {
+          "label": {
+            "$t": "collections_projects_run_start_dev"
+          },
+          "call": {
+            "path": "/git/$row.id/run",
+            "body": {
+              "script": "$row.devScript"
+            }
+          },
+          "reply": true,
+          "when": {
+            "devScript": {
+              "exists": true
+            },
+            "devRunning": {
+              "not_equals": true
+            }
+          }
+        },
+        {
+          "label": {
+            "$t": "collections_projects_run_stop_dev"
+          },
+          "call": {
+            "path": "/git/$row.id/stop",
+            "body": {
+              "script": "$row.devScript"
+            }
+          },
+          "reply": true,
+          "when": {
+            "devRunning": {
+              "equals": true
+            }
+          }
+        },
+        {
+          "label": {
+            "$t": "collections_projects_run_start_desktop"
+          },
+          "call": {
+            "path": "/git/$row.id/run",
+            "body": {
+              "script": "$row.desktopScript"
+            }
+          },
+          "reply": true,
+          "when": {
+            "desktopScript": {
+              "exists": true
+            },
+            "desktopRunning": {
+              "not_equals": true
+            }
+          }
+        },
+        {
+          "label": {
+            "$t": "collections_projects_run_stop_desktop"
+          },
+          "call": {
+            "path": "/git/$row.id/stop",
+            "body": {
+              "script": "$row.desktopScript"
+            }
+          },
+          "reply": true,
+          "when": {
+            "desktopRunning": {
+              "equals": true
+            }
+          }
+        },
+        {
+          "label": {
+            "$t": "collections_projects_run_build"
+          },
+          "call": {
+            "path": "/git/$row.id/run",
+            "body": {
+              "script": "$row.buildScript"
+            }
+          },
+          "reply": true,
+          "when": {
+            "buildScript": {
+              "exists": true
+            },
+            "building": {
+              "not_equals": true
+            }
+          }
+        },
+        {
+          "label": {
+            "$t": "collections_projects_run_stop_build"
+          },
+          "call": {
+            "path": "/git/$row.id/stop",
+            "body": {
+              "script": "$row.buildScript"
+            }
+          },
+          "reply": true,
+          "when": {
+            "building": {
+              "equals": true
+            }
+          }
+        },
         {
           "label": {
             "$t": "collections_projects_git_refresh"

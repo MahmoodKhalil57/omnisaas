@@ -102,6 +102,34 @@
             "keyword": "When ",
             "text": "I run the script \"rm -rf\" in \"harbour-cafe\""
           }
+        },
+        "Given the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:dev\\\": \\\"vp dev --mode mock\\\" } }\"": {
+          "target": "53",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:dev\\\": \\\"vp dev --mode mock\\\" } }\""
+          }
+        },
+        "When I stop the script \"mock:dev\" in \"harbour-cafe\"": {
+          "target": "60",
+          "meta": {
+            "keyword": "When ",
+            "text": "I stop the script \"mock:dev\" in \"harbour-cafe\""
+          }
+        },
+        "Given the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:dev\\\": \\\"vp dev\\\", \\\"desktop:dev\\\": \\\"tauri dev\\\", \\\"desktop:build\\\": \\\"tauri build\\\" } }\"": {
+          "target": "62",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:dev\\\": \\\"vp dev\\\", \\\"desktop:dev\\\": \\\"tauri dev\\\", \\\"desktop:build\\\": \\\"tauri build\\\" } }\""
+          }
+        },
+        "Given the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:dev\\\": \\\"vp dev\\\" } }\"": {
+          "target": "67",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:dev\\\": \\\"vp dev\\\" } }\""
+          }
         }
       }
     },
@@ -826,6 +854,272 @@
         }
       }
     },
+    "53": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I refresh \"harbour-cafe\"": {
+          "target": "54",
+          "meta": {
+            "keyword": "And ",
+            "text": "I refresh \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "54": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I run the script \"mock:dev\" in \"harbour-cafe\"": {
+          "target": "55",
+          "meta": {
+            "keyword": "And ",
+            "text": "I run the script \"mock:dev\" in \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "55": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I stop the script \"mock:dev\" in \"harbour-cafe\"": {
+          "target": "56",
+          "meta": {
+            "keyword": "When ",
+            "text": "I stop the script \"mock:dev\" in \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "56": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Stopped mock:dev for harbour-cafe.\"": {
+          "target": "57",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Stopped mock:dev for harbour-cafe.\""
+          }
+        }
+      }
+    },
+    "57": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" is running nothing": {
+          "target": "58",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" is running nothing"
+          }
+        }
+      }
+    },
+    "58": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the project \"harbour-cafe\" shows \"devRunning\" as \"false\"": {
+          "target": "59",
+          "meta": {
+            "keyword": "And ",
+            "text": "the project \"harbour-cafe\" shows \"devRunning\" as \"false\""
+          }
+        }
+      }
+    },
+    "59": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Stopping a running script closes it": {
+          "target": "Stopping a running script closes it",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "60": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"mock:dev isn't running for harbour-cafe.\"": {
+          "target": "61",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"mock:dev isn't running for harbour-cafe.\""
+          }
+        }
+      }
+    },
+    "61": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A script that isn't running can't be stopped": {
+          "target": "A script that isn't running can't be stopped",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "62": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I refresh \"harbour-cafe\"": {
+          "target": "63",
+          "meta": {
+            "keyword": "When ",
+            "text": "I refresh \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "63": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the project \"harbour-cafe\" shows \"devScript\" as \"mock:dev\"": {
+          "target": "64",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the project \"harbour-cafe\" shows \"devScript\" as \"mock:dev\""
+          }
+        }
+      }
+    },
+    "64": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the project \"harbour-cafe\" shows \"desktopScript\" as \"desktop:dev\"": {
+          "target": "65",
+          "meta": {
+            "keyword": "And ",
+            "text": "the project \"harbour-cafe\" shows \"desktopScript\" as \"desktop:dev\""
+          }
+        }
+      }
+    },
+    "65": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the project \"harbour-cafe\" shows \"buildScript\" as \"desktop:build\"": {
+          "target": "66",
+          "meta": {
+            "keyword": "And ",
+            "text": "the project \"harbour-cafe\" shows \"buildScript\" as \"desktop:build\""
+          }
+        }
+      }
+    },
+    "66": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The quick actions find the usual dev, desktop and build scripts": {
+          "target": "The quick actions find the usual dev, desktop and build scripts",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "67": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I refresh \"harbour-cafe\"": {
+          "target": "68",
+          "meta": {
+            "keyword": "And ",
+            "text": "I refresh \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "68": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I run the script \"mock:dev\" in \"harbour-cafe\"": {
+          "target": "69",
+          "meta": {
+            "keyword": "When ",
+            "text": "I run the script \"mock:dev\" in \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "69": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"harbour-cafe\" is running \"mock:dev\"": {
+          "target": "70",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"harbour-cafe\" is running \"mock:dev\""
+          }
+        }
+      }
+    },
+    "70": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the project \"harbour-cafe\" shows \"devRunning\" as \"true\"": {
+          "target": "71",
+          "meta": {
+            "keyword": "And ",
+            "text": "the project \"harbour-cafe\" shows \"devRunning\" as \"true\""
+          }
+        }
+      }
+    },
+    "71": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Starting the dev script marks dev as running": {
+          "target": "Starting the dev script marks dev as running",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
     "start": {
       "meta": {
         "label": ""
@@ -968,6 +1262,46 @@
         "scenario": {
           "keyword": "Scenario",
           "name": "Only the project's own scripts run"
+        }
+      }
+    },
+    "Stopping a running script closes it": {
+      "type": "final",
+      "meta": {
+        "label": "Stopping a running script closes it",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Stopping a running script closes it"
+        }
+      }
+    },
+    "A script that isn't running can't be stopped": {
+      "type": "final",
+      "meta": {
+        "label": "A script that isn't running can't be stopped",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A script that isn't running can't be stopped"
+        }
+      }
+    },
+    "The quick actions find the usual dev, desktop and build scripts": {
+      "type": "final",
+      "meta": {
+        "label": "The quick actions find the usual dev, desktop and build scripts",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The quick actions find the usual dev, desktop and build scripts"
+        }
+      }
+    },
+    "Starting the dev script marks dev as running": {
+      "type": "final",
+      "meta": {
+        "label": "Starting the dev script marks dev as running",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Starting the dev script marks dev as running"
         }
       }
     }

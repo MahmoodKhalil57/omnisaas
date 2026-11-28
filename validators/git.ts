@@ -19,6 +19,8 @@ export type GitState = z.infer<typeof gitState>;
 export const toolResult = z.object({ ok: z.boolean(), output: z.string() });
 export type ToolResult = z.infer<typeof toolResult>;
 
+export const runningScripts = z.preprocess((answer) => answer ?? [], z.array(z.string()));
+
 export const texts = z.preprocess((answer) => answer ?? [], z.array(z.object({ path: z.string(), text: z.string() })));
 
 export const gateLine = z.string().transform((line) => {

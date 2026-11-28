@@ -11,6 +11,7 @@ interface Repo extends GitState {
   tags: string[];
   signed: string[];
   ran: string[];
+  running: string[];
 }
 
 const repos = new WeakMap<BusinessWorld, Map<string, Repo>>();
@@ -40,6 +41,7 @@ const state = ({
   tags: _tags,
   signed: _signed,
   ran: _ran,
+  running: _running,
   ...git
 }: Repo) => structuredClone(git);
 
@@ -65,8 +67,14 @@ async function answer(made: Map<string, Repo>, command: string, args: Record<str
   }
   if (command === "run_script") {
     repo.ran.push(String(args.script));
+    repo.running.push(String(args.script));
     return null;
   }
+  if (command === "stop_script") {
+    repo.running = repo.running.filter((s) => s !== String(args.script));
+    return null;
+  }
+  if (command === "running_scripts") return [...repo.running];
   if (command === "git_do") {
     const action = args.action as { kind: string; paths?: string[]; message?: string; name?: string };
     if (action.kind === "stage")
@@ -110,6 +118,7 @@ Given(
       tags: [],
       signed: [],
       ran: [],
+      running: [],
     });
     await world.backend.engine.create({
       collection: "projects",
@@ -263,3 +272,23 @@ Then("{string} ran {string} in a terminal", (world: BusinessWorld, name: string,
 Then("{string} ran no scripts", (world: BusinessWorld, name: string) => {
   expect(repoOf(world, name).ran).toEqual([]);
 });
+
+When("I stop the script {string} in {string}", (world: BusinessWorld, script: string, name: string) =>
+  world.send("POST", `/git/${name}/stop`, { script }),
+);
+
+Then("{string} is running {string}", (world: BusinessWorld, name: string, script: string) => {
+  expect(repoOf(world, name).running).toEqual([script]);
+});
+
+Then("{string} is running nothing", (world: BusinessWorld, name: string) => {
+  expect(repoOf(world, name).running).toEqual([]);
+});
+
+Then(
+  "the project {string} shows {string} as {string}",
+  async (world: BusinessWorld, name: string, field: string, value: string) => {
+    const project = await projectNamed(world, name);
+    expect(JSON.stringify(project[field] ?? "").replace(/^"|"$/g, "")).toBe(value);
+  },
+);
