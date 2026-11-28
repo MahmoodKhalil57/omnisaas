@@ -3,6 +3,7 @@ import path from "node:path";
 import { messageRows } from "./transformers/catalogs.ts";
 import { KIND_COLLECTION, type Row } from "./custom-ts-frontend/lenses.ts";
 import { editorRows } from "./custom-ts-backend/collections/editors.ts";
+import { scriptsOf } from "./custom-ts-backend/endpoints/git.ts";
 import { siteFile, slug } from "./transformers/files.ts";
 import type { Text } from "./validators/scan.ts";
 
@@ -71,6 +72,12 @@ write("site-files.json", files);
 write("i18n-messages.json", messages);
 for (const [collection, rows] of editors) write(`${collection}.json`, rows);
 write("config-files.json", cached);
+write(
+  "scripts.json",
+  projects
+    .filter((x) => x.id === "omnisaas")
+    .flatMap((p) => scriptsOf(p.id, readFileSync(path.join(rootOf(p.id), "package.json"), "utf8"))),
+);
 for (const old of ["gherkin-tests.json", "gherkin-tours.json"]) if (existsSync(seed(old))) rmSync(seed(old));
 if (existsSync(seed("changes.json"))) rmSync(seed("changes.json"));
 console.log(

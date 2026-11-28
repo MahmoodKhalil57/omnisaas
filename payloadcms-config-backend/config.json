@@ -53,6 +53,9 @@
           "$ref": "payloadcms-config-backend/collections/editors.json#/Values"
         },
         {
+          "$ref": "payloadcms-config-backend/collections/git.json#/Scripts"
+        },
+        {
           "$ref": "payloadcms-config-backend/collections/users.json#/Users"
         }
       ],

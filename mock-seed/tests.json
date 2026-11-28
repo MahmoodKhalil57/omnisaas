@@ -8,7 +8,7 @@
     "feature": "Changes in a project",
     "featureDescription": "OmniSaaS shows each project's checkout the way git sees it: staged, changed and new files apart,\nwhat is waiting to be pushed or pulled, its branches and its stashes.\nA commit runs the project's checks first, and a release needs every move tested and everything signed off.",
     "featureTags": "",
-    "scenarioCount": 11,
+    "scenarioCount": 13,
     "hasBackground": true,
     "backgroundName": "",
     "backgroundSteps": [
@@ -437,6 +437,78 @@
           }
         ],
         "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "Running a project's script opens it in a terminal",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"desktop:dev\\\": \\\"vpx prepare.ts dev\\\" } }\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "I refresh \"harbour-cafe\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "When",
+            "text": "I run the script \"desktop:dev\" in \"harbour-cafe\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "I am told \"Started desktop:dev for harbour-cafe in a terminal window.\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" ran \"desktop:dev\" in a terminal",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "Only the project's own scripts run",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "When",
+            "text": "I run the script \"rm -rf\" in \"harbour-cafe\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "I am stopped with \"harbour-cafe has no script called rm -rf.\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"harbour-cafe\" ran no scripts",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
       }
     ],
     "featureRest": "{\"keyword\":\"Feature\",\"background\":{\"keyword\":\"Background\"}}"
@@ -803,7 +875,7 @@
     "feature": "Your projects folder",
     "featureDescription": "OmniSaaS finds the websites you work on in one folder on your computer.\nEach subfolder that is a GitHub repository becomes a project, with the files in its public folder,\nits interface text in English and Arabic, and its Gherkin tests and tours.",
     "featureTags": "",
-    "scenarioCount": 6,
+    "scenarioCount": 7,
     "hasBackground": false,
     "backgroundName": "",
     "backgroundSteps": [],
@@ -1136,6 +1208,56 @@
           {
             "keyword": "Then",
             "text": "I am told this needs the desktop app",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          }
+        ],
+        "scenarioRest": "{\"keyword\":\"Scenario\"}"
+      },
+      {
+        "name": "Scanning opens each project's config in the editors",
+        "description": "",
+        "tags": "",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "I am signed in as \"You\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "my projects folder is \"C:\\Sites\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "\"C:\\Sites\" holds \"harbour-cafe\" from \"https://github.com/layla/harbour-cafe.git\" with the files \"public/menu.pdf\"",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "And",
+            "text": "the folder \"harbour-cafe\" has \"payloadcms-config-backend/collections/orders.json\" reading:",
+            "docString": "{ \"Orders\": { \"slug\": \"orders\", \"fields\": [{ \"name\": \"total\", \"type\": \"number\", \"label\": { \"$t\": \"orders_total\" } }] } }",
+            "table": "",
+            "stepRest": "{\"docString\":{}}"
+          },
+          {
+            "keyword": "When",
+            "text": "I scan my projects folder",
+            "docString": "",
+            "table": "",
+            "stepRest": "{}"
+          },
+          {
+            "keyword": "Then",
+            "text": "\"harbour-cafe\" has the collection \"orders\" with the field \"total\" labelled by \"orders_total\"",
             "docString": "",
             "table": "",
             "stepRest": "{}"

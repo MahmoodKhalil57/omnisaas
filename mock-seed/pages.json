@@ -481,5 +481,43 @@
       "pages_project_branches": "Branches",
       "pages_project_stashes": "Stashes"
     }
+  },
+  {
+    "id": "omnisaas--payloadcms-config-frontend-pages-project-json-run",
+    "project": "omnisaas",
+    "file": "payloadcms-config-frontend/pages/project.json",
+    "name": "run",
+    "value": {
+      "$use": "#lib.ds.widgets",
+      "with": [
+        {
+          "widgets": [
+            {
+              "title": {
+                "$t": "pages_project_scripts"
+              },
+              "size": "full",
+              "rows": 8,
+              "collection": {
+                "collection": "scripts",
+                "key": "scripts",
+                "layout": "list",
+                "where": {
+                  "project": {
+                    "equals": "$doc.id"
+                  }
+                },
+                "columns": ["name", "command"],
+                "sort": "name",
+                "hide": ["export", "around", "select"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "words": {
+      "pages_project_scripts": "Scripts"
+    }
   }
 ]

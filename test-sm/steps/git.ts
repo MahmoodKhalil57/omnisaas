@@ -10,6 +10,7 @@ interface Repo extends GitState {
   commits: string[];
   tags: string[];
   signed: string[];
+  ran: string[];
 }
 
 const repos = new WeakMap<BusinessWorld, Map<string, Repo>>();
@@ -38,6 +39,7 @@ const state = ({
   commits: _commits,
   tags: _tags,
   signed: _signed,
+  ran: _ran,
   ...git
 }: Repo) => structuredClone(git);
 
@@ -60,6 +62,10 @@ async function answer(made: Map<string, Repo>, command: string, args: Record<str
       repo.gate = repo.gate.filter((line) => !signOff.ids.some((id) => line.endsWith(id)));
     }
     return { ok: true, output: "" };
+  }
+  if (command === "run_script") {
+    repo.ran.push(String(args.script));
+    return null;
   }
   if (command === "git_do") {
     const action = args.action as { kind: string; paths?: string[]; message?: string; name?: string };
@@ -103,6 +109,7 @@ Given(
       commits: [],
       tags: [],
       signed: [],
+      ran: [],
     });
     await world.backend.engine.create({
       collection: "projects",
@@ -244,3 +251,15 @@ Then(
     expect(repoOf(world, name).signed).toContain(`${item} by ${by}`);
   },
 );
+
+When("I run the script {string} in {string}", (world: BusinessWorld, script: string, name: string) =>
+  world.send("POST", `/git/${name}/run`, { script }),
+);
+
+Then("{string} ran {string} in a terminal", (world: BusinessWorld, name: string, script: string) => {
+  expect(repoOf(world, name).ran).toEqual([script]);
+});
+
+Then("{string} ran no scripts", (world: BusinessWorld, name: string) => {
+  expect(repoOf(world, name).ran).toEqual([]);
+});

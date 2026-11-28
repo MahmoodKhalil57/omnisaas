@@ -56,5 +56,13 @@
   "collections_git_file_area_label": "الجزء",
   "collections_git_file_area_description": "المجلد الذي ينتمي إليه.",
   "collections_git_text_label": "JSON",
-  "collections_git_text_description": "عدّل واحفظ. يرفض OmniSaaS النص غير الصالح."
+  "collections_git_text_description": "عدّل واحفظ. يرفض OmniSaaS النص غير الصالح.",
+  "collections_git_scripts_singular": "سكربت",
+  "collections_git_scripts_plural": "السكربتات",
+  "collections_git_scripts_description": "الأوامر في package.json الخاص بالمشروع. شغّل أحدها لفتح نافذة طرفية بمخرجاته، مثل تشغيل تطبيق سطح المكتب للتطوير أو بنائه.",
+  "collections_git_script_name_label": "السكربت",
+  "collections_git_script_name_description": "اسمه في package.json.",
+  "collections_git_script_command_label": "يشغّل",
+  "collections_git_script_command_description": "الأمر الذي يشغّله.",
+  "collections_git_run": "تشغيل في نافذة طرفية"
 }

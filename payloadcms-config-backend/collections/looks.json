@@ -71,6 +71,10 @@
     "values": {
       "eyebrow": "project",
       "cardFields": ["file"]
+    },
+    "scripts": {
+      "eyebrow": "project",
+      "cardFields": ["command"]
     }
   }
 }

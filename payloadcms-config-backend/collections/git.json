@@ -513,5 +513,81 @@
     "hooks": {
       "beforeChange": ["#backend.collections.git.configFileWrite"]
     }
+  },
+  "Scripts": {
+    "slug": "scripts",
+    "labels": {
+      "singular": {
+        "$t": "collections_git_scripts_singular"
+      },
+      "plural": {
+        "$t": "collections_git_scripts_plural"
+      }
+    },
+    "admin": {
+      "useAsTitle": "name",
+      "defaultColumns": ["name", "command", "project"],
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/editors.json#/SHIP_GROUP"
+      },
+      "description": {
+        "$t": "collections_git_scripts_description"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#backend.collections.git.nobody",
+      "update": "#backend.collections.git.nobody",
+      "delete": "#backend.collections.git.nobody"
+    },
+    "custom": {
+      "actions": [
+        {
+          "label": {
+            "$t": "collections_git_run"
+          },
+          "main": true,
+          "call": {
+            "path": "/git/$row.project/run",
+            "body": {
+              "script": "$row.name"
+            }
+          },
+          "reply": true
+        }
+      ]
+    },
+    "fields": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": {
+          "$t": "collections_git_script_name_label"
+        },
+        "required": true,
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_script_name_description"
+          }
+        }
+      },
+      {
+        "name": "command",
+        "type": "text",
+        "label": {
+          "$t": "collections_git_script_command_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_script_command_description"
+          }
+        }
+      },
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
+    ]
   }
 }

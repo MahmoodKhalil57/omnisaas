@@ -40,6 +40,21 @@ async function ready(req: PayloadRequest): Promise<Ready | Response> {
   return { host, project, id, name, folder };
 }
 
+export const scriptsOf = (id: string, text: string | undefined) => {
+  let scripts: Record<string, unknown> = {};
+  try {
+    scripts = ((JSON.parse(text ?? "{}") as { scripts?: Record<string, unknown> }).scripts ?? {}) as Record<
+      string,
+      unknown
+    >;
+  } catch {
+    scripts = {};
+  }
+  return Object.entries(scripts)
+    .filter(([, command]) => typeof command === "string")
+    .map(([name, command]) => ({ id: `${id}--${slug.parse(name)}`, project: id, name, command: command as string }));
+};
+
 const failed = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 export async function refresh(req: PayloadRequest, { host, id, folder }: Ready): Promise<GitState> {
@@ -92,6 +107,7 @@ export async function readFiles(req: PayloadRequest, { host, id, folder }: Ready
   const found = textList.parse(await host("read_texts", { folder }));
   await syncRows(req, "i18n-messages", id, messageRows.parse({ project: id, texts: found }));
   await syncEditors(req, id, found);
+  await syncRows(req, "scripts", id, scriptsOf(id, found.find((f) => f.path === "package.json")?.text));
   return syncRows(
     req,
     "config-files",
@@ -270,6 +286,20 @@ export const release: At<Endpoint, ["handler"]> = async (req) => {
     await at.host("git_do", { folder: at.folder, action: { kind: "tag", name: `v${wanted.data}` } });
     await req.payload.update({ collection: "projects", id: at.id, data: { released: `v${wanted.data}` } } as never);
     return reply({ message: say(req, t("endpoints_git_released", { name: at.name, version: wanted.data })) });
+  } catch (e) {
+    return refuse(failed(e), 400);
+  }
+};
+
+export const runScript: At<Endpoint, ["handler"]> = async (req) => {
+  const at = await ready(req);
+  if (at instanceof Response) return at;
+  const script = scalar((await bodyOf(req)).script);
+  const [known] = await findAll(req, "scripts", { project: { equals: at.id }, name: { equals: script } });
+  if (!known) return refuse(say(req, t("endpoints_git_no_script", { name: at.name, script })), 400);
+  try {
+    await at.host("run_script", { folder: at.folder, script });
+    return reply({ message: say(req, t("endpoints_git_started", { name: at.name, script })) });
   } catch (e) {
     return refuse(failed(e), 400);
   }

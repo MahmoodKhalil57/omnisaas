@@ -37,9 +37,9 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.4.8",
-    "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.15.1",
-    "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.4.2",
+    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.4.9",
+    "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.16.0",
+    "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.5.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -52,7 +52,7 @@
     "payload": "3.94.0",
     "playwright": "^1.65.1",
     "storybook": "11.0.0-rc.0",
-    "test-runner": "git+https://github.com/MahmoodKhalil57/test-runner.git#v1.14.1",
+    "test-runner": "git+https://github.com/MahmoodKhalil57/test-runner.git#v1.14.2",
     "typescript": "~7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
     "vite-plus": "1.7.0"

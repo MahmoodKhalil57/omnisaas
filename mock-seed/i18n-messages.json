@@ -1168,6 +1168,134 @@
     "ar": "سجلات فريدة يحفظها المشروع مرة واحدة، مثل مساحة العمل أو العلامة."
   },
   {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_item_choice",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_item_choice",
+    "en": "Choice",
+    "ar": "خيار"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_item_column",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_item_column",
+    "en": "Column",
+    "ar": "عمود"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_item_condition",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_item_condition",
+    "en": "Condition",
+    "ar": "شرط"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_item_event",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_item_event",
+    "en": "Event",
+    "ar": "حدث"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_item_move",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_item_move",
+    "en": "Move",
+    "ar": "انتقال"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_item_scenario",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_item_scenario",
+    "en": "Scenario",
+    "ar": "سيناريو"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_item_state",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_item_state",
+    "en": "State",
+    "ar": "حالة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_item_step",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_item_step",
+    "en": "Step",
+    "ar": "خطوة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_items_choice",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_items_choice",
+    "en": "Choices",
+    "ar": "خيار"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_items_column",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_items_column",
+    "en": "Columns",
+    "ar": "عمود"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_items_condition",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_items_condition",
+    "en": "Conditions",
+    "ar": "شرط"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_items_event",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_items_event",
+    "en": "Events",
+    "ar": "حدث"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_items_move",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_items_move",
+    "en": "Moves",
+    "ar": "انتقال"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_items_scenario",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_items_scenario",
+    "en": "Scenarios",
+    "ar": "سيناريو"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_items_state",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_items_state",
+    "en": "States",
+    "ar": "حالة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_items_step",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_items_step",
+    "en": "Steps",
+    "ar": "خطوة"
+  },
+  {
     "id": "omnisaas--messages-config-collections-editors--collections_editors_kw_and",
     "project": "omnisaas",
     "catalog": "messages/config/collections/editors",
@@ -2672,6 +2800,70 @@
     "ar": "على الأصل"
   },
   {
+    "id": "omnisaas--messages-config-collections-git--collections_git_run",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_run",
+    "en": "Run in a terminal",
+    "ar": "تشغيل في نافذة طرفية"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_script_command_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_script_command_description",
+    "en": "The command it runs.",
+    "ar": "الأمر الذي يشغّله."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_script_command_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_script_command_label",
+    "en": "Runs",
+    "ar": "يشغّل"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_script_name_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_script_name_description",
+    "en": "Its name in package.json.",
+    "ar": "اسمه في package.json."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_script_name_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_script_name_label",
+    "en": "Script",
+    "ar": "السكربت"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_scripts_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_scripts_description",
+    "en": "The commands in the project's package.json. Run one to open a terminal window with its output, like starting the desktop app in dev or building it.",
+    "ar": "الأوامر في package.json الخاص بالمشروع. شغّل أحدها لفتح نافذة طرفية بمخرجاته، مثل تشغيل تطبيق سطح المكتب للتطوير أو بنائه."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_scripts_plural",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_scripts_plural",
+    "en": "Scripts",
+    "ar": "السكربتات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_scripts_singular",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_scripts_singular",
+    "en": "Script",
+    "ar": "سكربت"
+  },
+  {
     "id": "omnisaas--messages-config-collections-git--collections_git_sign_one",
     "project": "omnisaas",
     "catalog": "messages/config/collections/git",
@@ -3672,6 +3864,14 @@
     "ar": "لا يوجد مشروع {id}."
   },
   {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_no_script",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_no_script",
+    "en": "{name} has no script called {script}.",
+    "ar": "لا يوجد في {name} سكربت باسم {script}."
+  },
+  {
     "id": "omnisaas--messages-config-endpoints-git--endpoints_git_nothing_staged",
     "project": "omnisaas",
     "catalog": "messages/config/endpoints/git",
@@ -3726,6 +3926,14 @@
     "key": "endpoints_git_signed_out",
     "en": "Sign in to manage projects.",
     "ar": "سجّل الدخول لإدارة المشاريع."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_started",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_started",
+    "en": "Started {script} for {name} in a terminal window.",
+    "ar": "بدأ {script} للمشروع {name} في نافذة طرفية."
   },
   {
     "id": "omnisaas--messages-config-endpoints-git--endpoints_git_unknown_action",
@@ -3968,6 +4176,14 @@
     "ar": "عوائق الإصدار"
   },
   {
+    "id": "omnisaas--messages-config-pages-project--pages_project_scripts",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_scripts",
+    "en": "Scripts",
+    "ar": "السكربتات"
+  },
+  {
     "id": "omnisaas--messages-config-pages-project--pages_project_stashes",
     "project": "omnisaas",
     "catalog": "messages/config/pages/project",
@@ -3990,6 +4206,14 @@
     "key": "pages_project_tab_rules",
     "en": "Rules",
     "ar": "القواعد"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_tab_run",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_tab_run",
+    "en": "Run",
+    "ar": "التشغيل"
   },
   {
     "id": "omnisaas--messages-config-pages-project--pages_project_tab_screens",

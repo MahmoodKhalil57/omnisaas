@@ -19,5 +19,7 @@
   "endpoints_git_bad_path": "لا يعدّل OmniSaaS إلا ملفات JSON في إعدادات المشروع وآلاته واختباراته وجولاته ورسائله واعتماده.",
   "endpoints_git_bad_json": "هذا ليس JSON صالحًا: {problem}",
   "endpoints_git_unknown_action": "لا يوجد إجراء Git باسم {action}.",
-  "endpoints_editors_invalid": "لا يمكن الحفظ: {problem}"
+  "endpoints_editors_invalid": "لا يمكن الحفظ: {problem}",
+  "endpoints_git_started": "بدأ {script} للمشروع {name} في نافذة طرفية.",
+  "endpoints_git_no_script": "لا يوجد في {name} سكربت باسم {script}."
 }

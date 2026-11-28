@@ -18,5 +18,7 @@
   "pages_project_tab_tests": "الاختبارات",
   "pages_project_tab_tours": "الجولات",
   "pages_project_tab_text": "النصوص",
-  "pages_project_tab_ship": "الإصدار"
+  "pages_project_tab_ship": "الإصدار",
+  "pages_project_scripts": "السكربتات",
+  "pages_project_tab_run": "التشغيل"
 }

@@ -19,5 +19,7 @@
   "endpoints_git_bad_path": "OmniSaaS only edits JSON in a project's config, machines, tests, tours, messages and sign-off.",
   "endpoints_git_bad_json": "That isn't valid JSON: {problem}",
   "endpoints_git_unknown_action": "There is no git action {action}.",
-  "endpoints_editors_invalid": "That doesn't save: {problem}"
+  "endpoints_editors_invalid": "That doesn't save: {problem}",
+  "endpoints_git_started": "Started {script} for {name} in a terminal window.",
+  "endpoints_git_no_script": "{name} has no script called {script}."
 }

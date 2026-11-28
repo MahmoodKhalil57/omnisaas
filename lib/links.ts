@@ -18,6 +18,7 @@ export const COLLECTIONS = [
   "stashes",
   "readiness",
   "config-files",
+  "scripts",
   "notifications",
   "bookmarks",
   "guide-topics",

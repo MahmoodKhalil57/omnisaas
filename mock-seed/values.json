@@ -150,6 +150,10 @@
       "values": {
         "eyebrow": "project",
         "cardFields": ["file"]
+      },
+      "scripts": {
+        "eyebrow": "project",
+        "cardFields": ["command"]
       }
     },
     "words": {}
@@ -212,6 +216,9 @@
             "$ref": "payloadcms-config-backend/collections/editors.json#/Values"
           },
           {
+            "$ref": "payloadcms-config-backend/collections/git.json#/Scripts"
+          },
+          {
             "$ref": "payloadcms-config-backend/collections/users.json#/Users"
           }
         ],
@@ -255,6 +262,9 @@
     "file": "payloadcms-config-backend/endpoints/index.json",
     "name": "endpoints",
     "value": [
+      {
+        "$ref": "payloadcms-config-backend/endpoints/git.json#/run"
+      },
       {
         "$ref": "payloadcms-config-backend/endpoints/git.json#/refresh"
       },

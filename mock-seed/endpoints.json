@@ -66,6 +66,17 @@
     "order": "path,method,handler"
   },
   {
+    "id": "omnisaas--payloadcms-config-backend-endpoints-git-json-run",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/endpoints/git.json",
+    "name": "run",
+    "path": "/git/:id/run",
+    "method": "post",
+    "handler": "#backend.endpoints.git.runScript",
+    "rest": "",
+    "order": "path,method,handler"
+  },
+  {
     "id": "omnisaas--payloadcms-config-backend-endpoints-scan-json-scanprojects",
     "project": "omnisaas",
     "file": "payloadcms-config-backend/endpoints/scan.json",

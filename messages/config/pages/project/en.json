@@ -18,5 +18,7 @@
   "pages_project_tab_tests": "Tests",
   "pages_project_tab_tours": "Tours",
   "pages_project_tab_text": "Text",
-  "pages_project_tab_ship": "Ship"
+  "pages_project_tab_ship": "Ship",
+  "pages_project_scripts": "Scripts",
+  "pages_project_tab_run": "Run"
 }

@@ -88,6 +88,20 @@
             "keyword": "Given ",
             "text": "the release gate for \"harbour-cafe\" reports \"not signed off: business-sm/orders.json#order\""
           }
+        },
+        "Given the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"desktop:dev\\\": \\\"vpx prepare.ts dev\\\" } }\"": {
+          "target": "45",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"desktop:dev\\\": \\\"vpx prepare.ts dev\\\" } }\""
+          }
+        },
+        "When I run the script \"rm -rf\" in \"harbour-cafe\"": {
+          "target": "50",
+          "meta": {
+            "keyword": "When ",
+            "text": "I run the script \"rm -rf\" in \"harbour-cafe\""
+          }
         }
       }
     },
@@ -700,6 +714,118 @@
         }
       }
     },
+    "45": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I refresh \"harbour-cafe\"": {
+          "target": "46",
+          "meta": {
+            "keyword": "And ",
+            "text": "I refresh \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "46": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I run the script \"desktop:dev\" in \"harbour-cafe\"": {
+          "target": "47",
+          "meta": {
+            "keyword": "When ",
+            "text": "I run the script \"desktop:dev\" in \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "47": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Started desktop:dev for harbour-cafe in a terminal window.\"": {
+          "target": "48",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Started desktop:dev for harbour-cafe in a terminal window.\""
+          }
+        }
+      }
+    },
+    "48": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" ran \"desktop:dev\" in a terminal": {
+          "target": "49",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" ran \"desktop:dev\" in a terminal"
+          }
+        }
+      }
+    },
+    "49": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Running a project's script opens it in a terminal": {
+          "target": "Running a project's script opens it in a terminal",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "50": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"harbour-cafe has no script called rm -rf.\"": {
+          "target": "51",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"harbour-cafe has no script called rm -rf.\""
+          }
+        }
+      }
+    },
+    "51": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" ran no scripts": {
+          "target": "52",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" ran no scripts"
+          }
+        }
+      }
+    },
+    "52": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only the project's own scripts run": {
+          "target": "Only the project's own scripts run",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
     "start": {
       "meta": {
         "label": ""
@@ -822,6 +948,26 @@
         "scenario": {
           "keyword": "Scenario",
           "name": "Signing off everything clears the sign-off blockers under my name"
+        }
+      }
+    },
+    "Running a project's script opens it in a terminal": {
+      "type": "final",
+      "meta": {
+        "label": "Running a project's script opens it in a terminal",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Running a project's script opens it in a terminal"
+        }
+      }
+    },
+    "Only the project's own scripts run": {
+      "type": "final",
+      "meta": {
+        "label": "Only the project's own scripts run",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only the project's own scripts run"
         }
       }
     }

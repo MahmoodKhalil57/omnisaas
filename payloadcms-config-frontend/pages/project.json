@@ -322,5 +322,34 @@
         ]
       }
     ]
+  },
+  "run": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "widgets": [
+          {
+            "title": {
+              "$t": "pages_project_scripts"
+            },
+            "size": "full",
+            "rows": 8,
+            "collection": {
+              "collection": "scripts",
+              "key": "scripts",
+              "layout": "list",
+              "where": {
+                "project": {
+                  "equals": "$doc.id"
+                }
+              },
+              "columns": ["name", "command"],
+              "sort": "name",
+              "hide": ["export", "around", "select"]
+            }
+          }
+        ]
+      }
+    ]
   }
 }

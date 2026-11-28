@@ -2,6 +2,9 @@
   "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
   "endpoints": [
     {
+      "$ref": "payloadcms-config-backend/endpoints/git.json#/run"
+    },
+    {
       "$ref": "payloadcms-config-backend/endpoints/git.json#/refresh"
     },
     {

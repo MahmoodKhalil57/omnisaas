@@ -1,0 +1,116 @@
+[
+  {
+    "id": "omnisaas--mock-dev",
+    "project": "omnisaas",
+    "name": "mock:dev",
+    "command": "vp dev --mode mock"
+  },
+  {
+    "id": "omnisaas--mock-explode",
+    "project": "omnisaas",
+    "name": "mock:explode",
+    "command": "MOCK_EXPLODE_WATCH=1 vp dev --mode mock --port 5288 --strictPort"
+  },
+  {
+    "id": "omnisaas--mock-build",
+    "project": "omnisaas",
+    "name": "mock:build",
+    "command": "tsc -p tsconfig.json && vpx node_modules/saastemlycrm-design-system/vite/build-locales.ts"
+  },
+  {
+    "id": "omnisaas--mock-preview",
+    "project": "omnisaas",
+    "name": "mock:preview",
+    "command": "vp preview --mode mock"
+  },
+  {
+    "id": "omnisaas--mock-publish",
+    "project": "omnisaas",
+    "name": "mock:publish",
+    "command": "vpx ../../publish.ts mock"
+  },
+  {
+    "id": "omnisaas--check",
+    "project": "omnisaas",
+    "name": "check",
+    "command": "vp check"
+  },
+  {
+    "id": "omnisaas--test",
+    "project": "omnisaas",
+    "name": "test",
+    "command": "node node_modules/test-runner/src/impact/cli.ts --project checks --project features"
+  },
+  {
+    "id": "omnisaas--test-checks",
+    "project": "omnisaas",
+    "name": "test:checks",
+    "command": "vp test run --project checks"
+  },
+  {
+    "id": "omnisaas--test-features",
+    "project": "omnisaas",
+    "name": "test:features",
+    "command": "vp test run --project features"
+  },
+  {
+    "id": "omnisaas--test-ui",
+    "project": "omnisaas",
+    "name": "test:ui",
+    "command": "vp test run --project ui"
+  },
+  {
+    "id": "omnisaas--seed-files",
+    "project": "omnisaas",
+    "name": "seed:files",
+    "command": "node node_modules/test-runner/cli/run.ts seed-files.ts"
+  },
+  {
+    "id": "omnisaas--desktop-dev",
+    "project": "omnisaas",
+    "name": "desktop:dev",
+    "command": "vpx node_modules/tauri-runner/cli/prepare.ts dev"
+  },
+  {
+    "id": "omnisaas--desktop-build",
+    "project": "omnisaas",
+    "name": "desktop:build",
+    "command": "vpx node_modules/tauri-runner/cli/prepare.ts build"
+  },
+  {
+    "id": "omnisaas--desktop-web",
+    "project": "omnisaas",
+    "name": "desktop:web",
+    "command": "vp dev --mode desktop --port 5299 --strictPort"
+  },
+  {
+    "id": "omnisaas--desktop-web-build",
+    "project": "omnisaas",
+    "name": "desktop:web:build",
+    "command": "tsc -p tsconfig.json && vp build --mode desktop"
+  },
+  {
+    "id": "omnisaas--postinstall",
+    "project": "omnisaas",
+    "name": "postinstall",
+    "command": "node -e \"try{require('../../link-siblings.cjs')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}\" && vpx node_modules/saastemlycrm-design-system/vite/compile-i18n.ts ."
+  },
+  {
+    "id": "omnisaas--i18n",
+    "project": "omnisaas",
+    "name": "i18n",
+    "command": "vpx node_modules/saastemlycrm-design-system/vite/compile-i18n.ts ."
+  },
+  {
+    "id": "omnisaas--storybook",
+    "project": "omnisaas",
+    "name": "storybook",
+    "command": "storybook dev -p 6006"
+  },
+  {
+    "id": "omnisaas--build-storybook",
+    "project": "omnisaas",
+    "name": "build-storybook",
+    "command": "storybook build"
+  }
+]

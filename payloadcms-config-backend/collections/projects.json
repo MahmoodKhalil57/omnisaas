@@ -105,6 +105,18 @@
                 },
                 "href": "/ship"
               }
+            },
+            "run": {
+              "Component": {
+                "$ref": "payloadcms-config-frontend/pages/project.json#/run"
+              },
+              "path": "/run",
+              "tab": {
+                "label": {
+                  "$t": "pages_project_tab_run"
+                },
+                "href": "/run"
+              }
             }
           }
         }

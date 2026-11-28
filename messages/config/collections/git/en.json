@@ -56,5 +56,13 @@
   "collections_git_file_area_label": "Part",
   "collections_git_file_area_description": "The folder it belongs to.",
   "collections_git_text_label": "JSON",
-  "collections_git_text_description": "Edit and save. OmniSaaS refuses text that isn't valid JSON."
+  "collections_git_text_description": "Edit and save. OmniSaaS refuses text that isn't valid JSON.",
+  "collections_git_scripts_singular": "Script",
+  "collections_git_scripts_plural": "Scripts",
+  "collections_git_scripts_description": "The commands in the project's package.json. Run one to open a terminal window with its output, like starting the desktop app in dev or building it.",
+  "collections_git_script_name_label": "Script",
+  "collections_git_script_name_description": "Its name in package.json.",
+  "collections_git_script_command_label": "Runs",
+  "collections_git_script_command_description": "The command it runs.",
+  "collections_git_run": "Run in a terminal"
 }
