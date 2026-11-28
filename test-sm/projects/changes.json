@@ -117,15 +117,22 @@
             "text": "I stop the script \"mock:dev\" in \"harbour-cafe\""
           }
         },
-        "Given the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:dev\\\": \\\"vp dev\\\", \\\"desktop:dev\\\": \\\"tauri dev\\\", \\\"desktop:build\\\": \\\"tauri build\\\" } }\"": {
+        "Given the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:dev\\\": \\\"vp dev\\\", \\\"mock:build\\\": \\\"vp build\\\", \\\"mock:publish\\\": \\\"publish mock\\\", \\\"cf:dev\\\": \\\"vp dev\\\", \\\"cf:deploy\\\": \\\"wrangler deploy\\\", \\\"cf:publish\\\": \\\"publish cf\\\", \\\"check\\\": \\\"vp check\\\" } }\"": {
           "target": "62",
           "meta": {
             "keyword": "Given ",
-            "text": "the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:dev\\\": \\\"vp dev\\\", \\\"desktop:dev\\\": \\\"tauri dev\\\", \\\"desktop:build\\\": \\\"tauri build\\\" } }\""
+            "text": "the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:dev\\\": \\\"vp dev\\\", \\\"mock:build\\\": \\\"vp build\\\", \\\"mock:publish\\\": \\\"publish mock\\\", \\\"cf:dev\\\": \\\"vp dev\\\", \\\"cf:deploy\\\": \\\"wrangler deploy\\\", \\\"cf:publish\\\": \\\"publish cf\\\", \\\"check\\\": \\\"vp check\\\" } }\""
+          }
+        },
+        "Given the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:dev\\\": \\\"vp dev\\\", \\\"mock:publish\\\": \\\"publish mock\\\", \\\"desktop:dev\\\": \\\"tauri dev\\\", \\\"desktop:build\\\": \\\"tauri build\\\" }, \\\"omnisaas\\\": { \\\"quick\\\": [\\\"mock:dev\\\", \\\"desktop:dev\\\", \\\"desktop:build\\\"] } }\"": {
+          "target": "68",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:dev\\\": \\\"vp dev\\\", \\\"mock:publish\\\": \\\"publish mock\\\", \\\"desktop:dev\\\": \\\"tauri dev\\\", \\\"desktop:build\\\": \\\"tauri build\\\" }, \\\"omnisaas\\\": { \\\"quick\\\": [\\\"mock:dev\\\", \\\"desktop:dev\\\", \\\"desktop:build\\\"] } }\""
           }
         },
         "Given the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:dev\\\": \\\"vp dev\\\" } }\"": {
-          "target": "67",
+          "target": "71",
           "meta": {
             "keyword": "Given ",
             "text": "the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:dev\\\": \\\"vp dev\\\" } }\""
@@ -929,11 +936,11 @@
         "label": ""
       },
       "on": {
-        "And the project \"harbour-cafe\" shows \"devRunning\" as \"false\"": {
+        "And \"harbour-cafe\" has the quick buttons \"Start mock dev\"": {
           "target": "59",
           "meta": {
             "keyword": "And ",
-            "text": "the project \"harbour-cafe\" shows \"devRunning\" as \"false\""
+            "text": "\"harbour-cafe\" has the quick buttons \"Start mock dev\""
           }
         }
       }
@@ -985,8 +992,15 @@
         "label": ""
       },
       "on": {
-        "When I refresh \"harbour-cafe\"": {
+        "And the Cloudflare Worker for \"harbour-cafe\" doesn't exist": {
           "target": "63",
+          "meta": {
+            "keyword": "And ",
+            "text": "the Cloudflare Worker for \"harbour-cafe\" doesn't exist"
+          }
+        },
+        "When I refresh \"harbour-cafe\"": {
+          "target": "66",
           "meta": {
             "keyword": "When ",
             "text": "I refresh \"harbour-cafe\""
@@ -999,11 +1013,11 @@
         "label": ""
       },
       "on": {
-        "Then the project \"harbour-cafe\" shows \"devScript\" as \"mock:dev\"": {
+        "When I refresh \"harbour-cafe\"": {
           "target": "64",
           "meta": {
-            "keyword": "Then ",
-            "text": "the project \"harbour-cafe\" shows \"devScript\" as \"mock:dev\""
+            "keyword": "When ",
+            "text": "I refresh \"harbour-cafe\""
           }
         }
       }
@@ -1013,11 +1027,11 @@
         "label": ""
       },
       "on": {
-        "And the project \"harbour-cafe\" shows \"desktopScript\" as \"desktop:dev\"": {
+        "Then \"harbour-cafe\" has the quick buttons \"Start mock dev, Start cf dev, Publish mock, Publish cf (disabled)\"": {
           "target": "65",
           "meta": {
-            "keyword": "And ",
-            "text": "the project \"harbour-cafe\" shows \"desktopScript\" as \"desktop:dev\""
+            "keyword": "Then ",
+            "text": "\"harbour-cafe\" has the quick buttons \"Start mock dev, Start cf dev, Publish mock, Publish cf (disabled)\""
           }
         }
       }
@@ -1027,11 +1041,11 @@
         "label": ""
       },
       "on": {
-        "And the project \"harbour-cafe\" shows \"buildScript\" as \"desktop:build\"": {
-          "target": "66",
+        "✓ Quick buttons follow the dev and publish scripts, and Publish cf waits for the Worker": {
+          "target": "Quick buttons follow the dev and publish scripts, and Publish cf waits for the Worker",
           "meta": {
-            "keyword": "And ",
-            "text": "the project \"harbour-cafe\" shows \"buildScript\" as \"desktop:build\""
+            "end": true,
+            "label": ""
           }
         }
       }
@@ -1041,11 +1055,11 @@
         "label": ""
       },
       "on": {
-        "✓ The quick actions find the usual dev, desktop and build scripts": {
-          "target": "The quick actions find the usual dev, desktop and build scripts",
+        "Then \"harbour-cafe\" has the quick buttons \"Start mock dev, Start cf dev, Publish mock, Publish cf\"": {
+          "target": "67",
           "meta": {
-            "end": true,
-            "label": ""
+            "keyword": "Then ",
+            "text": "\"harbour-cafe\" has the quick buttons \"Start mock dev, Start cf dev, Publish mock, Publish cf\""
           }
         }
       }
@@ -1055,11 +1069,11 @@
         "label": ""
       },
       "on": {
-        "And I refresh \"harbour-cafe\"": {
-          "target": "68",
+        "✓ Publish cf is ready once the Worker exists": {
+          "target": "Publish cf is ready once the Worker exists",
           "meta": {
-            "keyword": "And ",
-            "text": "I refresh \"harbour-cafe\""
+            "end": true,
+            "label": ""
           }
         }
       }
@@ -1069,18 +1083,11 @@
         "label": ""
       },
       "on": {
-        "When I run the script \"mock:dev\" in \"harbour-cafe\"": {
+        "When I refresh \"harbour-cafe\"": {
           "target": "69",
           "meta": {
             "keyword": "When ",
-            "text": "I run the script \"mock:dev\" in \"harbour-cafe\""
-          }
-        },
-        "And \"harbour-cafe\" is already running \"mock:dev\"": {
-          "target": "72",
-          "meta": {
-            "keyword": "And ",
-            "text": "\"harbour-cafe\" is already running \"mock:dev\""
+            "text": "I refresh \"harbour-cafe\""
           }
         }
       }
@@ -1090,11 +1097,11 @@
         "label": ""
       },
       "on": {
-        "Then \"harbour-cafe\" is running \"mock:dev\"": {
+        "Then \"harbour-cafe\" has the quick buttons \"Start mock dev, Start desktop dev, Build desktop\"": {
           "target": "70",
           "meta": {
             "keyword": "Then ",
-            "text": "\"harbour-cafe\" is running \"mock:dev\""
+            "text": "\"harbour-cafe\" has the quick buttons \"Start mock dev, Start desktop dev, Build desktop\""
           }
         }
       }
@@ -1104,16 +1111,79 @@
         "label": ""
       },
       "on": {
-        "And the project \"harbour-cafe\" shows \"devRunning\" as \"true\"": {
-          "target": "71",
+        "✓ A project chooses its own quick buttons in package.json": {
+          "target": "A project chooses its own quick buttons in package.json",
           "meta": {
-            "keyword": "And ",
-            "text": "the project \"harbour-cafe\" shows \"devRunning\" as \"true\""
+            "end": true,
+            "label": ""
           }
         }
       }
     },
     "71": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I refresh \"harbour-cafe\"": {
+          "target": "72",
+          "meta": {
+            "keyword": "And ",
+            "text": "I refresh \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "72": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I run the script \"mock:dev\" in \"harbour-cafe\"": {
+          "target": "73",
+          "meta": {
+            "keyword": "When ",
+            "text": "I run the script \"mock:dev\" in \"harbour-cafe\""
+          }
+        },
+        "And \"harbour-cafe\" is already running \"mock:dev\"": {
+          "target": "76",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" is already running \"mock:dev\""
+          }
+        }
+      }
+    },
+    "73": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"harbour-cafe\" is running \"mock:dev\"": {
+          "target": "74",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"harbour-cafe\" is running \"mock:dev\""
+          }
+        }
+      }
+    },
+    "74": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" has the quick buttons \"Stop mock dev\"": {
+          "target": "75",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" has the quick buttons \"Stop mock dev\""
+          }
+        }
+      }
+    },
+    "75": {
       "meta": {
         "label": ""
       },
@@ -1127,27 +1197,27 @@
         }
       }
     },
-    "72": {
+    "76": {
       "meta": {
         "label": ""
       },
       "on": {
-        "Then the project \"harbour-cafe\" shows \"devRunning\" as \"true\"": {
-          "target": "73",
+        "Then \"harbour-cafe\" has the quick buttons \"Stop mock dev\"": {
+          "target": "77",
           "meta": {
             "keyword": "Then ",
-            "text": "the project \"harbour-cafe\" shows \"devRunning\" as \"true\""
+            "text": "\"harbour-cafe\" has the quick buttons \"Stop mock dev\""
           }
         }
       }
     },
-    "73": {
+    "77": {
       "meta": {
         "label": ""
       },
       "on": {
         "When I stop the script \"mock:dev\" in \"harbour-cafe\"": {
-          "target": "74",
+          "target": "78",
           "meta": {
             "keyword": "When ",
             "text": "I stop the script \"mock:dev\" in \"harbour-cafe\""
@@ -1155,13 +1225,13 @@
         }
       }
     },
-    "74": {
+    "78": {
       "meta": {
         "label": ""
       },
       "on": {
         "Then \"harbour-cafe\" is running nothing": {
-          "target": "75",
+          "target": "79",
           "meta": {
             "keyword": "Then ",
             "text": "\"harbour-cafe\" is running nothing"
@@ -1169,21 +1239,21 @@
         }
       }
     },
-    "75": {
+    "79": {
       "meta": {
         "label": ""
       },
       "on": {
-        "And the project \"harbour-cafe\" shows \"devRunning\" as \"false\"": {
-          "target": "76",
+        "And \"harbour-cafe\" has the quick buttons \"Start mock dev\"": {
+          "target": "80",
           "meta": {
             "keyword": "And ",
-            "text": "the project \"harbour-cafe\" shows \"devRunning\" as \"false\""
+            "text": "\"harbour-cafe\" has the quick buttons \"Start mock dev\""
           }
         }
       }
     },
-    "76": {
+    "80": {
       "meta": {
         "label": ""
       },
@@ -1362,13 +1432,33 @@
         }
       }
     },
-    "The quick actions find the usual dev, desktop and build scripts": {
+    "Quick buttons follow the dev and publish scripts, and Publish cf waits for the Worker": {
       "type": "final",
       "meta": {
-        "label": "The quick actions find the usual dev, desktop and build scripts",
+        "label": "Quick buttons follow the dev and publish scripts, and Publish cf waits for the Worker",
         "scenario": {
           "keyword": "Scenario",
-          "name": "The quick actions find the usual dev, desktop and build scripts"
+          "name": "Quick buttons follow the dev and publish scripts, and Publish cf waits for the Worker"
+        }
+      }
+    },
+    "Publish cf is ready once the Worker exists": {
+      "type": "final",
+      "meta": {
+        "label": "Publish cf is ready once the Worker exists",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Publish cf is ready once the Worker exists"
+        }
+      }
+    },
+    "A project chooses its own quick buttons in package.json": {
+      "type": "final",
+      "meta": {
+        "label": "A project chooses its own quick buttons in package.json",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A project chooses its own quick buttons in package.json"
         }
       }
     },

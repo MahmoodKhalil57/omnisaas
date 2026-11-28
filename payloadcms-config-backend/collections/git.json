@@ -526,7 +526,7 @@
     },
     "admin": {
       "useAsTitle": "name",
-      "defaultColumns": ["name", "command", "running", "project"],
+      "defaultColumns": ["name", "command", "running", "quick", "project"],
       "group": {
         "$ref": "payloadcms-config-backend/collections/editors.json#/SHIP_GROUP"
       },
@@ -621,6 +621,27 @@
           "description": {
             "$t": "collections_git_script_running_description"
           }
+        }
+      },
+      {
+        "name": "quick",
+        "type": "checkbox",
+        "label": {
+          "$t": "collections_git_script_quick_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_script_quick_description"
+          }
+        }
+      },
+      {
+        "name": "position",
+        "type": "number",
+        "admin": {
+          "hidden": true,
+          "readOnly": true
         }
       },
       {

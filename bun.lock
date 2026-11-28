@@ -7,7 +7,7 @@
       "dependencies": {
         "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.4.13",
         "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.17.0",
-        "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.7.1",
+        "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.8.0",
         "zod": "4.6.7",
       },
       "devDependencies": {
@@ -958,7 +958,7 @@
 
     "tapable": ["tapable@2.3.4", "", {}, "sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg=="],
 
-    "tauri-runner": ["tauri-runner@github:MahmoodKhalil57/tauri-runner#5ad6939", { "dependencies": { "@tauri-apps/api": "^2.12.5", "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.17.0" }, "hasInstallScript": true }, "MahmoodKhalil57-tauri-runner-5ad6939", "sha512-rY8MLXwMToGycZHM0hLhFvPtutwlJPLmuKs6yjQ855O7PcQBnc4TGzDoYVTfVzbgpFUfhtNJyv5sNIg3waVGMA=="],
+    "tauri-runner": ["tauri-runner@github:MahmoodKhalil57/tauri-runner#b3dc30d", { "dependencies": { "@tauri-apps/api": "^2.12.5", "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.17.0" }, "hasInstallScript": true }, "MahmoodKhalil57-tauri-runner-b3dc30d", "sha512-4P2de9G8XUPTQjvuboa9xJa8eGg+YirpdjlQDc7BlKvkC1RKSu9sn82KqTKC5hoycHqTHWHnVxZ5V0toLm8CaQ=="],
 
     "test-runner": ["test-runner@github:MahmoodKhalil57/test-runner#6ba7f9b", { "dependencies": { "@cucumber/gherkin": "32.2.0", "@cucumber/messages": "27.2.0", "axe-core": "4.14.1", "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.4.13", "quickpickle": "1.11.2", "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.17.0" }, "peerDependencies": { "payload": "3.94.0", "vite-plus": "1.7.0" }, "hasInstallScript": true }, "MahmoodKhalil57-test-runner-6ba7f9b", "sha512-1KRBcqSWFt1AXipo/0vz5fsHQIbSMorySLNregjqc/6KVg8kEwyGCB/5OlLNSFb9soKeS101TGBhxnW/zR4IMA=="],
 

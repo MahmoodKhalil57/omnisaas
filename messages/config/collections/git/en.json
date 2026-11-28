@@ -67,5 +67,7 @@
   "collections_git_run": "Run in a terminal",
   "collections_git_script_running_label": "Running",
   "collections_git_script_running_description": "It is running in a terminal window that OmniSaaS opened.",
-  "collections_git_stop": "Stop"
+  "collections_git_stop": "Stop",
+  "collections_git_script_quick_label": "Quick button",
+  "collections_git_script_quick_description": "It has a button at the top of the project page. Choose these with \"omnisaas\": { \"quick\": [...] } in package.json; without that list, every *:dev and *:publish script and desktop:build get one."
 }

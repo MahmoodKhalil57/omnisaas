@@ -209,83 +209,36 @@
         }
       },
       {
-        "name": "devScript",
-        "type": "text",
+        "name": "cfWorker",
+        "type": "select",
         "label": {
-          "$t": "collections_projects_run_dev_script_label"
+          "$t": "collections_projects_quick_cf_worker_label"
         },
-        "admin": {
-          "position": "sidebar",
-          "description": {
-            "$t": "collections_projects_run_dev_script_description"
+        "options": [
+          {
+            "label": {
+              "$t": "collections_projects_quick_cf_worker_live"
+            },
+            "value": "live"
+          },
+          {
+            "label": {
+              "$t": "collections_projects_quick_cf_worker_missing"
+            },
+            "value": "missing"
+          },
+          {
+            "label": {
+              "$t": "collections_projects_quick_cf_worker_unknown"
+            },
+            "value": "unknown"
           }
-        }
-      },
-      {
-        "name": "desktopScript",
-        "type": "text",
-        "label": {
-          "$t": "collections_projects_run_desktop_script_label"
-        },
-        "admin": {
-          "position": "sidebar",
-          "description": {
-            "$t": "collections_projects_run_desktop_script_description"
-          }
-        }
-      },
-      {
-        "name": "buildScript",
-        "type": "text",
-        "label": {
-          "$t": "collections_projects_run_build_script_label"
-        },
-        "admin": {
-          "position": "sidebar",
-          "description": {
-            "$t": "collections_projects_run_build_script_description"
-          }
-        }
-      },
-      {
-        "name": "devRunning",
-        "type": "checkbox",
-        "label": {
-          "$t": "collections_projects_run_dev_running_label"
-        },
+        ],
         "admin": {
           "readOnly": true,
           "position": "sidebar",
           "description": {
-            "$t": "collections_projects_run_dev_running_description"
-          }
-        }
-      },
-      {
-        "name": "desktopRunning",
-        "type": "checkbox",
-        "label": {
-          "$t": "collections_projects_run_desktop_running_label"
-        },
-        "admin": {
-          "readOnly": true,
-          "position": "sidebar",
-          "description": {
-            "$t": "collections_projects_run_desktop_running_description"
-          }
-        }
-      },
-      {
-        "name": "building",
-        "type": "checkbox",
-        "label": {
-          "$t": "collections_projects_run_building_label"
-        },
-        "admin": {
-          "readOnly": true,
-          "position": "sidebar",
-          "description": {
-            "$t": "collections_projects_run_building_description"
+            "$t": "collections_projects_quick_cf_worker_description"
           }
         }
       },
@@ -533,144 +486,134 @@
     "custom": {
       "actions": [
         {
-          "label": {
-            "$t": "collections_projects_run_start_dev"
+          "label": "$item.label",
+          "icon": "play",
+          "group": {
+            "$t": "collections_projects_group_run"
+          },
+          "each": "quick",
+          "itemWhen": {
+            "kind": {
+              "equals": "start"
+            }
           },
           "call": {
             "path": "/git/$row.id/run",
             "body": {
-              "script": "$row.devScript"
+              "script": "$item.script"
             }
           },
           "reply": true,
-          "when": {
-            "devScript": {
-              "exists": true
-            },
-            "devRunning": {
-              "not_equals": true
-            }
-          },
-          "group": {
-            "$t": "collections_projects_group_run"
-          },
-          "icon": "play",
           "tone": "success"
         },
         {
-          "label": {
-            "$t": "collections_projects_run_stop_dev"
+          "label": "$item.label",
+          "icon": "stop",
+          "group": {
+            "$t": "collections_projects_group_run"
+          },
+          "each": "quick",
+          "itemWhen": {
+            "kind": {
+              "equals": "stop"
+            }
           },
           "call": {
             "path": "/git/$row.id/stop",
             "body": {
-              "script": "$row.devScript"
+              "script": "$item.script"
             }
           },
           "reply": true,
-          "when": {
-            "devRunning": {
-              "equals": true
-            }
-          },
-          "group": {
-            "$t": "collections_projects_group_run"
-          },
-          "icon": "stop",
           "tone": "error"
         },
         {
-          "label": {
-            "$t": "collections_projects_run_start_desktop"
+          "label": "$item.label",
+          "icon": "tool",
+          "group": {
+            "$t": "collections_projects_group_run"
+          },
+          "each": "quick",
+          "itemWhen": {
+            "kind": {
+              "equals": "build"
+            }
           },
           "call": {
             "path": "/git/$row.id/run",
             "body": {
-              "script": "$row.desktopScript"
+              "script": "$item.script"
             }
           },
-          "reply": true,
-          "when": {
-            "desktopScript": {
-              "exists": true
-            },
-            "desktopRunning": {
-              "not_equals": true
-            }
-          },
+          "reply": true
+        },
+        {
+          "label": "$item.label",
+          "icon": "upload",
           "group": {
             "$t": "collections_projects_group_run"
           },
+          "each": "quick",
+          "itemWhen": {
+            "kind": {
+              "equals": "publish"
+            },
+            "blocked": {
+              "not_equals": true
+            }
+          },
+          "call": {
+            "path": "/git/$row.id/run",
+            "body": {
+              "script": "$item.script"
+            }
+          },
+          "reply": true
+        },
+        {
+          "label": "$item.label",
+          "icon": "upload",
+          "group": {
+            "$t": "collections_projects_group_run"
+          },
+          "each": "quick",
+          "itemWhen": {
+            "kind": {
+              "equals": "publish"
+            },
+            "blocked": {
+              "equals": true
+            }
+          },
+          "call": {
+            "path": "/git/$row.id/run",
+            "body": {
+              "script": "$item.script"
+            }
+          },
+          "reply": true,
+          "disabled": true,
+          "reason": "$item.reason"
+        },
+        {
+          "label": "$item.label",
           "icon": "play",
-          "tone": "success"
-        },
-        {
-          "label": {
-            "$t": "collections_projects_run_stop_desktop"
-          },
-          "call": {
-            "path": "/git/$row.id/stop",
-            "body": {
-              "script": "$row.desktopScript"
-            }
-          },
-          "reply": true,
-          "when": {
-            "desktopRunning": {
-              "equals": true
-            }
-          },
           "group": {
             "$t": "collections_projects_group_run"
           },
-          "icon": "stop",
-          "tone": "error"
-        },
-        {
-          "label": {
-            "$t": "collections_projects_run_build"
+          "each": "quick",
+          "itemWhen": {
+            "kind": {
+              "equals": "run"
+            }
           },
           "call": {
             "path": "/git/$row.id/run",
             "body": {
-              "script": "$row.buildScript"
+              "script": "$item.script"
             }
           },
-          "reply": true,
-          "when": {
-            "buildScript": {
-              "exists": true
-            },
-            "building": {
-              "not_equals": true
-            }
-          },
-          "group": {
-            "$t": "collections_projects_group_run"
-          },
-          "icon": "tool"
-        },
-        {
-          "label": {
-            "$t": "collections_projects_run_stop_build"
-          },
-          "call": {
-            "path": "/git/$row.id/stop",
-            "body": {
-              "script": "$row.buildScript"
-            }
-          },
-          "reply": true,
-          "when": {
-            "building": {
-              "equals": true
-            }
-          },
-          "group": {
-            "$t": "collections_projects_group_run"
-          },
-          "icon": "stop",
-          "tone": "error"
+          "reply": true
         },
         {
           "label": {
@@ -910,7 +853,7 @@
       ]
     },
     "hooks": {
-      "afterRead": ["#backend.collections.git.projectRunning"]
+      "afterRead": ["#backend.collections.git.projectQuick"]
     }
   },
   "SiteFiles": {

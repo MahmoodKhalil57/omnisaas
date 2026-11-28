@@ -48,28 +48,51 @@ async function ready(req: PayloadRequest): Promise<Ready | Response> {
   return { host, project, id, name, folder };
 }
 
+const RANK: Record<string, number> = { dev: 0, build: 1, publish: 2 };
+
+const byDefault = (name: string) => /^[^:]+:(dev|publish)$/.test(name) || name === "desktop:build";
+
 export const scriptsOf = (id: string, text: string | undefined) => {
-  let scripts: Record<string, unknown> = {};
+  let pkg: { scripts?: Record<string, unknown>; omnisaas?: { quick?: unknown } } = {};
   try {
-    scripts = ((JSON.parse(text ?? "{}") as { scripts?: Record<string, unknown> }).scripts ?? {}) as Record<
-      string,
-      unknown
-    >;
+    pkg = JSON.parse(text ?? "{}") as typeof pkg;
   } catch {
-    scripts = {};
+    pkg = {};
   }
-  return Object.entries(scripts)
+  const names = Object.entries(pkg.scripts ?? {})
     .filter(([, command]) => typeof command === "string")
-    .map(([name, command]) => ({ id: `${id}--${slug.parse(name)}`, project: id, name, command: command as string }));
+    .map(([name, command]) => ({ name, command: command as string }));
+  const chosen = Array.isArray(pkg.omnisaas?.quick)
+    ? pkg.omnisaas.quick.map(String)
+    : names
+        .map((s) => s.name)
+        .filter(byDefault)
+        .map((name, order) => ({ name, order, rank: RANK[name.split(":").at(-1)!] ?? 3 }))
+        .sort((x, y) => x.rank - y.rank || x.order - y.order)
+        .map((s) => s.name);
+  return names.map(({ name, command }) => ({
+    id: `${id}--${slug.parse(name)}`,
+    project: id,
+    name,
+    command,
+    quick: chosen.includes(name),
+    position: chosen.includes(name) ? chosen.indexOf(name) : chosen.length,
+  }));
 };
 
-const DEFAULTS = { devScript: "mock:dev", desktopScript: "desktop:dev", buildScript: "desktop:build" } as const;
+export const workerState = (ok: boolean, output: string) =>
+  ok ? "live" : output.includes("[code: 10007]") ? "missing" : "unknown";
 
-async function fillScripts(req: PayloadRequest, { id, project }: Ready, names: string[]) {
-  const data = Object.fromEntries(
-    Object.entries(DEFAULTS).filter(([field, script]) => !scalar(project[field]) && names.includes(script)),
-  );
-  if (Object.keys(data).length) await req.payload.update({ collection: "projects", id, data } as never);
+async function checkWorker(req: PayloadRequest, at: Ready, scripts: { name: string; quick: boolean }[]) {
+  if (!scripts.some((s) => s.quick && s.name === "cf:publish")) return;
+  const state = await at
+    .host("run_tool", { folder: at.folder, tool: { kind: "workerStatus" } })
+    .then((answer) => toolResult.parse(answer))
+    .then(
+      (result) => workerState(result.ok, result.output),
+      () => "unknown",
+    );
+  await req.payload.update({ collection: "projects", id: at.id, data: { cfWorker: state } } as never);
 }
 
 const failed = (e: unknown) => (e instanceof Error ? e.message : String(e));
@@ -128,11 +151,7 @@ export async function readFiles(req: PayloadRequest, ready: Ready): Promise<numb
   await syncEditors(req, id, found);
   const scripts = scriptsOf(id, found.find((f) => f.path === "package.json")?.text);
   await syncRows(req, "scripts", id, scripts);
-  await fillScripts(
-    req,
-    ready,
-    scripts.map((s) => s.name),
-  );
+  await checkWorker(req, ready, scripts);
   return syncRows(
     req,
     "config-files",

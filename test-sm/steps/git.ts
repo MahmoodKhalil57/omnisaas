@@ -12,6 +12,7 @@ interface Repo extends GitState {
   signed: string[];
   ran: string[];
   running: string[];
+  worker: boolean;
 }
 
 const repos = new WeakMap<BusinessWorld, Map<string, Repo>>();
@@ -42,6 +43,7 @@ const state = ({
   signed: _signed,
   ran: _ran,
   running: _running,
+  worker: _worker,
   ...git
 }: Repo) => structuredClone(git);
 
@@ -58,6 +60,10 @@ async function answer(made: Map<string, Repo>, command: string, args: Record<str
     const tool = args.tool as { kind: string };
     if (tool.kind === "checks") return { ok: repo.checks, output: repo.checks ? "all passed" : "1 failed" };
     if (tool.kind === "gate") return { ok: !repo.gate.length, output: repo.gate.join("\n") };
+    if (tool.kind === "workerStatus")
+      return repo.worker
+        ? { ok: true, output: "Current deployment" }
+        : { ok: false, output: "This Worker does not exist on your account. [code: 10007]" };
     if (tool.kind === "signOff") {
       const signOff = tool as unknown as { ids: string[]; by: string };
       repo.signed.push(...signOff.ids.map((id) => `${id} by ${signOff.by}`));
@@ -119,6 +125,7 @@ Given(
       signed: [],
       ran: [],
       running: [],
+      worker: true,
     });
     await world.backend.engine.create({
       collection: "projects",
@@ -285,15 +292,18 @@ Then("{string} is running nothing", (world: BusinessWorld, name: string) => {
   expect(repoOf(world, name).running).toEqual([]);
 });
 
-Then(
-  "the project {string} shows {string} as {string}",
-  async (world: BusinessWorld, name: string, field: string, value: string) => {
-    const project = await projectNamed(world, name);
-    const read = await world.backend.send("GET", `/projects/${String(project.id)}?depth=0`, { as: world.person });
-    const shown = (read.body as Record<string, unknown>)[field];
-    expect(JSON.stringify(shown ?? "").replace(/^"|"$/g, "")).toBe(value);
-  },
-);
+Then("{string} has the quick buttons {string}", async (world: BusinessWorld, name: string, list: string) => {
+  const project = await projectNamed(world, name);
+  const read = await world.backend.send("GET", `/projects/${String(project.id)}?depth=0`, { as: world.person });
+  const quick = ((read.body as { quick?: { label: string; blocked: boolean }[] }).quick ?? []).map(
+    (q) => `${q.label}${q.blocked ? " (disabled)" : ""}`,
+  );
+  expect(quick.join(", ")).toBe(list);
+});
+
+Given("the Cloudflare Worker for {string} doesn't exist", (world: BusinessWorld, name: string) => {
+  repoOf(world, name).worker = false;
+});
 
 Given("{string} is already running {string}", (world: BusinessWorld, name: string, script: string) => {
   repoOf(world, name).running.push(script);

@@ -67,5 +67,7 @@
   "collections_git_run": "تشغيل في نافذة طرفية",
   "collections_git_script_running_label": "يعمل",
   "collections_git_script_running_description": "يعمل في نافذة طرفية فتحها OmniSaaS.",
-  "collections_git_stop": "إيقاف"
+  "collections_git_stop": "إيقاف",
+  "collections_git_script_quick_label": "زر سريع",
+  "collections_git_script_quick_description": "له زر أعلى صفحة المشروع. اخترها عبر \"omnisaas\": { \"quick\": [...] } في package.json؛ بدون هذه القائمة يحصل كل سكربت *:dev و*:publish وdesktop:build على زر."
 }

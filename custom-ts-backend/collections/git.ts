@@ -91,18 +91,53 @@ function runningIn(req: PayloadRequest, folder: string): Promise<string[]> {
   return found;
 }
 
-export const projectRunning: At<CollectionConfig, ["hooks", "afterRead", number]> = async ({ doc, req }) => {
+const plain = (req: PayloadRequest, collection: string, where: Record<string, unknown>) =>
+  req.payload
+    .find({ collection, where, pagination: false, depth: 0, context: { plain: true } } as never)
+    .then((r) => (r as unknown as { docs: Row[] }).docs);
+
+const idOf = (value: unknown) => (typeof value === "object" && value ? scalar((value as Row).id) : scalar(value));
+
+function labelOf(req: PayloadRequest, script: string, kind: string) {
+  const [target = script, verb = ""] = script.split(":");
+  const name = script.replace(/:/g, " ");
+  if (kind === "start") return say(req, t("collections_projects_quick_start", { name }));
+  if (kind === "stop") return say(req, t("collections_projects_quick_stop", { name }));
+  if (verb === "build") return say(req, t("collections_projects_quick_build", { target }));
+  if (verb === "publish") return say(req, t("collections_projects_quick_publish", { target }));
+  return say(req, t("collections_projects_quick_run", { name }));
+}
+
+function blockOf(req: PayloadRequest, script: string, worker: string) {
+  if (script !== "cf:publish" || worker === "live") return "";
+  return say(
+    req,
+    t(worker === "missing" ? "collections_projects_quick_worker_missing" : "collections_projects_quick_worker_unknown"),
+  );
+}
+
+export const projectQuick: At<CollectionConfig, ["hooks", "afterRead", number]> = async ({ doc, req, context }) => {
   const row = doc as Row;
+  if ((context as Row | undefined)?.plain) return row;
+  const scripts = (await plain(req, "scripts", { project: { equals: scalar(row.id) }, quick: { equals: true } })).sort(
+    (x, y) => Number(x.position) - Number(y.position),
+  );
   const running = await runningIn(req, scalar(row.folder));
-  const on = (field: string) => !!scalar(row[field]) && running.includes(scalar(row[field]));
-  return { ...row, devRunning: on("devScript"), desktopRunning: on("desktopScript"), building: on("buildScript") };
+  const quick = scripts.map((s) => {
+    const script = scalar(s.name);
+    const on = running.includes(script);
+    const verb = script.split(":").at(-1);
+    const kind = on ? "stop" : verb === "dev" ? "start" : verb === "build" || verb === "publish" ? verb : "run";
+    const reason = on ? "" : blockOf(req, script, scalar(row.cfWorker));
+    return { script, kind, label: labelOf(req, script, kind), blocked: !!reason, reason };
+  });
+  return { ...row, quick };
 };
 
-export const scriptRunning: At<CollectionConfig, ["hooks", "afterRead", number]> = async ({ doc, req }) => {
+export const scriptRunning: At<CollectionConfig, ["hooks", "afterRead", number]> = async ({ doc, req, context }) => {
   const row = doc as Row;
-  const project = row.project as Row | string | undefined;
-  const id = typeof project === "object" && project ? scalar(project.id) : scalar(project);
-  const [owner] = await findAll(req, "projects", { id: { equals: id } });
+  if ((context as Row | undefined)?.plain) return row;
+  const [owner] = await plain(req, "projects", { id: { equals: idOf(row.project) } });
   const running = await runningIn(req, scalar(owner?.folder));
   return { ...row, running: running.includes(scalar(row.name)) };
 };
