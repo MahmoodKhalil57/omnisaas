@@ -1,0 +1,319 @@
+{
+  "id": "projects/editing",
+  "initial": "start",
+  "description": "Editing a project",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Editing a project",
+      "description": "Every JSON file that defines a project opens in an editor with proper fields:\ncollections and settings, endpoints, screens, business rules, tests, tours and shared values.\nSaving writes the value back into its file in the project folder, ready to commit from Ship."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" is checked out in \"C:\\Sites\\harbour-cafe\" on \"main\" tracking \"origin/main\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" is checked out in \"C:\\Sites\\harbour-cafe\" on \"main\" tracking \"origin/main\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the folder \"harbour-cafe\" has the file \"payloadcms-config-backend/collections/orders.json\" reading \"{ \\\"Orders\\\": { \\\"slug\\\": \\\"orders\\\", \\\"fields\\\": [{ \\\"name\\\": \\\"total\\\", \\\"type\\\": \\\"number\\\", \\\"label\\\": { \\\"$t\\\": \\\"orders_total\\\" } }] } }\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "And ",
+            "text": "the folder \"harbour-cafe\" has the file \"payloadcms-config-backend/collections/orders.json\" reading \"{ \\\"Orders\\\": { \\\"slug\\\": \\\"orders\\\", \\\"fields\\\": [{ \\\"name\\\": \\\"total\\\", \\\"type\\\": \\\"number\\\", \\\"label\\\": { \\\"$t\\\": \\\"orders_total\\\" } }] } }\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the folder \"harbour-cafe\" has the file \"test-sm/orders.json\" reading the test:": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the folder \"harbour-cafe\" has the file \"test-sm/orders.json\" reading the test:",
+            "docString": {
+              "content": "Feature: Ordering\n\n  Scenario: A latte\n    Given I order a latte"
+            },
+            "background": true
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I refresh \"harbour-cafe\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "I refresh \"harbour-cafe\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"harbour-cafe\" has the collection \"orders\" with the field \"total\" labelled by \"orders_total\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"harbour-cafe\" has the collection \"orders\" with the field \"total\" labelled by \"orders_total\""
+          }
+        },
+        "When I change the label key of \"total\" in the collection \"orders\" of \"harbour-cafe\" to \"orders_amount\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "When ",
+            "text": "I change the label key of \"total\" in the collection \"orders\" of \"harbour-cafe\" to \"orders_amount\""
+          }
+        },
+        "When I write the test \"test-sm/orders.json\" of \"harbour-cafe\" as:": {
+          "target": "9",
+          "meta": {
+            "keyword": "When ",
+            "text": "I write the test \"test-sm/orders.json\" of \"harbour-cafe\" as:",
+            "docString": {
+              "content": "Feature: Ordering\n\n  Scenario: A latte\n    Given I order a latte\n\n  Scenario: A tea\n    Given I order a tea"
+            }
+          }
+        },
+        "When I write the test \"test-sm/orders.json\" of \"harbour-cafe\" as: (2)": {
+          "target": "12",
+          "meta": {
+            "keyword": "When ",
+            "text": "I write the test \"test-sm/orders.json\" of \"harbour-cafe\" as:",
+            "docString": {
+              "content": "This is not Gherkin"
+            }
+          }
+        },
+        "Then every value in \"../goldensea\" and \".\" opens in the editors and saves back unchanged": {
+          "target": "14",
+          "meta": {
+            "keyword": "Then ",
+            "text": "every value in \"../goldensea\" and \".\" opens in the editors and saves back unchanged"
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A collection opens with its fields": {
+          "target": "A collection opens with its fields",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the folder \"harbour-cafe\" has \"payloadcms-config-backend/collections/orders.json\" holding the label key \"orders_amount\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the folder \"harbour-cafe\" has \"payloadcms-config-backend/collections/orders.json\" holding the label key \"orders_amount\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Changing a field's label key writes the collection file": {
+          "target": "Changing a field's label key writes the collection file",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the test \"test-sm/orders.json\" of \"harbour-cafe\" has 2 scenarios": {
+          "target": "10",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the test \"test-sm/orders.json\" of \"harbour-cafe\" has 2 scenarios"
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the folder \"harbour-cafe\" has \"test-sm/orders.json\" as a test with 2 scenarios": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "the folder \"harbour-cafe\" has \"test-sm/orders.json\" as a test with 2 scenarios"
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Editing a test's Gherkin writes the test machine": {
+          "target": "Editing a test's Gherkin writes the test machine",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the test \"test-sm/orders.json\" of \"harbour-cafe\" has 1 scenarios": {
+          "target": "13",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the test \"test-sm/orders.json\" of \"harbour-cafe\" has 1 scenarios"
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Gherkin that doesn't parse is refused": {
+          "target": "Gherkin that doesn't parse is refused",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Every value in Golden Sea and OmniSaaS saves back unchanged": {
+          "target": "Every value in Golden Sea and OmniSaaS saves back unchanged",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"You\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"You\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "A collection opens with its fields": {
+      "type": "final",
+      "meta": {
+        "label": "A collection opens with its fields",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A collection opens with its fields"
+        }
+      }
+    },
+    "Changing a field's label key writes the collection file": {
+      "type": "final",
+      "meta": {
+        "label": "Changing a field's label key writes the collection file",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Changing a field's label key writes the collection file"
+        }
+      }
+    },
+    "Editing a test's Gherkin writes the test machine": {
+      "type": "final",
+      "meta": {
+        "label": "Editing a test's Gherkin writes the test machine",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Editing a test's Gherkin writes the test machine"
+        }
+      }
+    },
+    "Gherkin that doesn't parse is refused": {
+      "type": "final",
+      "meta": {
+        "label": "Gherkin that doesn't parse is refused",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Gherkin that doesn't parse is refused"
+        }
+      }
+    },
+    "Every value in Golden Sea and OmniSaaS saves back unchanged": {
+      "type": "final",
+      "meta": {
+        "label": "Every value in Golden Sea and OmniSaaS saves back unchanged",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Every value in Golden Sea and OmniSaaS saves back unchanged"
+        }
+      }
+    }
+  }
+}

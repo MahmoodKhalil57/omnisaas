@@ -1,0 +1,22 @@
+{
+  "pages_project_data_collections": "المجموعات",
+  "pages_project_data_globals": "الإعدادات",
+  "pages_project_pages": "الشاشات",
+  "pages_project_endpoints": "نقاط الوصول",
+  "pages_project_machines": "قواعد العمل",
+  "pages_project_values": "القيم",
+  "pages_project_tests": "الاختبارات",
+  "pages_project_tours": "الجولات",
+  "pages_project_i18n_messages": "الرسائل",
+  "pages_project_changes": "التغييرات",
+  "pages_project_readiness": "عوائق الإصدار",
+  "pages_project_branches": "الفروع",
+  "pages_project_stashes": "المخابئ",
+  "pages_project_tab_data": "البيانات",
+  "pages_project_tab_screens": "الشاشات",
+  "pages_project_tab_rules": "القواعد",
+  "pages_project_tab_tests": "الاختبارات",
+  "pages_project_tab_tours": "الجولات",
+  "pages_project_tab_text": "النصوص",
+  "pages_project_tab_ship": "الإصدار"
+}

@@ -48,6 +48,3230 @@
     "ar": "حدّد مجلد مشاريعك، ثم افحصه لإضافة مواقعك."
   },
   {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_features_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_features_description",
+    "en": "The guided tours written in Gherkin.",
+    "ar": "الجولات الإرشادية المكتوبة بلغة Gherkin."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_features_description_2",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_features_description_2",
+    "en": "The business rules each project checks, written in plain Gherkin.",
+    "ar": "قواعد العمل التي يتحقق منها كل مشروع، مكتوبة بلغة Gherkin البسيطة."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_features_feature_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_features_feature_description",
+    "en": "The feature's title.",
+    "ar": "عنوان الميزة."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_features_feature_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_features_feature_label",
+    "en": "Feature",
+    "ar": "الميزة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_features_labels_plural",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_features_labels_plural",
+    "en": "Gherkin tours",
+    "ar": "جولات Gherkin"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_features_labels_plural_2",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_features_labels_plural_2",
+    "en": "Gherkin tests",
+    "ar": "اختبارات Gherkin"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_features_labels_singular",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_features_labels_singular",
+    "en": "Tour",
+    "ar": "جولة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_features_labels_singular_2",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_features_labels_singular_2",
+    "en": "Gherkin test",
+    "ar": "اختبار Gherkin"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_features_path_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_features_path_description",
+    "en": "Where it lives in the project.",
+    "ar": "مكانه في المشروع."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_features_path_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_features_path_label",
+    "en": "File",
+    "ar": "الملف"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_features_scenarios_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_features_scenarios_description",
+    "en": "How many scenarios it has.",
+    "ar": "عدد سيناريوهاتها."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_features_scenarios_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_features_scenarios_label",
+    "en": "Scenarios",
+    "ar": "السيناريوهات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_features_text_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_features_text_description",
+    "en": "The Gherkin itself.",
+    "ar": "نص Gherkin نفسه."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_features_text_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_features_text_label",
+    "en": "Text",
+    "ar": "النص"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_i18n_messages_ar_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_i18n_messages_ar_description",
+    "en": "The Arabic text.",
+    "ar": "النص العربي."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_i18n_messages_ar_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_i18n_messages_ar_label",
+    "en": "Arabic",
+    "ar": "العربية"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_i18n_messages_catalog_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_i18n_messages_catalog_description",
+    "en": "The folder the message lives in.",
+    "ar": "المجلد الذي توجد فيه الرسالة."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_i18n_messages_catalog_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_i18n_messages_catalog_label",
+    "en": "Catalog",
+    "ar": "الفهرس"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_i18n_messages_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_i18n_messages_description",
+    "en": "Every piece of interface text in your projects, in English and Arabic side by side.",
+    "ar": "كل نص في واجهات مشاريعك، بالإنجليزية والعربية جنبًا إلى جنب."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_i18n_messages_en_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_i18n_messages_en_description",
+    "en": "The English text.",
+    "ar": "النص الإنجليزي."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_i18n_messages_en_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_i18n_messages_en_label",
+    "en": "English",
+    "ar": "الإنجليزية"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_i18n_messages_key_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_i18n_messages_key_description",
+    "en": "The name the code uses.",
+    "ar": "الاسم الذي يستخدمه الكود."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_i18n_messages_key_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_i18n_messages_key_label",
+    "en": "Key",
+    "ar": "المفتاح"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_i18n_messages_labels_plural",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_i18n_messages_labels_plural",
+    "en": "Messages",
+    "ar": "الرسائل"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_i18n_messages_labels_singular",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_i18n_messages_labels_singular",
+    "en": "Message",
+    "ar": "رسالة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_project_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_project_description",
+    "en": "The project it came from.",
+    "ar": "المشروع الذي جاء منه."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_project_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_project_label",
+    "en": "Project",
+    "ar": "المشروع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-catalogs--collections_catalogs_projects",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/catalogs",
+    "key": "collections_catalogs_projects",
+    "en": "Projects",
+    "ar": "المشاريع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_b_field",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_b_field",
+    "en": "Field",
+    "ar": "حقل"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_b_fields",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_b_fields",
+    "en": "Fields",
+    "ar": "الحقول"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_b_other",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_b_other",
+    "en": "Other field",
+    "ar": "حقل آخر"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_b_others",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_b_others",
+    "en": "Other fields",
+    "ar": "حقول أخرى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_b_tab",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_b_tab",
+    "en": "Tab",
+    "ar": "تبويب"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_b_tabs",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_b_tabs",
+    "en": "Tabs",
+    "ar": "التبويبات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_build",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_build",
+    "en": "Build",
+    "ar": "البناء"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection",
+    "en": "Collection",
+    "ar": "مجموعة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_accessCreate",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_accessCreate",
+    "en": "Create",
+    "ar": "الإنشاء"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_accessCreate_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_accessCreate_d",
+    "en": "Registered code that decides who may do this, like #lib.collections.loggedIn.",
+    "ar": "كود مسجّل يقرر من يحق له ذلك، مثل #lib.collections.loggedIn."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_accessDelete",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_accessDelete",
+    "en": "Delete",
+    "ar": "الحذف"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_accessDelete_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_accessDelete_d",
+    "en": "Registered code that decides who may do this, like #lib.collections.loggedIn.",
+    "ar": "كود مسجّل يقرر من يحق له ذلك، مثل #lib.collections.loggedIn."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_accessRead",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_accessRead",
+    "en": "Read",
+    "ar": "القراءة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_accessRead_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_accessRead_d",
+    "en": "Registered code that decides who may do this, like #lib.collections.loggedIn.",
+    "ar": "كود مسجّل يقرر من يحق له ذلك، مثل #lib.collections.loggedIn."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_accessUpdate",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_accessUpdate",
+    "en": "Update",
+    "ar": "التعديل"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_accessUpdate_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_accessUpdate_d",
+    "en": "Registered code that decides who may do this, like #lib.collections.loggedIn.",
+    "ar": "كود مسجّل يقرر من يحق له ذلك، مثل #lib.collections.loggedIn."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_defaultColumns",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_defaultColumns",
+    "en": "List columns",
+    "ar": "أعمدة القائمة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_descriptionKey",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_descriptionKey",
+    "en": "Description key",
+    "ar": "مفتاح الوصف"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_descriptionKey_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_descriptionKey_d",
+    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
+    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_groupKey",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_groupKey",
+    "en": "Menu group key",
+    "ar": "مفتاح مجموعة القائمة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_groupKey_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_groupKey_d",
+    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
+    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_name",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_name",
+    "en": "Field",
+    "ar": "الحقل"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_pluralKey",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_pluralKey",
+    "en": "Many records key",
+    "ar": "مفتاح السجلات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_pluralKey_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_pluralKey_d",
+    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
+    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_rest",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_rest",
+    "en": "Other settings",
+    "ar": "إعدادات أخرى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_rest_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_rest_d",
+    "en": "Settings these fields don't cover, kept exactly as they are. Edit as JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا. عدّلها بصيغة JSON."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_singularKey",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_singularKey",
+    "en": "One record key",
+    "ar": "مفتاح السجل الواحد"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_singularKey_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_singularKey_d",
+    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
+    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_slug",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_slug",
+    "en": "Slug",
+    "ar": "المعرّف"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_slug_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_slug_d",
+    "en": "How the app and the API name it.",
+    "ar": "الاسم الذي يستخدمه التطبيق والواجهة."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_title",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_title",
+    "en": "Name",
+    "ar": "الاسم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_useAsTitle",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_useAsTitle",
+    "en": "Title field",
+    "ar": "حقل العنوان"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collection_f_useAsTitle_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collection_f_useAsTitle_d",
+    "en": "The field shown as each record's name.",
+    "ar": "الحقل الذي يظهر اسمًا لكل سجل."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collections",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collections",
+    "en": "Collections",
+    "ar": "المجموعات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_collections_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_collections_d",
+    "en": "The records a project keeps: each collection's fields, labels and who may read or change them.",
+    "ar": "السجلات التي يحفظها المشروع: حقول كل مجموعة وتسمياتها ومن يحق له قراءتها أو تغييرها."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_common_f_file",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_common_f_file",
+    "en": "File",
+    "ar": "الملف"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_common_f_file_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_common_f_file_d",
+    "en": "The JSON file in the project.",
+    "ar": "ملف JSON في المشروع."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_common_f_name",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_common_f_name",
+    "en": "Value",
+    "ar": "القيمة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_common_f_name_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_common_f_name_d",
+    "en": "The named value inside the file.",
+    "ar": "القيمة المسمّاة داخل الملف."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_endpoint",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_endpoint",
+    "en": "Endpoint",
+    "ar": "نقطة وصول"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_endpoint_f_handler",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_endpoint_f_handler",
+    "en": "Answered by",
+    "ar": "يجيب عنها"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_endpoint_f_handler_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_endpoint_f_handler_d",
+    "en": "Registered code, like #backend.endpoints.scan.scanProjects.",
+    "ar": "كود مسجّل، مثل #backend.endpoints.scan.scanProjects."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_endpoint_f_method",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_endpoint_f_method",
+    "en": "Method",
+    "ar": "الطريقة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_endpoint_f_path",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_endpoint_f_path",
+    "en": "Path",
+    "ar": "المسار"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_endpoint_f_rest",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_endpoint_f_rest",
+    "en": "Other settings",
+    "ar": "إعدادات أخرى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_endpoint_f_rest_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_endpoint_f_rest_d",
+    "en": "Settings these fields don't cover, kept exactly as they are. Edit as JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا. عدّلها بصيغة JSON."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_endpoints",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_endpoints",
+    "en": "Endpoints",
+    "ar": "نقاط الوصول"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_endpoints_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_endpoints_d",
+    "en": "Addresses the app calls beyond plain records, and the code that answers each.",
+    "ar": "عناوين يستدعيها التطبيق غير السجلات العادية، والكود الذي يجيب كلًا منها."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_descriptionKey",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_descriptionKey",
+    "en": "Help key",
+    "ar": "مفتاح المساعدة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_descriptionKey_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_descriptionKey_d",
+    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
+    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_hasMany",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_hasMany",
+    "en": "Many",
+    "ar": "متعدد"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_index",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_index",
+    "en": "Indexed",
+    "ar": "مفهرس"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_label",
+    "en": "Label",
+    "ar": "التسمية"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_labelKey",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_labelKey",
+    "en": "Label key",
+    "ar": "مفتاح التسمية"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_labelKey_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_labelKey_d",
+    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
+    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_name",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_name",
+    "en": "Name",
+    "ar": "الاسم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_name_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_name_d",
+    "en": "How the data stores it.",
+    "ar": "الاسم الذي تُخزّن به البيانات."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_options",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_options",
+    "en": "Choices",
+    "ar": "الخيارات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_path",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_path",
+    "en": "Where",
+    "ar": "الموضع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_path_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_path_d",
+    "en": "Its place in the form: 0, 2.fields.1, 3.tabs.0.fields.2.",
+    "ar": "مكانه في النموذج: 0، 2.fields.1، 3.tabs.0.fields.2."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_position",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_position",
+    "en": "Shown in",
+    "ar": "يظهر في"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_readOnly",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_readOnly",
+    "en": "Read-only",
+    "ar": "للقراءة فقط"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_relationTo",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_relationTo",
+    "en": "Points to",
+    "ar": "يشير إلى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_relationTo_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_relationTo_d",
+    "en": "The collection a relationship or upload points to.",
+    "ar": "المجموعة التي تشير إليها العلاقة أو الرفع."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_required",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_required",
+    "en": "Required",
+    "ar": "مطلوب"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_rest",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_rest",
+    "en": "Other settings",
+    "ar": "إعدادات أخرى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_rest_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_rest_d",
+    "en": "Settings these fields don't cover, kept exactly as they are. Edit as JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا. عدّلها بصيغة JSON."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_type",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_type",
+    "en": "Type",
+    "ar": "النوع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_unique",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_unique",
+    "en": "Unique",
+    "ar": "فريد"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_field_f_value",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_field_f_value",
+    "en": "Value",
+    "ar": "القيمة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global",
+    "en": "Setting",
+    "ar": "إعداد"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_accessRead",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_accessRead",
+    "en": "Read",
+    "ar": "القراءة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_accessRead_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_accessRead_d",
+    "en": "Registered code that decides who may do this, like #lib.collections.loggedIn.",
+    "ar": "كود مسجّل يقرر من يحق له ذلك، مثل #lib.collections.loggedIn."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_accessUpdate",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_accessUpdate",
+    "en": "Update",
+    "ar": "التعديل"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_accessUpdate_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_accessUpdate_d",
+    "en": "Registered code that decides who may do this, like #lib.collections.loggedIn.",
+    "ar": "كود مسجّل يقرر من يحق له ذلك، مثل #lib.collections.loggedIn."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_descriptionKey",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_descriptionKey",
+    "en": "Description key",
+    "ar": "مفتاح الوصف"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_descriptionKey_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_descriptionKey_d",
+    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
+    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_groupKey",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_groupKey",
+    "en": "Menu group key",
+    "ar": "مفتاح مجموعة القائمة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_groupKey_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_groupKey_d",
+    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
+    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_labelKey",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_labelKey",
+    "en": "Name key",
+    "ar": "مفتاح الاسم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_labelKey_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_labelKey_d",
+    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
+    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_rest",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_rest",
+    "en": "Other settings",
+    "ar": "إعدادات أخرى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_rest_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_rest_d",
+    "en": "Settings these fields don't cover, kept exactly as they are. Edit as JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا. عدّلها بصيغة JSON."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_slug",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_slug",
+    "en": "Slug",
+    "ar": "المعرّف"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_global_f_title",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_global_f_title",
+    "en": "Name",
+    "ar": "الاسم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_globals",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_globals",
+    "en": "Settings",
+    "ar": "الإعدادات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_globals_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_globals_d",
+    "en": "Single records a project keeps once, like a workspace or branding.",
+    "ar": "سجلات فريدة يحفظها المشروع مرة واحدة، مثل مساحة العمل أو العلامة."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_list_f_fields",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_list_f_fields",
+    "en": "Fields",
+    "ar": "الحقول"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_list_f_fields_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_list_f_fields_d",
+    "en": "Every field in order, nested ones too. 'Where' shows where each sits.",
+    "ar": "كل الحقول بالترتيب، حتى المتداخلة منها. يبيّن 'الموضع' مكان كل حقل."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine",
+    "en": "Business rule",
+    "ar": "قاعدة عمل"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_description",
+    "en": "Description",
+    "ar": "الوصف"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_descriptionKey",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_descriptionKey",
+    "en": "Description key",
+    "ar": "مفتاح الوصف"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_descriptionKey_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_descriptionKey_d",
+    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
+    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_event",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_event",
+    "en": "On",
+    "ar": "عند"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_events",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_events",
+    "en": "Events",
+    "ar": "الأحداث"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_events_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_events_d",
+    "en": "What can happen, with its label.",
+    "ar": "ما يمكن أن يحدث، مع تسميته."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_guard",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_guard",
+    "en": "Only when",
+    "ar": "فقط عندما"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_guards",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_guards",
+    "en": "Conditions",
+    "ar": "الشروط"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_guards_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_guards_d",
+    "en": "Checks a move can depend on.",
+    "ar": "فحوص قد يعتمد عليها الانتقال."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_initial",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_initial",
+    "en": "Starts in",
+    "ar": "يبدأ في"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_label",
+    "en": "Label",
+    "ar": "التسمية"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_labelKey",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_labelKey",
+    "en": "Label key",
+    "ar": "مفتاح التسمية"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_labelKey_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_labelKey_d",
+    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
+    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_machineId",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_machineId",
+    "en": "Machine",
+    "ar": "الآلة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_moves",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_moves",
+    "en": "Moves",
+    "ar": "الانتقالات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_name",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_name",
+    "en": "Event",
+    "ar": "الحدث"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_name_2",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_name_2",
+    "en": "Condition",
+    "ar": "الشرط"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_name_3",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_name_3",
+    "en": "State",
+    "ar": "الحالة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_rest",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_rest",
+    "en": "Other settings",
+    "ar": "إعدادات أخرى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_rest_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_rest_d",
+    "en": "Settings these fields don't cover, kept exactly as they are. Edit as JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا. عدّلها بصيغة JSON."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_states",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_states",
+    "en": "States",
+    "ar": "الحالات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machine_f_target",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machine_f_target",
+    "en": "Goes to",
+    "ar": "ينتقل إلى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machines",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machines",
+    "en": "Business rules",
+    "ar": "قواعد العمل"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_machines_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_machines_d",
+    "en": "State machines: the states a record moves through and the moves allowed between them.",
+    "ar": "آلات الحالة: الحالات التي يمر بها السجل والانتقالات المسموح بها بينها."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_o_sidebar",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_o_sidebar",
+    "en": "Sidebar",
+    "ar": "الشريط الجانبي"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_other_f_json",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_other_f_json",
+    "en": "JSON",
+    "ar": "JSON"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_other_f_json_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_other_f_json_d",
+    "en": "A field these editors don't model, kept as JSON.",
+    "ar": "حقل لا تمثّله هذه المحررات، يبقى بصيغة JSON."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_other_f_path",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_other_f_path",
+    "en": "Where",
+    "ar": "الموضع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_page",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_page",
+    "en": "Screen",
+    "ar": "شاشة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_page_f_json",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_page_f_json",
+    "en": "JSON",
+    "ar": "JSON"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_page_f_json_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_page_f_json_d",
+    "en": "Edit as JSON. Text is { \"$t\": key }, code is \"#name\", a value from another file is { \"$ref\" }.",
+    "ar": "عدّل بصيغة JSON. النص { \"$t\": key }، والكود \"#name\"، والقيمة من ملف آخر { \"$ref\" }."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_pages",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_pages",
+    "en": "Screens",
+    "ar": "الشاشات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_pages_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_pages_d",
+    "en": "Screens built from widgets.",
+    "ar": "شاشات مبنية من الأدوات."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_ship",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_ship",
+    "en": "Ship",
+    "ar": "الإصدار"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tab_f_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tab_f_label",
+    "en": "Label",
+    "ar": "التسمية"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tab_f_labelKey",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tab_f_labelKey",
+    "en": "Label key",
+    "ar": "مفتاح التسمية"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tab_f_labelKey_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tab_f_labelKey_d",
+    "en": "A key in messages/config. The text itself lives there, in English and Arabic.",
+    "ar": "مفتاح في messages/config. النص نفسه هناك بالإنجليزية والعربية."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tab_f_path",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tab_f_path",
+    "en": "Where",
+    "ar": "الموضع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tab_f_rest",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tab_f_rest",
+    "en": "Other settings",
+    "ar": "إعدادات أخرى"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tab_f_rest_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tab_f_rest_d",
+    "en": "Settings these fields don't cover, kept exactly as they are. Edit as JSON.",
+    "ar": "إعدادات لا تغطيها هذه الحقول، تبقى كما هي تمامًا. عدّلها بصيغة JSON."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_feature",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_feature",
+    "en": "Feature",
+    "ar": "الميزة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_gherkin",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_gherkin",
+    "en": "Gherkin",
+    "ar": "Gherkin"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_gherkin_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_gherkin_d",
+    "en": "The scenarios in Gherkin. Saving turns them back into the test machine.",
+    "ar": "السيناريوهات بلغة Gherkin. الحفظ يعيدها إلى آلة الاختبار."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_test_f_scenarios",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_test_f_scenarios",
+    "en": "Scenarios",
+    "ar": "السيناريوهات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tests_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tests_d",
+    "en": "Business tests: what the app must do, scenario by scenario.",
+    "ar": "اختبارات العمل: ما يجب أن يفعله التطبيق، سيناريو بسيناريو."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tests_p",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tests_p",
+    "en": "Tests",
+    "ar": "الاختبارات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tests_s",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tests_s",
+    "en": "Test",
+    "ar": "اختبار"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour-scripts_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour-scripts_d",
+    "en": "Guided tours shown to people using the app.",
+    "ar": "جولات إرشادية تُعرض لمستخدمي التطبيق."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour-scripts_p",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour-scripts_p",
+    "en": "Tours",
+    "ar": "الجولات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour-scripts_s",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour-scripts_s",
+    "en": "Tour",
+    "ar": "جولة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_feature",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_feature",
+    "en": "Feature",
+    "ar": "الميزة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_gherkin",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_gherkin",
+    "en": "Gherkin",
+    "ar": "Gherkin"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_gherkin_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_gherkin_d",
+    "en": "The scenarios in Gherkin. Saving turns them back into the test machine.",
+    "ar": "السيناريوهات بلغة Gherkin. الحفظ يعيدها إلى آلة الاختبار."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_tour_f_scenarios",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_tour_f_scenarios",
+    "en": "Scenarios",
+    "ar": "السيناريوهات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_value",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_value",
+    "en": "Value",
+    "ar": "قيمة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_value_f_json",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_value_f_json",
+    "en": "JSON",
+    "ar": "JSON"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_value_f_json_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_value_f_json_d",
+    "en": "Edit as JSON. Text is { \"$t\": key }, code is \"#name\", a value from another file is { \"$ref\" }.",
+    "ar": "عدّل بصيغة JSON. النص { \"$t\": key }، والكود \"#name\"، والقيمة من ملف آخر { \"$ref\" }."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_values",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_values",
+    "en": "Values",
+    "ar": "القيم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-editors--collections_editors_values_d",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/editors",
+    "key": "collections_editors_values_d",
+    "en": "Shared settings and lists the rest of the config refers to.",
+    "ar": "إعدادات وقوائم مشتركة يشير إليها باقي الإعداد."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_area_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_area_description",
+    "en": "Staged goes into the next commit. Changed and new files stay out until you stage them.",
+    "ar": "المُجهّز يدخل في الحفظ التالي. المعدّل والجديد يبقيان خارجه حتى تجهّزهما."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_area_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_area_label",
+    "en": "Where",
+    "ar": "الموضع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_area_staged",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_area_staged",
+    "en": "Staged",
+    "ar": "مُجهّز"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_area_unstaged",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_area_unstaged",
+    "en": "Changed",
+    "ar": "معدّل"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_area_untracked",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_area_untracked",
+    "en": "New",
+    "ar": "جديد"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_branch_name_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_branch_name_description",
+    "en": "Its name in git.",
+    "ar": "اسمه في Git."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_branch_name_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_branch_name_label",
+    "en": "Branch",
+    "ar": "الفرع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_branches_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_branches_description",
+    "en": "Local branches and the branches on origin. The current one is where commits go.",
+    "ar": "الفروع المحلية وفروع الأصل. الحالي هو الذي تذهب إليه الحفظات."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_branches_plural",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_branches_plural",
+    "en": "Branches",
+    "ar": "الفروع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_branches_singular",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_branches_singular",
+    "en": "Branch",
+    "ar": "فرع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_changes_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_changes_description",
+    "en": "Files that differ from the last commit, the way git sees them: staged for the next commit, changed but not staged, or new to git.",
+    "ar": "الملفات التي تختلف عن آخر حفظ كما يراها Git: مُجهّزة للحفظ التالي، أو معدّلة دون تجهيز، أو جديدة على Git."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_changes_plural",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_changes_plural",
+    "en": "Changes",
+    "ar": "التغييرات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_changes_singular",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_changes_singular",
+    "en": "Change",
+    "ar": "تغيير"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_current_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_current_description",
+    "en": "The branch the folder is on.",
+    "ar": "الفرع الذي عليه المجلد."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_current_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_current_label",
+    "en": "Current",
+    "ar": "الحالي"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_drop_heading",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_drop_heading",
+    "en": "Drop this stash?",
+    "ar": "حذف هذا المخبأ؟"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_drop_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_drop_label",
+    "en": "Drop",
+    "ar": "حذف"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_drop_text",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_drop_text",
+    "en": "Its changes are gone for good.",
+    "ar": "تضيع تغييراته نهائيًا."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_file_area_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_file_area_description",
+    "en": "The folder it belongs to.",
+    "ar": "المجلد الذي ينتمي إليه."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_file_area_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_file_area_label",
+    "en": "Part",
+    "ar": "الجزء"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_file_path_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_file_path_description",
+    "en": "The file, from the project folder.",
+    "ar": "الملف، بدءًا من مجلد المشروع."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_file_path_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_file_path_label",
+    "en": "Path",
+    "ar": "المسار"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_files_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_files_description",
+    "en": "The JSON that defines a project: config, business machines, tests, tours, messages and sign-off. Saving writes the file in the project folder; commit it from Changes.",
+    "ar": "ملفات JSON التي تعرّف المشروع: الإعدادات وآلات العمل والاختبارات والجولات والرسائل والاعتماد. الحفظ يكتب الملف في مجلد المشروع؛ احفظه في Git من التغييرات."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_files_plural",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_files_plural",
+    "en": "Config files",
+    "ar": "ملفات الإعداد"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_files_singular",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_files_singular",
+    "en": "Config file",
+    "ar": "ملف إعداد"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_index_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_index_description",
+    "en": "0 is the newest.",
+    "ar": "0 هو الأحدث."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_index_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_index_label",
+    "en": "Number",
+    "ar": "الرقم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_item_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_item_description",
+    "en": "The move, machine or scenario.",
+    "ar": "الانتقال أو الآلة أو السيناريو."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_item_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_item_label",
+    "en": "Item",
+    "ar": "البند"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_kind_changed_since_sign_off",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_kind_changed_since_sign_off",
+    "en": "Changed since sign-off",
+    "ar": "تغيّر بعد الاعتماد"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_kind_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_kind_description",
+    "en": "Why it blocks the release.",
+    "ar": "سبب منعه للإصدار."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_kind_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_kind_label",
+    "en": "Blocker",
+    "ar": "العائق"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_kind_not_signed_off",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_kind_not_signed_off",
+    "en": "Not signed off",
+    "ar": "غير معتمد"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_kind_untested_move",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_kind_untested_move",
+    "en": "Untested move",
+    "ar": "انتقال غير مختبَر"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_message_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_message_description",
+    "en": "What was put aside.",
+    "ar": "ما وُضع جانبًا."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_message_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_message_label",
+    "en": "Note",
+    "ar": "الملاحظة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_path_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_path_description",
+    "en": "The file, from the project folder.",
+    "ar": "الملف، بدءًا من مجلد المشروع."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_path_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_path_label",
+    "en": "Path",
+    "ar": "المسار"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_readiness_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_readiness_description",
+    "en": "What stops a release: a business move no test makes, or a machine or scenario nobody signed off at its current version.",
+    "ar": "ما يمنع الإصدار: انتقال لا يقوم به أي اختبار، أو آلة أو سيناريو لم يعتمده أحد بنسخته الحالية."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_readiness_plural",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_readiness_plural",
+    "en": "Release blockers",
+    "ar": "عوائق الإصدار"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_readiness_singular",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_readiness_singular",
+    "en": "Release blocker",
+    "ar": "عائق إصدار"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_remote_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_remote_description",
+    "en": "A branch on GitHub rather than on this computer.",
+    "ar": "فرع على GitHub لا على هذا الجهاز."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_remote_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_remote_label",
+    "en": "On origin",
+    "ar": "على الأصل"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_sign_one",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_sign_one",
+    "en": "Sign off",
+    "ar": "اعتماد"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_stage",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_stage",
+    "en": "Stage",
+    "ar": "تجهيز"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_stash_apply",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_stash_apply",
+    "en": "Bring back",
+    "ar": "استرجاع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_stash_drop",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_stash_drop",
+    "en": "Drop",
+    "ar": "حذف"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_stashes_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_stashes_description",
+    "en": "Changes put aside without committing them.",
+    "ar": "تغييرات وُضعت جانبًا دون حفظها."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_stashes_plural",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_stashes_plural",
+    "en": "Stashes",
+    "ar": "المخابئ"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_stashes_singular",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_stashes_singular",
+    "en": "Stash",
+    "ar": "مخبأ"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_status_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_status_description",
+    "en": "M changed, A added, D deleted, R renamed, ? new.",
+    "ar": "M معدّل، A مضاف، D محذوف، R معاد تسميته، ? جديد."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_status_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_status_label",
+    "en": "Git status",
+    "ar": "حالة Git"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_switch",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_switch",
+    "en": "Switch to it",
+    "ar": "الانتقال إليه"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_text_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_text_description",
+    "en": "Edit and save. OmniSaaS refuses text that isn't valid JSON.",
+    "ar": "عدّل واحفظ. يرفض OmniSaaS النص غير الصالح."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_text_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_text_label",
+    "en": "JSON",
+    "ar": "JSON"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_unstage",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_unstage",
+    "en": "Unstage",
+    "ar": "إلغاء التجهيز"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_upstream_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_upstream_description",
+    "en": "The origin branch it pushes to and pulls from.",
+    "ar": "فرع الأصل الذي يدفع إليه ويسحب منه."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-git--collections_git_upstream_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/git",
+    "key": "collections_git_upstream_label",
+    "en": "Tracks",
+    "ar": "يتتبّع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_ahead_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_ahead_description",
+    "en": "Commits here that origin doesn't have.",
+    "ar": "حفظات هنا ليست في الأصل."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_ahead_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_ahead_label",
+    "en": "To push",
+    "ar": "للدفع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_behind_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_behind_description",
+    "en": "Commits on origin that aren't here.",
+    "ar": "حفظات في الأصل ليست هنا."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_behind_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_behind_label",
+    "en": "To pull",
+    "ar": "للسحب"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_branch_prompt",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_branch_prompt",
+    "en": "Start a branch here",
+    "ar": "ابدأ فرعًا هنا"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_checks",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_checks",
+    "en": "Run checks",
+    "ar": "تشغيل الفحوصات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_checks_at_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_checks_at_description",
+    "en": "When the checks last ran.",
+    "ar": "متى شُغّلت الفحوصات آخر مرة."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_checks_at_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_checks_at_label",
+    "en": "Checked",
+    "ar": "وقت الفحص"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_checks_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_checks_description",
+    "en": "The last run of the project's checks. A commit runs them first.",
+    "ar": "آخر تشغيل لفحوصات المشروع. يشغّلها الحفظ أولًا."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_checks_failed",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_checks_failed",
+    "en": "Failed",
+    "ar": "فشلت"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_checks_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_checks_label",
+    "en": "Checks",
+    "ar": "الفحوصات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_checks_output_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_checks_output_description",
+    "en": "The end of what the checks printed.",
+    "ar": "آخر ما طبعته الفحوصات."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_checks_output_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_checks_output_label",
+    "en": "Checks output",
+    "ar": "نتيجة الفحوصات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_checks_passed",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_checks_passed",
+    "en": "Passed",
+    "ar": "نجحت"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_commit",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_commit",
+    "en": "Commit",
+    "ar": "حفظ"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_commit_prompt",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_commit_prompt",
+    "en": "Commit the staged files after the checks pass",
+    "ar": "احفظ الملفات المُجهّزة بعد نجاح الفحوصات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_fetch",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_fetch",
+    "en": "Fetch",
+    "ar": "جلب"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_field_branch",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_field_branch",
+    "en": "Branch name",
+    "ar": "اسم الفرع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_field_message",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_field_message",
+    "en": "Note",
+    "ar": "ملاحظة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_field_version",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_field_version",
+    "en": "Version, like 1.4.0",
+    "ar": "الإصدار، مثل 1.4.0"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_gate",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_gate",
+    "en": "Check release",
+    "ar": "فحص الإصدار"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_gate_blocked",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_gate_blocked",
+    "en": "Blocked",
+    "ar": "متوقف"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_gate_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_gate_description",
+    "en": "Ready when every business move is tested and every machine and scenario is signed off.",
+    "ar": "جاهز حين يكون كل انتقال مختبَرًا وكل آلة وسيناريو معتمدًا."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_gate_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_gate_label",
+    "en": "Release",
+    "ar": "الإصدار"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_gate_ready",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_gate_ready",
+    "en": "Ready",
+    "ar": "جاهز"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_head_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_head_description",
+    "en": "The commit the folder is on.",
+    "ar": "الحفظ الذي عليه المجلد."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_head_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_head_label",
+    "en": "Last commit",
+    "ar": "آخر حفظ"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_new_branch",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_new_branch",
+    "en": "New branch",
+    "ar": "فرع جديد"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_pull",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_pull",
+    "en": "Pull",
+    "ar": "سحب"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_push",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_push",
+    "en": "Push",
+    "ar": "دفع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_refresh",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_refresh",
+    "en": "Refresh from disk",
+    "ar": "تحديث من القرص"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_release",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_release",
+    "en": "Release",
+    "ar": "إصدار"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_release_prompt",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_release_prompt",
+    "en": "Tag and push a release",
+    "ar": "ضع وسم إصدار وادفعه"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_released_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_released_description",
+    "en": "The last tag OmniSaaS released.",
+    "ar": "آخر وسم أصدره OmniSaaS."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_released_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_released_label",
+    "en": "Last release",
+    "ar": "آخر إصدار"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_sign_all",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_sign_all",
+    "en": "Sign off all",
+    "ar": "اعتماد الكل"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_sign_heading",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_sign_heading",
+    "en": "Sign off every machine and scenario?",
+    "ar": "اعتماد كل الآلات والسيناريوهات؟"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_sign_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_sign_label",
+    "en": "Sign off",
+    "ar": "اعتماد"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_sign_text",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_sign_text",
+    "en": "You confirm their current versions under your name.",
+    "ar": "تؤكد نسخها الحالية باسمك."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_staged_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_staged_description",
+    "en": "Files in the next commit.",
+    "ar": "ملفات في الحفظ التالي."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_staged_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_staged_label",
+    "en": "Staged",
+    "ar": "مُجهّز"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_stash",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_stash",
+    "en": "Stash changes",
+    "ar": "تخبئة التغييرات"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_stash_prompt",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_stash_prompt",
+    "en": "Put every change aside",
+    "ar": "ضع كل التغييرات جانبًا"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_stashes_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_stashes_description",
+    "en": "Changes put aside.",
+    "ar": "تغييرات موضوعة جانبًا."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_stashes_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_stashes_label",
+    "en": "Stashes",
+    "ar": "المخابئ"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_unstaged_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_unstaged_description",
+    "en": "Changed files not staged yet.",
+    "ar": "ملفات معدّلة لم تُجهّز بعد."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_unstaged_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_unstaged_label",
+    "en": "Changed",
+    "ar": "معدّل"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_untracked_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_untracked_description",
+    "en": "Files git doesn't track yet.",
+    "ar": "ملفات لا يتتبّعها Git بعد."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_untracked_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_untracked_label",
+    "en": "New",
+    "ar": "جديد"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_upstream_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_upstream_description",
+    "en": "The origin branch this checkout pushes to.",
+    "ar": "فرع الأصل الذي يدفع إليه هذا المجلد."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_git_upstream_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_git_upstream_label",
+    "en": "Tracks",
+    "ar": "يتتبّع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects",
+    "en": "Projects",
+    "ar": "المشاريع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_1_branch_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_1_branch_description",
+    "en": "Where replaced files are saved.",
+    "ar": "المكان الذي تُحفظ فيه الملفات المستبدلة."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_1_branch_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_1_branch_label",
+    "en": "Branch",
+    "ar": "الفرع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_1_branch_placeholder",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_1_branch_placeholder",
+    "en": "e.g. main",
+    "ar": "مثال: main"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_1_repo_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_1_repo_description",
+    "en": "The owner and name from the repository's GitHub address.",
+    "ar": "المالك والاسم من عنوان المستودع على GitHub."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_1_repo_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_1_repo_label",
+    "en": "GitHub repository",
+    "ar": "مستودع GitHub"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_1_repo_placeholder",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_1_repo_placeholder",
+    "en": "e.g. MahmoodKhalil57/goldensea",
+    "ar": "مثال: MahmoodKhalil57/goldensea"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_description",
+    "en": "Each website you own, connected through its GitHub repository.",
+    "ar": "كل موقع تملكه، مربوط عبر مستودعه على GitHub."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_folder_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_folder_description",
+    "en": "Where the project was found when the projects folder was scanned.",
+    "ar": "مكان المشروع عند فحص مجلد المشاريع."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_folder_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_folder_label",
+    "en": "Folder on this computer",
+    "ar": "المجلد على هذا الكمبيوتر"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_labels_singular",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_labels_singular",
+    "en": "Project",
+    "ar": "مشروع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_last_changed_at_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_last_changed_at_description",
+    "en": "When a file was last replaced.",
+    "ar": "آخر مرة استُبدل فيها ملف."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_last_changed_at_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_last_changed_at_label",
+    "en": "Last changed",
+    "ar": "آخر تغيير"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_name_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_name_description",
+    "en": "What you call this website.",
+    "ar": "الاسم الذي تطلقه على هذا الموقع."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_name_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_name_label",
+    "en": "Name",
+    "ar": "الاسم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_name_placeholder",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_name_placeholder",
+    "en": "e.g. Golden Sea",
+    "ar": "مثال: Golden Sea"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_site_url_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_site_url_description",
+    "en": "The address people visit.",
+    "ar": "العنوان الذي يزوره الناس."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_site_url_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_site_url_label",
+    "en": "Live site",
+    "ar": "الموقع المباشر"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_projects_site_url_placeholder",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_projects_site_url_placeholder",
+    "en": "e.g. https://mahmoodkhalil57.github.io/goldensea/",
+    "ar": "مثال: https://mahmoodkhalil57.github.io/goldensea/"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_site_files_changed_at_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_site_files_changed_at_description",
+    "en": "When a new version last went live.",
+    "ar": "آخر مرة نُشرت فيها نسخة جديدة."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_site_files_changed_at_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_site_files_changed_at_label",
+    "en": "Last replaced",
+    "ar": "آخر استبدال"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_site_files_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_site_files_description",
+    "en": "The photos, icons and pages in each project's public folder, as they are live now.",
+    "ar": "الصور والأيقونات والصفحات في المجلد العام لكل مشروع، كما هي الآن على الموقع."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_site_files_labels_plural",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_site_files_labels_plural",
+    "en": "Site files",
+    "ar": "ملفات الموقع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_site_files_labels_singular",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_site_files_labels_singular",
+    "en": "Site file",
+    "ar": "ملف الموقع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_site_files_live_url_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_site_files_live_url_description",
+    "en": "Where visitors see this file.",
+    "ar": "المكان الذي يرى فيه الزوار هذا الملف."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_site_files_live_url_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_site_files_live_url_label",
+    "en": "Live address",
+    "ar": "العنوان المباشر"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_site_files_path_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_site_files_path_description",
+    "en": "Where the file sits in the project.",
+    "ar": "مكان الملف في المشروع."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_site_files_path_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_site_files_path_label",
+    "en": "Path",
+    "ar": "المسار"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_site_files_project_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_site_files_project_description",
+    "en": "The website it belongs to.",
+    "ar": "الموقع الذي ينتمي إليه."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-projects--collections_projects_site_files_project_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/projects",
+    "key": "collections_projects_site_files_project_label",
+    "en": "Project",
+    "ar": "المشروع"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-users--collections_users_users_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/users",
+    "key": "collections_users_users_description",
+    "en": "The one local person using this desktop app. OmniSaaS signs them in by itself.",
+    "ar": "الشخص المحلي الوحيد الذي يستخدم تطبيق سطح المكتب هذا. يسجّل OmniSaaS دخوله تلقائيًا."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-users--collections_users_users_labels_plural",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/users",
+    "key": "collections_users_users_labels_plural",
+    "en": "Users",
+    "ar": "المستخدمون"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-users--collections_users_users_labels_singular",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/users",
+    "key": "collections_users_users_labels_singular",
+    "en": "User",
+    "ar": "مستخدم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-users--collections_users_users_language_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/users",
+    "key": "collections_users_users_language_description",
+    "en": "Dashboard language.",
+    "ar": "لغة لوحة التحكم."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-users--collections_users_users_language_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/users",
+    "key": "collections_users_users_language_label",
+    "en": "Language",
+    "ar": "اللغة"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-users--collections_users_users_language_options_ar_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/users",
+    "key": "collections_users_users_language_options_ar_label",
+    "en": "العربية (Arabic)",
+    "ar": "العربية"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-users--collections_users_users_language_options_en_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/users",
+    "key": "collections_users_users_language_options_en_label",
+    "en": "English",
+    "ar": "الإنجليزية"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-users--collections_users_users_language_placeholder",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/users",
+    "key": "collections_users_users_language_placeholder",
+    "en": "English",
+    "ar": "الإنجليزية"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-users--collections_users_users_name_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/users",
+    "key": "collections_users_users_name_description",
+    "en": "How you appear in the dashboard.",
+    "ar": "كيف تظهر في لوحة التحكم."
+  },
+  {
+    "id": "omnisaas--messages-config-collections-users--collections_users_users_name_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/users",
+    "key": "collections_users_users_name_label",
+    "en": "Name",
+    "ar": "الاسم"
+  },
+  {
+    "id": "omnisaas--messages-config-collections-users--collections_users_users_name_placeholder",
+    "project": "omnisaas",
+    "catalog": "messages/config/collections/users",
+    "key": "collections_users_users_name_placeholder",
+    "en": "e.g. Layla Haddad",
+    "ar": "مثال: ليلى حداد"
+  },
+  {
+    "id": "omnisaas--messages-config-config--config_custom_nav_groups_0_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/config",
+    "key": "config_custom_nav_groups_0_label",
+    "en": "Projects",
+    "ar": "المشاريع"
+  },
+  {
+    "id": "omnisaas--messages-config-config--config_custom_nav_groups_0_section",
+    "project": "omnisaas",
+    "catalog": "messages/config/config",
+    "key": "config_custom_nav_groups_0_section",
+    "en": "Sites",
+    "ar": "المواقع"
+  },
+  {
+    "id": "omnisaas--messages-config-config--config_custom_nav_groups_1_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/config",
+    "key": "config_custom_nav_groups_1_label",
+    "en": "Team",
+    "ar": "الفريق"
+  },
+  {
+    "id": "omnisaas--messages-config-config--config_custom_nav_groups_2_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/config",
+    "key": "config_custom_nav_groups_2_label",
+    "en": "Configuration",
+    "ar": "الإعدادات"
+  },
+  {
+    "id": "omnisaas--messages-config-config--config_setup",
+    "project": "omnisaas",
+    "catalog": "messages/config/config",
+    "key": "config_setup",
+    "en": "Setup",
+    "ar": "التهيئة"
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_editors_invalid",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_editors_invalid",
+    "en": "That doesn't save: {problem}",
+    "ar": "لا يمكن الحفظ: {problem}"
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_bad_json",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_bad_json",
+    "en": "That isn't valid JSON: {problem}",
+    "ar": "هذا ليس JSON صالحًا: {problem}"
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_bad_path",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_bad_path",
+    "en": "OmniSaaS only edits JSON in a project's config, machines, tests, tours, messages and sign-off.",
+    "ar": "لا يعدّل OmniSaaS إلا ملفات JSON في إعدادات المشروع وآلاته واختباراته وجولاته ورسائله واعتماده."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_bad_version",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_bad_version",
+    "en": "Give the version as three numbers, like 1.4.0.",
+    "ar": "اكتب الإصدار بثلاثة أرقام، مثل 1.4.0."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_checks_failed",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_checks_failed",
+    "en": "The checks failed, so nothing was committed.",
+    "ar": "فشلت الفحوصات، فلم يُحفظ شيء."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_checks_failed_only",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_checks_failed_only",
+    "en": "The checks failed.",
+    "ar": "فشلت الفحوصات."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_checks_passed",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_checks_passed",
+    "en": "The checks passed.",
+    "ar": "نجحت الفحوصات."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_committed",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_committed",
+    "en": "Committed {count} files on {branch} after the checks passed.",
+    "ar": "حُفظ {count} من الملفات على {branch} بعد نجاح الفحوصات."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_gate_blocked",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_gate_blocked",
+    "en": "Release blocked by {count} items.",
+    "ar": "الإصدار متوقف بسبب {count} من البنود."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_gate_ready",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_gate_ready",
+    "en": "Ready to release: every move is tested and everything is signed off.",
+    "ar": "جاهز للإصدار: كل انتقال مختبَر وكل شيء معتمد."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_no_folder",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_no_folder",
+    "en": "{name} has no folder on this computer yet. Scan your projects folder first.",
+    "ar": "لا يوجد للمشروع {name} مجلد على هذا الجهاز بعد. افحص مجلد مشاريعك أولًا."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_no_host",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_no_host",
+    "en": "Git works in the desktop app.",
+    "ar": "يعمل Git في تطبيق سطح المكتب."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_no_project",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_no_project",
+    "en": "There is no project {id}.",
+    "ar": "لا يوجد مشروع {id}."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_nothing_staged",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_nothing_staged",
+    "en": "Stage the files to commit first.",
+    "ar": "جهّز الملفات المراد حفظها أولًا."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_refreshed",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_refreshed",
+    "en": "{name} is on {branch}: {staged} staged, {unstaged} changed, {untracked} new, {ahead} to push, {behind} to pull.",
+    "ar": "{name} على الفرع {branch}: {staged} مُجهّز، {unstaged} معدّل، {untracked} جديد، {ahead} للدفع، {behind} للسحب."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_release_dirty",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_release_dirty",
+    "en": "Commit or stash every change before releasing.",
+    "ar": "احفظ كل تغيير أو خبّئه قبل الإصدار."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_release_unsynced",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_release_unsynced",
+    "en": "Push and pull until the branch matches origin before releasing.",
+    "ar": "ادفع واسحب حتى يطابق الفرع الأصل قبل الإصدار."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_released",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_released",
+    "en": "Released {name} as v{version}.",
+    "ar": "صدر {name} بالإصدار v{version}."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_signed",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_signed",
+    "en": "Signed off {count} items as {by}.",
+    "ar": "اعتُمد {count} من البنود باسم {by}."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_signed_out",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_signed_out",
+    "en": "Sign in to manage projects.",
+    "ar": "سجّل الدخول لإدارة المشاريع."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-git--endpoints_git_unknown_action",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/git",
+    "key": "endpoints_git_unknown_action",
+    "en": "There is no git action {action}.",
+    "ar": "لا يوجد إجراء Git باسم {action}."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-scan--endpoints_scan_scan_projects_handler",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/scan",
+    "key": "endpoints_scan_scan_projects_handler",
+    "en": "Sign in to do this.",
+    "ar": "سجّل الدخول للقيام بهذا."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-scan--endpoints_scan_scan_projects_handler_2",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/scan",
+    "key": "endpoints_scan_scan_projects_handler_2",
+    "en": "Set your projects folder first.",
+    "ar": "حدّد مجلد مشاريعك أولًا."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-scan--endpoints_scan_scan_projects_handler_3",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/scan",
+    "key": "endpoints_scan_scan_projects_handler_3",
+    "en": "Scanning a folder works in the desktop app.",
+    "ar": "فحص المجلد يعمل في تطبيق سطح المكتب."
+  },
+  {
+    "id": "omnisaas--messages-config-endpoints-scan--endpoints_scan_scan_projects_handler_summary",
+    "project": "omnisaas",
+    "catalog": "messages/config/endpoints/scan",
+    "key": "endpoints_scan_scan_projects_handler_summary",
+    "en": "Scanned {folder}: {added} new, {updated} updated, {filesAdded} files added, {filesRemoved} removed. Read {messages} messages, {tests} Gherkin tests and {tours} tours.",
+    "ar": "فُحص {folder}: {added} جديد، {updated} محدَّث، أُضيف {filesAdded} ملف، وأُزيل {filesRemoved}. قُرئت {messages} رسالة و{tests} اختبار Gherkin و{tours} جولة."
+  },
+  {
+    "id": "omnisaas--messages-config-globals-workspace--globals_workspace_workspace_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/globals/workspace",
+    "key": "globals_workspace_workspace_description",
+    "en": "Where your projects live on this computer.",
+    "ar": "مكان مشاريعك على هذا الكمبيوتر."
+  },
+  {
+    "id": "omnisaas--messages-config-globals-workspace--globals_workspace_workspace_group",
+    "project": "omnisaas",
+    "catalog": "messages/config/globals/workspace",
+    "key": "globals_workspace_workspace_group",
+    "en": "Configuration",
+    "ar": "الإعدادات"
+  },
+  {
+    "id": "omnisaas--messages-config-globals-workspace--globals_workspace_workspace_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/globals/workspace",
+    "key": "globals_workspace_workspace_label",
+    "en": "Workspace",
+    "ar": "مساحة العمل"
+  },
+  {
+    "id": "omnisaas--messages-config-globals-workspace--globals_workspace_workspace_last_scanned_at_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/globals/workspace",
+    "key": "globals_workspace_workspace_last_scanned_at_description",
+    "en": "When the folder was last scanned.",
+    "ar": "آخر مرة فُحص فيها المجلد."
+  },
+  {
+    "id": "omnisaas--messages-config-globals-workspace--globals_workspace_workspace_last_scanned_at_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/globals/workspace",
+    "key": "globals_workspace_workspace_last_scanned_at_label",
+    "en": "Last scanned",
+    "ar": "آخر فحص"
+  },
+  {
+    "id": "omnisaas--messages-config-globals-workspace--globals_workspace_workspace_projects_folder_description",
+    "project": "omnisaas",
+    "catalog": "messages/config/globals/workspace",
+    "key": "globals_workspace_workspace_projects_folder_description",
+    "en": "The folder that holds your projects, one subfolder each. Scan it from the home page to bring them in.",
+    "ar": "المجلد الذي يضم مشاريعك، مجلد فرعي لكل مشروع. افحصه من الصفحة الرئيسية لإضافتها."
+  },
+  {
+    "id": "omnisaas--messages-config-globals-workspace--globals_workspace_workspace_projects_folder_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/globals/workspace",
+    "key": "globals_workspace_workspace_projects_folder_label",
+    "en": "Projects folder",
+    "ar": "مجلد المشاريع"
+  },
+  {
+    "id": "omnisaas--messages-config-globals-workspace--globals_workspace_workspace_projects_folder_placeholder",
+    "project": "omnisaas",
+    "catalog": "messages/config/globals/workspace",
+    "key": "globals_workspace_workspace_projects_folder_placeholder",
+    "en": "e.g. C:\\Users\\you\\projects",
+    "ar": "مثال: C:\\Users\\you\\projects"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-home--pages_home_cloudflare",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/home",
+    "key": "pages_home_cloudflare",
+    "en": "Cloudflare",
+    "ar": "Cloudflare"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-home--pages_home_github",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/home",
+    "key": "pages_home_github",
+    "en": "GitHub",
+    "ar": "GitHub"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-home--pages_home_home_page_widgets_0_subhead",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/home",
+    "key": "pages_home_home_page_widgets_0_subhead",
+    "en": "Uses your GitHub CLI (gh) sign-in to read and replace files in your site repositories.",
+    "ar": "يستخدم تسجيل دخولك في GitHub CLI (gh) لقراءة الملفات واستبدالها في مستودعات مواقعك."
+  },
+  {
+    "id": "omnisaas--messages-config-pages-home--pages_home_home_page_widgets_0_title",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/home",
+    "key": "pages_home_home_page_widgets_0_title",
+    "en": "GitHub",
+    "ar": "GitHub"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-home--pages_home_home_page_widgets_1_subhead",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/home",
+    "key": "pages_home_home_page_widgets_1_subhead",
+    "en": "Uses your Wrangler sign-in to work with your Cloudflare account.",
+    "ar": "يستخدم تسجيل دخولك في Wrangler للعمل مع حسابك على Cloudflare."
+  },
+  {
+    "id": "omnisaas--messages-config-pages-home--pages_home_home_page_widgets_1_title",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/home",
+    "key": "pages_home_home_page_widgets_1_title",
+    "en": "Cloudflare",
+    "ar": "Cloudflare"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-home--pages_home_home_page_widgets_2_subhead",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/home",
+    "key": "pages_home_home_page_widgets_2_subhead",
+    "en": "Each website you own.",
+    "ar": "كل موقع تملكه."
+  },
+  {
+    "id": "omnisaas--messages-config-pages-home--pages_home_home_page_widgets_2_title",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/home",
+    "key": "pages_home_home_page_widgets_2_title",
+    "en": "Projects",
+    "ar": "المشاريع"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_branches",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_branches",
+    "en": "Branches",
+    "ar": "الفروع"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_changes",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_changes",
+    "en": "Changes",
+    "ar": "التغييرات"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_data_collections",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_data_collections",
+    "en": "Collections",
+    "ar": "المجموعات"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_data_globals",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_data_globals",
+    "en": "Settings",
+    "ar": "الإعدادات"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_endpoints",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_endpoints",
+    "en": "Endpoints",
+    "ar": "نقاط الوصول"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_i18n_messages",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_i18n_messages",
+    "en": "Messages",
+    "ar": "الرسائل"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_machines",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_machines",
+    "en": "Business rules",
+    "ar": "قواعد العمل"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_pages",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_pages",
+    "en": "Screens",
+    "ar": "الشاشات"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_readiness",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_readiness",
+    "en": "Release blockers",
+    "ar": "عوائق الإصدار"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_stashes",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_stashes",
+    "en": "Stashes",
+    "ar": "المخابئ"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_tab_data",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_tab_data",
+    "en": "Data",
+    "ar": "البيانات"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_tab_rules",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_tab_rules",
+    "en": "Rules",
+    "ar": "القواعد"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_tab_screens",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_tab_screens",
+    "en": "Screens",
+    "ar": "الشاشات"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_tab_ship",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_tab_ship",
+    "en": "Ship",
+    "ar": "الإصدار"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_tab_tests",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_tab_tests",
+    "en": "Tests",
+    "ar": "الاختبارات"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_tab_text",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_tab_text",
+    "en": "Text",
+    "ar": "النصوص"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_tab_tours",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_tab_tours",
+    "en": "Tours",
+    "ar": "الجولات"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_tests",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_tests",
+    "en": "Tests",
+    "ar": "الاختبارات"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_tours",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_tours",
+    "en": "Tours",
+    "ar": "الجولات"
+  },
+  {
+    "id": "omnisaas--messages-config-pages-project--pages_project_values",
+    "project": "omnisaas",
+    "catalog": "messages/config/pages/project",
+    "key": "pages_project_values",
+    "en": "Values",
+    "ar": "القيم"
+  },
+  {
+    "id": "omnisaas--messages-config-search--search_synonyms_1",
+    "project": "omnisaas",
+    "catalog": "messages/config/search",
+    "key": "search_synonyms_1",
+    "en": "project, website, site, repository, repo",
+    "ar": ""
+  },
+  {
+    "id": "omnisaas--messages-config-search--search_synonyms_2",
+    "project": "omnisaas",
+    "catalog": "messages/config/search",
+    "key": "search_synonyms_2",
+    "en": "replacement, change, new version, history",
+    "ar": ""
+  },
+  {
+    "id": "omnisaas--messages-config-search--search_synonyms_3",
+    "project": "omnisaas",
+    "catalog": "messages/config/search",
+    "key": "search_synonyms_3",
+    "en": "file, photo, image, picture, icon",
+    "ar": ""
+  },
+  {
+    "id": "omnisaas--messages-config-search--search_synonyms_4",
+    "project": "omnisaas",
+    "catalog": "messages/config/search",
+    "key": "search_synonyms_4",
+    "en": "project",
+    "ar": "مشروع، موقع، مستودع"
+  },
+  {
+    "id": "omnisaas--messages-config-search--search_synonyms_5",
+    "project": "omnisaas",
+    "catalog": "messages/config/search",
+    "key": "search_synonyms_5",
+    "en": "replacement",
+    "ar": "استبدال، تغيير، نسخة جديدة، سجل"
+  },
+  {
+    "id": "omnisaas--messages-config-search--search_synonyms_6",
+    "project": "omnisaas",
+    "catalog": "messages/config/search",
+    "key": "search_synonyms_6",
+    "en": "file",
+    "ar": "ملف، صورة، أيقونة"
+  },
+  {
+    "id": "omnisaas--messages-config-shell--shell_kinds_alert_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/shell",
+    "key": "shell_kinds_alert_label",
+    "en": "Alert",
+    "ar": "تنبيه"
+  },
+  {
+    "id": "omnisaas--messages-config-shell--shell_kinds_update_label",
+    "project": "omnisaas",
+    "catalog": "messages/config/shell",
+    "key": "shell_kinds_update_label",
+    "en": "Update",
+    "ar": "تحديث"
+  },
+  {
+    "id": "omnisaas--messages-config-validators-projects--validators_projects_repo",
+    "project": "omnisaas",
+    "catalog": "messages/config/validators/projects",
+    "key": "validators_projects_repo",
+    "en": "Write the repository as owner/name, for example MahmoodKhalil57/goldensea.",
+    "ar": "اكتب المستودع بالشكل owner/name، مثل MahmoodKhalil57/goldensea."
+  },
+  {
+    "id": "omnisaas--messages-config-validators-projects--validators_projects_site_url",
+    "project": "omnisaas",
+    "catalog": "messages/config/validators/projects",
+    "key": "validators_projects_site_url",
+    "en": "Write the full site address, starting with https:// and ending with /.",
+    "ar": "اكتب عنوان الموقع كاملًا، يبدأ بـ https:// وينتهي بـ /."
+  },
+  {
     "id": "omnisaas--messages-tours--tour_projects_1_body",
     "project": "omnisaas",
     "catalog": "messages/tours",

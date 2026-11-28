@@ -1,3 +1,4 @@
+import { fromGherkin } from "test-runner/gherkin";
 import { Given, Then, When, type BusinessWorld } from "test-runner/steps";
 import { expect } from "vite-plus/test";
 import type { LocalProject } from "../../validators/scan.ts";
@@ -55,6 +56,15 @@ Given("{string} holds {string} with no GitHub remote", (world: BusinessWorld, fo
   hold(world, folder, { folder: `${folder}\\${name}`, name, remote: null, branch: null, files: [], texts: [] }),
 );
 
+Given(
+  "the folder {string} has the test {string} written as:",
+  (world: BusinessWorld, name: string, path: string, gherkin: string) => {
+    const project = localProject(world, name);
+    const machine = fromGherkin(String(gherkin), path.replace(/^(test|tour)-sm\//, "").replace(/\.json$/, ""));
+    project.texts = [...(project.texts ?? []), { path, text: JSON.stringify(machine) }];
+  },
+);
+
 Given("the folder {string} has {string} reading:", (world: BusinessWorld, name: string, path: string, text: string) => {
   const project = localProject(world, name);
   project.texts = [...(project.texts ?? []), { path, text: String(text) }];
@@ -90,7 +100,7 @@ Then(
   "{string} has the {word} {string} with {int} scenario(s)",
   async (world: BusinessWorld, projectName: string, kind: string, feature: string, scenarios: number) => {
     const project = await projectNamed(world, projectName);
-    const collection = kind === "tour" ? "gherkin-tours" : "gherkin-tests";
+    const collection = kind === "tour" ? "tour-scripts" : "tests";
     const [row] = await find(world, collection, { project: { equals: project.id }, feature: { equals: feature } });
     expect(row?.scenarios).toBe(scenarios);
   },

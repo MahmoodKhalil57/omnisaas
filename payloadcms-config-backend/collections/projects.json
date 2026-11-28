@@ -18,6 +18,96 @@
       },
       "description": {
         "$t": "collections_projects_projects_description"
+      },
+      "components": {
+        "views": {
+          "edit": {
+            "data": {
+              "Component": {
+                "$ref": "payloadcms-config-frontend/pages/project.json#/data"
+              },
+              "path": "/data",
+              "tab": {
+                "label": {
+                  "$t": "pages_project_tab_data"
+                },
+                "href": "/data"
+              }
+            },
+            "screens": {
+              "Component": {
+                "$ref": "payloadcms-config-frontend/pages/project.json#/screens"
+              },
+              "path": "/screens",
+              "tab": {
+                "label": {
+                  "$t": "pages_project_tab_screens"
+                },
+                "href": "/screens"
+              }
+            },
+            "rules": {
+              "Component": {
+                "$ref": "payloadcms-config-frontend/pages/project.json#/rules"
+              },
+              "path": "/rules",
+              "tab": {
+                "label": {
+                  "$t": "pages_project_tab_rules"
+                },
+                "href": "/rules"
+              }
+            },
+            "tests": {
+              "Component": {
+                "$ref": "payloadcms-config-frontend/pages/project.json#/tests"
+              },
+              "path": "/tests",
+              "tab": {
+                "label": {
+                  "$t": "pages_project_tab_tests"
+                },
+                "href": "/tests"
+              }
+            },
+            "tours": {
+              "Component": {
+                "$ref": "payloadcms-config-frontend/pages/project.json#/tours"
+              },
+              "path": "/tours",
+              "tab": {
+                "label": {
+                  "$t": "pages_project_tab_tours"
+                },
+                "href": "/tours"
+              }
+            },
+            "text": {
+              "Component": {
+                "$ref": "payloadcms-config-frontend/pages/project.json#/text"
+              },
+              "path": "/text",
+              "tab": {
+                "label": {
+                  "$t": "pages_project_tab_text"
+                },
+                "href": "/text"
+              }
+            },
+            "ship": {
+              "Component": {
+                "$ref": "payloadcms-config-frontend/pages/project.json#/ship"
+              },
+              "path": "/ship",
+              "tab": {
+                "label": {
+                  "$t": "pages_project_tab_ship"
+                },
+                "href": "/ship"
+              }
+            }
+          }
+        }
       }
     },
     "access": {

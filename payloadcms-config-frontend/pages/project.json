@@ -1,0 +1,326 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "data": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "widgets": [
+          {
+            "title": {
+              "$t": "pages_project_data_collections"
+            },
+            "size": "full",
+            "rows": 8,
+            "collection": {
+              "collection": "data-collections",
+              "key": "data-collections",
+              "layout": "table",
+              "where": {
+                "project": {
+                  "equals": "$doc.id"
+                }
+              },
+              "columns": ["title", "slug", "file"],
+              "hide": ["export", "around", "select"],
+              "sort": "slug"
+            }
+          },
+          {
+            "title": {
+              "$t": "pages_project_data_globals"
+            },
+            "size": "full",
+            "rows": 8,
+            "collection": {
+              "collection": "data-globals",
+              "key": "data-globals",
+              "layout": "table",
+              "where": {
+                "project": {
+                  "equals": "$doc.id"
+                }
+              },
+              "columns": ["title", "slug", "file"],
+              "hide": ["export", "around", "select"],
+              "sort": "slug"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "screens": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "widgets": [
+          {
+            "title": {
+              "$t": "pages_project_pages"
+            },
+            "size": "full",
+            "rows": 8,
+            "collection": {
+              "collection": "pages",
+              "key": "pages",
+              "layout": "table",
+              "where": {
+                "project": {
+                  "equals": "$doc.id"
+                }
+              },
+              "columns": ["name", "file"],
+              "hide": ["export", "around", "select"],
+              "sort": "name"
+            }
+          },
+          {
+            "title": {
+              "$t": "pages_project_endpoints"
+            },
+            "size": "full",
+            "rows": 8,
+            "collection": {
+              "collection": "endpoints",
+              "key": "endpoints",
+              "layout": "table",
+              "where": {
+                "project": {
+                  "equals": "$doc.id"
+                }
+              },
+              "columns": ["method", "path", "handler"],
+              "hide": ["export", "around", "select"],
+              "sort": "path"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "rules": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "widgets": [
+          {
+            "title": {
+              "$t": "pages_project_machines"
+            },
+            "size": "full",
+            "rows": 8,
+            "collection": {
+              "collection": "machines",
+              "key": "machines",
+              "layout": "table",
+              "where": {
+                "project": {
+                  "equals": "$doc.id"
+                }
+              },
+              "columns": ["machineId", "initial", "file"],
+              "hide": ["export", "around", "select"],
+              "sort": "machineId"
+            }
+          },
+          {
+            "title": {
+              "$t": "pages_project_values"
+            },
+            "size": "full",
+            "rows": 8,
+            "collection": {
+              "collection": "values",
+              "key": "values",
+              "layout": "table",
+              "where": {
+                "project": {
+                  "equals": "$doc.id"
+                }
+              },
+              "columns": ["name", "file"],
+              "hide": ["export", "around", "select"],
+              "sort": "file"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "tests": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "widgets": [
+          {
+            "title": {
+              "$t": "pages_project_tests"
+            },
+            "size": "full",
+            "rows": 8,
+            "collection": {
+              "collection": "tests",
+              "key": "tests",
+              "layout": "table",
+              "where": {
+                "project": {
+                  "equals": "$doc.id"
+                }
+              },
+              "columns": ["feature", "scenarios", "file"],
+              "hide": ["export", "around", "select"],
+              "sort": "file"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "tours": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "widgets": [
+          {
+            "title": {
+              "$t": "pages_project_tours"
+            },
+            "size": "full",
+            "rows": 8,
+            "collection": {
+              "collection": "tours",
+              "key": "tours",
+              "layout": "table",
+              "where": {
+                "project": {
+                  "equals": "$doc.id"
+                }
+              },
+              "columns": ["feature", "scenarios", "file"],
+              "hide": ["export", "around", "select"],
+              "sort": "file"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "text": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "widgets": [
+          {
+            "title": {
+              "$t": "pages_project_i18n_messages"
+            },
+            "size": "full",
+            "rows": 8,
+            "collection": {
+              "collection": "i18n-messages",
+              "key": "i18n-messages",
+              "layout": "table",
+              "where": {
+                "project": {
+                  "equals": "$doc.id"
+                }
+              },
+              "columns": ["key", "en", "ar", "catalog"],
+              "hide": ["export", "around", "select"],
+              "sort": "key"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ship": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "widgets": [
+          {
+            "title": {
+              "$t": "pages_project_changes"
+            },
+            "size": "full",
+            "rows": 8,
+            "collection": {
+              "collection": "changes",
+              "key": "changes",
+              "layout": "table",
+              "where": {
+                "project": {
+                  "equals": "$doc.id"
+                }
+              },
+              "columns": ["path", "area", "status"],
+              "hide": ["export", "around", "select"],
+              "sort": "area"
+            }
+          },
+          {
+            "title": {
+              "$t": "pages_project_readiness"
+            },
+            "size": "full",
+            "rows": 8,
+            "collection": {
+              "collection": "readiness",
+              "key": "readiness",
+              "layout": "table",
+              "where": {
+                "project": {
+                  "equals": "$doc.id"
+                }
+              },
+              "columns": ["kind", "item"],
+              "hide": ["export", "around", "select"],
+              "sort": "kind"
+            }
+          },
+          {
+            "title": {
+              "$t": "pages_project_branches"
+            },
+            "size": "full",
+            "rows": 8,
+            "collection": {
+              "collection": "branches",
+              "key": "branches",
+              "layout": "table",
+              "where": {
+                "project": {
+                  "equals": "$doc.id"
+                }
+              },
+              "columns": ["name", "current", "remote", "upstream"],
+              "hide": ["export", "around", "select"],
+              "sort": "name"
+            }
+          },
+          {
+            "title": {
+              "$t": "pages_project_stashes"
+            },
+            "size": "full",
+            "rows": 8,
+            "collection": {
+              "collection": "stashes",
+              "key": "stashes",
+              "layout": "table",
+              "where": {
+                "project": {
+                  "equals": "$doc.id"
+                }
+              },
+              "columns": ["index", "message"],
+              "hide": ["export", "around", "select"],
+              "sort": "index"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

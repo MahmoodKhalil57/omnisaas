@@ -25,7 +25,7 @@ const reposOf = (world: BusinessWorld) => {
   return found;
 };
 
-const repoOf = (world: BusinessWorld, name: string) => {
+export const repoOf = (world: BusinessWorld, name: string) => {
   const repo = reposOf(world).get(name);
   if (!repo) throw new Error(`"${name}" isn't checked out.`);
   return repo;

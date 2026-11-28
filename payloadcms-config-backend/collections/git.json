@@ -14,7 +14,7 @@
       "useAsTitle": "path",
       "defaultColumns": ["path", "area", "status", "project"],
       "group": {
-        "$ref": "payloadcms-config-backend/collections/catalogs.json#/PROJECTS"
+        "$ref": "payloadcms-config-backend/collections/editors.json#/SHIP_GROUP"
       },
       "description": {
         "$t": "collections_git_changes_description"
@@ -144,7 +144,7 @@
       "useAsTitle": "name",
       "defaultColumns": ["name", "current", "remote", "upstream", "project"],
       "group": {
-        "$ref": "payloadcms-config-backend/collections/catalogs.json#/PROJECTS"
+        "$ref": "payloadcms-config-backend/collections/editors.json#/SHIP_GROUP"
       },
       "description": {
         "$t": "collections_git_branches_description"
@@ -253,7 +253,7 @@
       "useAsTitle": "message",
       "defaultColumns": ["index", "message", "project"],
       "group": {
-        "$ref": "payloadcms-config-backend/collections/catalogs.json#/PROJECTS"
+        "$ref": "payloadcms-config-backend/collections/editors.json#/SHIP_GROUP"
       },
       "description": {
         "$t": "collections_git_stashes_description"
@@ -353,7 +353,7 @@
       "useAsTitle": "item",
       "defaultColumns": ["kind", "item", "project"],
       "group": {
-        "$ref": "payloadcms-config-backend/collections/catalogs.json#/PROJECTS"
+        "$ref": "payloadcms-config-backend/collections/editors.json#/SHIP_GROUP"
       },
       "description": {
         "$t": "collections_git_readiness_description"
@@ -457,7 +457,8 @@
       },
       "description": {
         "$t": "collections_git_files_description"
-      }
+      },
+      "hidden": true
     },
     "access": {
       "read": "#lib.collections.loggedIn",

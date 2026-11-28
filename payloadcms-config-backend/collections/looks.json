@@ -14,16 +14,6 @@
       "eyebrow": "catalog",
       "cardFields": ["en", "ar"]
     },
-    "gherkin-tests": {
-      "eyebrow": "project",
-      "figure": "scenarios",
-      "cardFields": ["path"]
-    },
-    "gherkin-tours": {
-      "eyebrow": "project",
-      "figure": "scenarios",
-      "cardFields": ["path"]
-    },
     "users": {
       "eyebrow": "role",
       "cardFields": ["email", "language"]
@@ -47,6 +37,40 @@
     "config-files": {
       "eyebrow": "project",
       "cardFields": ["area"]
+    },
+    "data-collections": {
+      "eyebrow": "project",
+      "cardFields": ["slug", "file"]
+    },
+    "data-globals": {
+      "eyebrow": "project",
+      "cardFields": ["slug", "file"]
+    },
+    "endpoints": {
+      "eyebrow": "project",
+      "cardFields": ["method", "handler"]
+    },
+    "machines": {
+      "eyebrow": "project",
+      "cardFields": ["initial", "file"]
+    },
+    "tests": {
+      "eyebrow": "project",
+      "figure": "scenarios",
+      "cardFields": ["file"]
+    },
+    "tour-scripts": {
+      "eyebrow": "project",
+      "figure": "scenarios",
+      "cardFields": ["file"]
+    },
+    "pages": {
+      "eyebrow": "project",
+      "cardFields": ["file"]
+    },
+    "values": {
+      "eyebrow": "project",
+      "cardFields": ["file"]
     }
   }
 }

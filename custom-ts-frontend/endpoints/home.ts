@@ -7,7 +7,7 @@ export const homeHandler: At<ViewEndpoint, ["handler"]> = async (req) => {
   if (!req.user) return refuse("Sign in to do this.", 401);
   const workspace = (await req.payload.findGlobal({ slug: "workspace", depth: 0 } as never)) as Record<string, unknown>;
   const [projects, files, messages, tests, tours] = await Promise.all(
-    ["projects", "site-files", "i18n-messages", "gherkin-tests", "gherkin-tours"].map((c) => findAll(req, c)),
+    ["projects", "site-files", "i18n-messages", "tests", "tour-scripts"].map((c) => findAll(req, c)),
   );
   return reply(
     homeData.parse({

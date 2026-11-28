@@ -1,0 +1,2147 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "DataCollections": {
+    "slug": "data-collections",
+    "labels": {
+      "singular": {
+        "$t": "collections_editors_collection"
+      },
+      "plural": {
+        "$t": "collections_editors_collections"
+      }
+    },
+    "admin": {
+      "useAsTitle": "title",
+      "defaultColumns": ["title", "slug", "file", "project"],
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/editors.json#/BUILD_GROUP"
+      },
+      "description": {
+        "$t": "collections_editors_collections_d"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#backend.collections.git.nobody",
+      "update": "#backend.collections.git.editorsOnly",
+      "delete": "#backend.collections.git.nobody"
+    },
+    "hooks": {
+      "beforeChange": ["#backend.collections.editors.editorWrite"]
+    },
+    "fields": [
+      {
+        "name": "title",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_collection_f_title"
+        },
+        "admin": {
+          "readOnly": true
+        }
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "slug",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_collection_f_slug"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_collection_f_slug_d"
+              }
+            },
+            "required": true
+          },
+          {
+            "name": "useAsTitle",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_collection_f_useAsTitle"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_collection_f_useAsTitle_d"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "singularKey",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_collection_f_singularKey"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_collection_f_singularKey_d"
+              }
+            }
+          },
+          {
+            "name": "pluralKey",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_collection_f_pluralKey"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_collection_f_pluralKey_d"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "groupKey",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_collection_f_groupKey"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_collection_f_groupKey_d"
+              }
+            }
+          },
+          {
+            "name": "descriptionKey",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_collection_f_descriptionKey"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_collection_f_descriptionKey_d"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "defaultColumns",
+        "type": "array",
+        "label": {
+          "$t": "collections_editors_collection_f_defaultColumns"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_collection_f_name"
+            },
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "accessRead",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_collection_f_accessRead"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_collection_f_accessRead_d"
+              }
+            }
+          },
+          {
+            "name": "accessCreate",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_collection_f_accessCreate"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_collection_f_accessCreate_d"
+              }
+            }
+          },
+          {
+            "name": "accessUpdate",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_collection_f_accessUpdate"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_collection_f_accessUpdate_d"
+              }
+            }
+          },
+          {
+            "name": "accessDelete",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_collection_f_accessDelete"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_collection_f_accessDelete_d"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "fields",
+        "type": "blocks",
+        "label": {
+          "$t": "collections_editors_list_f_fields"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_list_f_fields_d"
+          }
+        },
+        "blocks": [
+          {
+            "slug": "field",
+            "labels": {
+              "singular": {
+                "$t": "collections_editors_b_field"
+              },
+              "plural": {
+                "$t": "collections_editors_b_fields"
+              }
+            },
+            "fields": [
+              {
+                "type": "row",
+                "fields": [
+                  {
+                    "name": "type",
+                    "type": "select",
+                    "label": {
+                      "$t": "collections_editors_field_f_type"
+                    },
+                    "options": [
+                      "text",
+                      "textarea",
+                      "number",
+                      "email",
+                      "checkbox",
+                      "date",
+                      "select",
+                      "radio",
+                      "relationship",
+                      "upload",
+                      "json",
+                      "code",
+                      "richText",
+                      "point",
+                      "array",
+                      "group",
+                      "row",
+                      "collapsible",
+                      "tabs",
+                      "blocks",
+                      "join",
+                      "ui"
+                    ],
+                    "required": true
+                  },
+                  {
+                    "name": "name",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_field_f_name"
+                    },
+                    "admin": {
+                      "description": {
+                        "$t": "collections_editors_field_f_name_d"
+                      }
+                    }
+                  },
+                  {
+                    "name": "path",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_field_f_path"
+                    },
+                    "admin": {
+                      "description": {
+                        "$t": "collections_editors_field_f_path_d"
+                      },
+                      "readOnly": true
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "fields": [
+                  {
+                    "name": "labelKey",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_field_f_labelKey"
+                    },
+                    "admin": {
+                      "description": {
+                        "$t": "collections_editors_field_f_labelKey_d"
+                      }
+                    }
+                  },
+                  {
+                    "name": "label",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_field_f_label"
+                    },
+                    "admin": {
+                      "readOnly": true
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "fields": [
+                  {
+                    "name": "required",
+                    "type": "checkbox",
+                    "label": {
+                      "$t": "collections_editors_field_f_required"
+                    }
+                  },
+                  {
+                    "name": "unique",
+                    "type": "checkbox",
+                    "label": {
+                      "$t": "collections_editors_field_f_unique"
+                    }
+                  },
+                  {
+                    "name": "index",
+                    "type": "checkbox",
+                    "label": {
+                      "$t": "collections_editors_field_f_index"
+                    }
+                  },
+                  {
+                    "name": "readOnly",
+                    "type": "checkbox",
+                    "label": {
+                      "$t": "collections_editors_field_f_readOnly"
+                    }
+                  },
+                  {
+                    "name": "hasMany",
+                    "type": "checkbox",
+                    "label": {
+                      "$t": "collections_editors_field_f_hasMany"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "fields": [
+                  {
+                    "name": "relationTo",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_field_f_relationTo"
+                    },
+                    "admin": {
+                      "description": {
+                        "$t": "collections_editors_field_f_relationTo_d"
+                      }
+                    }
+                  },
+                  {
+                    "name": "position",
+                    "type": "select",
+                    "label": {
+                      "$t": "collections_editors_field_f_position"
+                    },
+                    "options": [
+                      {
+                        "value": "sidebar",
+                        "label": {
+                          "$t": "collections_editors_o_sidebar"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "descriptionKey",
+                "type": "text",
+                "label": {
+                  "$t": "collections_editors_field_f_descriptionKey"
+                },
+                "admin": {
+                  "description": {
+                    "$t": "collections_editors_field_f_descriptionKey_d"
+                  }
+                }
+              },
+              {
+                "name": "options",
+                "type": "array",
+                "label": {
+                  "$t": "collections_editors_field_f_options"
+                },
+                "fields": [
+                  {
+                    "type": "row",
+                    "fields": [
+                      {
+                        "name": "value",
+                        "type": "text",
+                        "label": {
+                          "$t": "collections_editors_field_f_value"
+                        },
+                        "required": true
+                      },
+                      {
+                        "name": "labelKey",
+                        "type": "text",
+                        "label": {
+                          "$t": "collections_editors_field_f_labelKey"
+                        },
+                        "admin": {
+                          "description": {
+                            "$t": "collections_editors_field_f_labelKey_d"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "rest",
+                "type": "textarea",
+                "label": {
+                  "$t": "collections_editors_field_f_rest"
+                },
+                "admin": {
+                  "description": {
+                    "$t": "collections_editors_field_f_rest_d"
+                  },
+                  "rows": 4
+                }
+              },
+              {
+                "name": "adminRest",
+                "type": "textarea",
+                "admin": {
+                  "hidden": true
+                }
+              },
+              {
+                "name": "nested",
+                "type": "checkbox",
+                "admin": {
+                  "hidden": true
+                }
+              },
+              {
+                "name": "tabbed",
+                "type": "checkbox",
+                "admin": {
+                  "hidden": true
+                }
+              },
+              {
+                "name": "depth",
+                "type": "number",
+                "admin": {
+                  "hidden": true
+                }
+              },
+              {
+                "name": "order",
+                "type": "text",
+                "admin": {
+                  "hidden": true
+                }
+              },
+              {
+                "name": "adminOrder",
+                "type": "text",
+                "admin": {
+                  "hidden": true
+                }
+              }
+            ]
+          },
+          {
+            "slug": "tab",
+            "labels": {
+              "singular": {
+                "$t": "collections_editors_b_tab"
+              },
+              "plural": {
+                "$t": "collections_editors_b_tabs"
+              }
+            },
+            "fields": [
+              {
+                "type": "row",
+                "fields": [
+                  {
+                    "name": "labelKey",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_tab_f_labelKey"
+                    },
+                    "admin": {
+                      "description": {
+                        "$t": "collections_editors_tab_f_labelKey_d"
+                      }
+                    }
+                  },
+                  {
+                    "name": "label",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_tab_f_label"
+                    },
+                    "admin": {
+                      "readOnly": true
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "path",
+                "type": "text",
+                "label": {
+                  "$t": "collections_editors_tab_f_path"
+                },
+                "admin": {
+                  "readOnly": true
+                }
+              },
+              {
+                "name": "rest",
+                "type": "textarea",
+                "label": {
+                  "$t": "collections_editors_tab_f_rest"
+                },
+                "admin": {
+                  "description": {
+                    "$t": "collections_editors_tab_f_rest_d"
+                  },
+                  "rows": 4
+                }
+              },
+              {
+                "name": "depth",
+                "type": "number",
+                "admin": {
+                  "hidden": true
+                }
+              },
+              {
+                "name": "order",
+                "type": "text",
+                "admin": {
+                  "hidden": true
+                }
+              }
+            ]
+          },
+          {
+            "slug": "other",
+            "labels": {
+              "singular": {
+                "$t": "collections_editors_b_other"
+              },
+              "plural": {
+                "$t": "collections_editors_b_others"
+              }
+            },
+            "fields": [
+              {
+                "name": "path",
+                "type": "text",
+                "label": {
+                  "$t": "collections_editors_other_f_path"
+                },
+                "admin": {
+                  "readOnly": true
+                }
+              },
+              {
+                "name": "json",
+                "type": "textarea",
+                "label": {
+                  "$t": "collections_editors_other_f_json"
+                },
+                "admin": {
+                  "description": {
+                    "$t": "collections_editors_other_f_json_d"
+                  }
+                }
+              },
+              {
+                "name": "depth",
+                "type": "number",
+                "admin": {
+                  "hidden": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "rest",
+        "type": "textarea",
+        "label": {
+          "$t": "collections_editors_collection_f_rest"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_collection_f_rest_d"
+          },
+          "rows": 4
+        }
+      },
+      {
+        "name": "adminRest",
+        "type": "textarea",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "order",
+        "type": "text",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "adminOrder",
+        "type": "text",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "access",
+        "type": "checkbox",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "labelKey",
+        "type": "text",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "file",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_file"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_file_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_name"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_name_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
+    ]
+  },
+  "DataGlobals": {
+    "slug": "data-globals",
+    "labels": {
+      "singular": {
+        "$t": "collections_editors_global"
+      },
+      "plural": {
+        "$t": "collections_editors_globals"
+      }
+    },
+    "admin": {
+      "useAsTitle": "title",
+      "defaultColumns": ["title", "slug", "file", "project"],
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/editors.json#/BUILD_GROUP"
+      },
+      "description": {
+        "$t": "collections_editors_globals_d"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#backend.collections.git.nobody",
+      "update": "#backend.collections.git.editorsOnly",
+      "delete": "#backend.collections.git.nobody"
+    },
+    "hooks": {
+      "beforeChange": ["#backend.collections.editors.editorWrite"]
+    },
+    "fields": [
+      {
+        "name": "title",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_global_f_title"
+        },
+        "admin": {
+          "readOnly": true
+        }
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "slug",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_global_f_slug"
+            },
+            "required": true
+          },
+          {
+            "name": "labelKey",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_global_f_labelKey"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_global_f_labelKey_d"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "groupKey",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_global_f_groupKey"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_global_f_groupKey_d"
+              }
+            }
+          },
+          {
+            "name": "descriptionKey",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_global_f_descriptionKey"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_global_f_descriptionKey_d"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "accessRead",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_global_f_accessRead"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_global_f_accessRead_d"
+              }
+            }
+          },
+          {
+            "name": "accessUpdate",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_global_f_accessUpdate"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_global_f_accessUpdate_d"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "fields",
+        "type": "blocks",
+        "label": {
+          "$t": "collections_editors_list_f_fields"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_list_f_fields_d"
+          }
+        },
+        "blocks": [
+          {
+            "slug": "field",
+            "labels": {
+              "singular": {
+                "$t": "collections_editors_b_field"
+              },
+              "plural": {
+                "$t": "collections_editors_b_fields"
+              }
+            },
+            "fields": [
+              {
+                "type": "row",
+                "fields": [
+                  {
+                    "name": "type",
+                    "type": "select",
+                    "label": {
+                      "$t": "collections_editors_field_f_type"
+                    },
+                    "options": [
+                      "text",
+                      "textarea",
+                      "number",
+                      "email",
+                      "checkbox",
+                      "date",
+                      "select",
+                      "radio",
+                      "relationship",
+                      "upload",
+                      "json",
+                      "code",
+                      "richText",
+                      "point",
+                      "array",
+                      "group",
+                      "row",
+                      "collapsible",
+                      "tabs",
+                      "blocks",
+                      "join",
+                      "ui"
+                    ],
+                    "required": true
+                  },
+                  {
+                    "name": "name",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_field_f_name"
+                    },
+                    "admin": {
+                      "description": {
+                        "$t": "collections_editors_field_f_name_d"
+                      }
+                    }
+                  },
+                  {
+                    "name": "path",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_field_f_path"
+                    },
+                    "admin": {
+                      "description": {
+                        "$t": "collections_editors_field_f_path_d"
+                      },
+                      "readOnly": true
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "fields": [
+                  {
+                    "name": "labelKey",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_field_f_labelKey"
+                    },
+                    "admin": {
+                      "description": {
+                        "$t": "collections_editors_field_f_labelKey_d"
+                      }
+                    }
+                  },
+                  {
+                    "name": "label",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_field_f_label"
+                    },
+                    "admin": {
+                      "readOnly": true
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "fields": [
+                  {
+                    "name": "required",
+                    "type": "checkbox",
+                    "label": {
+                      "$t": "collections_editors_field_f_required"
+                    }
+                  },
+                  {
+                    "name": "unique",
+                    "type": "checkbox",
+                    "label": {
+                      "$t": "collections_editors_field_f_unique"
+                    }
+                  },
+                  {
+                    "name": "index",
+                    "type": "checkbox",
+                    "label": {
+                      "$t": "collections_editors_field_f_index"
+                    }
+                  },
+                  {
+                    "name": "readOnly",
+                    "type": "checkbox",
+                    "label": {
+                      "$t": "collections_editors_field_f_readOnly"
+                    }
+                  },
+                  {
+                    "name": "hasMany",
+                    "type": "checkbox",
+                    "label": {
+                      "$t": "collections_editors_field_f_hasMany"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "fields": [
+                  {
+                    "name": "relationTo",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_field_f_relationTo"
+                    },
+                    "admin": {
+                      "description": {
+                        "$t": "collections_editors_field_f_relationTo_d"
+                      }
+                    }
+                  },
+                  {
+                    "name": "position",
+                    "type": "select",
+                    "label": {
+                      "$t": "collections_editors_field_f_position"
+                    },
+                    "options": [
+                      {
+                        "value": "sidebar",
+                        "label": {
+                          "$t": "collections_editors_o_sidebar"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "descriptionKey",
+                "type": "text",
+                "label": {
+                  "$t": "collections_editors_field_f_descriptionKey"
+                },
+                "admin": {
+                  "description": {
+                    "$t": "collections_editors_field_f_descriptionKey_d"
+                  }
+                }
+              },
+              {
+                "name": "options",
+                "type": "array",
+                "label": {
+                  "$t": "collections_editors_field_f_options"
+                },
+                "fields": [
+                  {
+                    "type": "row",
+                    "fields": [
+                      {
+                        "name": "value",
+                        "type": "text",
+                        "label": {
+                          "$t": "collections_editors_field_f_value"
+                        },
+                        "required": true
+                      },
+                      {
+                        "name": "labelKey",
+                        "type": "text",
+                        "label": {
+                          "$t": "collections_editors_field_f_labelKey"
+                        },
+                        "admin": {
+                          "description": {
+                            "$t": "collections_editors_field_f_labelKey_d"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "rest",
+                "type": "textarea",
+                "label": {
+                  "$t": "collections_editors_field_f_rest"
+                },
+                "admin": {
+                  "description": {
+                    "$t": "collections_editors_field_f_rest_d"
+                  },
+                  "rows": 4
+                }
+              },
+              {
+                "name": "adminRest",
+                "type": "textarea",
+                "admin": {
+                  "hidden": true
+                }
+              },
+              {
+                "name": "nested",
+                "type": "checkbox",
+                "admin": {
+                  "hidden": true
+                }
+              },
+              {
+                "name": "tabbed",
+                "type": "checkbox",
+                "admin": {
+                  "hidden": true
+                }
+              },
+              {
+                "name": "depth",
+                "type": "number",
+                "admin": {
+                  "hidden": true
+                }
+              },
+              {
+                "name": "order",
+                "type": "text",
+                "admin": {
+                  "hidden": true
+                }
+              },
+              {
+                "name": "adminOrder",
+                "type": "text",
+                "admin": {
+                  "hidden": true
+                }
+              }
+            ]
+          },
+          {
+            "slug": "tab",
+            "labels": {
+              "singular": {
+                "$t": "collections_editors_b_tab"
+              },
+              "plural": {
+                "$t": "collections_editors_b_tabs"
+              }
+            },
+            "fields": [
+              {
+                "type": "row",
+                "fields": [
+                  {
+                    "name": "labelKey",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_tab_f_labelKey"
+                    },
+                    "admin": {
+                      "description": {
+                        "$t": "collections_editors_tab_f_labelKey_d"
+                      }
+                    }
+                  },
+                  {
+                    "name": "label",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_tab_f_label"
+                    },
+                    "admin": {
+                      "readOnly": true
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "path",
+                "type": "text",
+                "label": {
+                  "$t": "collections_editors_tab_f_path"
+                },
+                "admin": {
+                  "readOnly": true
+                }
+              },
+              {
+                "name": "rest",
+                "type": "textarea",
+                "label": {
+                  "$t": "collections_editors_tab_f_rest"
+                },
+                "admin": {
+                  "description": {
+                    "$t": "collections_editors_tab_f_rest_d"
+                  },
+                  "rows": 4
+                }
+              },
+              {
+                "name": "depth",
+                "type": "number",
+                "admin": {
+                  "hidden": true
+                }
+              },
+              {
+                "name": "order",
+                "type": "text",
+                "admin": {
+                  "hidden": true
+                }
+              }
+            ]
+          },
+          {
+            "slug": "other",
+            "labels": {
+              "singular": {
+                "$t": "collections_editors_b_other"
+              },
+              "plural": {
+                "$t": "collections_editors_b_others"
+              }
+            },
+            "fields": [
+              {
+                "name": "path",
+                "type": "text",
+                "label": {
+                  "$t": "collections_editors_other_f_path"
+                },
+                "admin": {
+                  "readOnly": true
+                }
+              },
+              {
+                "name": "json",
+                "type": "textarea",
+                "label": {
+                  "$t": "collections_editors_other_f_json"
+                },
+                "admin": {
+                  "description": {
+                    "$t": "collections_editors_other_f_json_d"
+                  }
+                }
+              },
+              {
+                "name": "depth",
+                "type": "number",
+                "admin": {
+                  "hidden": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "rest",
+        "type": "textarea",
+        "label": {
+          "$t": "collections_editors_global_f_rest"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_global_f_rest_d"
+          },
+          "rows": 4
+        }
+      },
+      {
+        "name": "adminRest",
+        "type": "textarea",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "order",
+        "type": "text",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "adminOrder",
+        "type": "text",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "access",
+        "type": "checkbox",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "singularKey",
+        "type": "text",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "pluralKey",
+        "type": "text",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "useAsTitle",
+        "type": "text",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "defaultColumns",
+        "type": "json",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "accessCreate",
+        "type": "text",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "accessDelete",
+        "type": "text",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "file",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_file"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_file_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_name"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_name_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
+    ]
+  },
+  "Endpoints": {
+    "slug": "endpoints",
+    "labels": {
+      "singular": {
+        "$t": "collections_editors_endpoint"
+      },
+      "plural": {
+        "$t": "collections_editors_endpoints"
+      }
+    },
+    "admin": {
+      "useAsTitle": "path",
+      "defaultColumns": ["path", "method", "handler", "project"],
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/editors.json#/BUILD_GROUP"
+      },
+      "description": {
+        "$t": "collections_editors_endpoints_d"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#backend.collections.git.nobody",
+      "update": "#backend.collections.git.editorsOnly",
+      "delete": "#backend.collections.git.nobody"
+    },
+    "hooks": {
+      "beforeChange": ["#backend.collections.editors.editorWrite"]
+    },
+    "fields": [
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "method",
+            "type": "select",
+            "label": {
+              "$t": "collections_editors_endpoint_f_method"
+            },
+            "options": ["get", "post", "patch", "put", "delete"],
+            "required": true
+          },
+          {
+            "name": "path",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_endpoint_f_path"
+            },
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "order",
+        "type": "text",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "handler",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_endpoint_f_handler"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_endpoint_f_handler_d"
+          }
+        },
+        "required": true
+      },
+      {
+        "name": "rest",
+        "type": "textarea",
+        "label": {
+          "$t": "collections_editors_endpoint_f_rest"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_endpoint_f_rest_d"
+          },
+          "rows": 4
+        }
+      },
+      {
+        "name": "file",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_file"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_file_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_name"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_name_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
+    ]
+  },
+  "Machines": {
+    "slug": "machines",
+    "labels": {
+      "singular": {
+        "$t": "collections_editors_machine"
+      },
+      "plural": {
+        "$t": "collections_editors_machines"
+      }
+    },
+    "admin": {
+      "useAsTitle": "machineId",
+      "defaultColumns": ["machineId", "initial", "file", "project"],
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/editors.json#/BUILD_GROUP"
+      },
+      "description": {
+        "$t": "collections_editors_machines_d"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#backend.collections.git.nobody",
+      "update": "#backend.collections.git.editorsOnly",
+      "delete": "#backend.collections.git.nobody"
+    },
+    "hooks": {
+      "beforeChange": ["#backend.collections.editors.editorWrite"]
+    },
+    "fields": [
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "machineId",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_machine_f_machineId"
+            },
+            "required": true
+          },
+          {
+            "name": "initial",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_machine_f_initial"
+            },
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "descriptionKey",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_machine_f_descriptionKey"
+            },
+            "admin": {
+              "description": {
+                "$t": "collections_editors_machine_f_descriptionKey_d"
+              }
+            }
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_machine_f_description"
+            },
+            "admin": {
+              "readOnly": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "events",
+        "type": "array",
+        "label": {
+          "$t": "collections_editors_machine_f_events"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_machine_f_events_d"
+          }
+        },
+        "fields": [
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "name",
+                "type": "text",
+                "label": {
+                  "$t": "collections_editors_machine_f_name"
+                },
+                "required": true
+              },
+              {
+                "name": "labelKey",
+                "type": "text",
+                "label": {
+                  "$t": "collections_editors_machine_f_labelKey"
+                },
+                "admin": {
+                  "description": {
+                    "$t": "collections_editors_machine_f_labelKey_d"
+                  }
+                }
+              },
+              {
+                "name": "label",
+                "type": "text",
+                "label": {
+                  "$t": "collections_editors_machine_f_label"
+                },
+                "admin": {
+                  "readOnly": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "guards",
+        "type": "array",
+        "label": {
+          "$t": "collections_editors_machine_f_guards"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_machine_f_guards_d"
+          }
+        },
+        "fields": [
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "name",
+                "type": "text",
+                "label": {
+                  "$t": "collections_editors_machine_f_name_2"
+                },
+                "required": true
+              },
+              {
+                "name": "labelKey",
+                "type": "text",
+                "label": {
+                  "$t": "collections_editors_machine_f_labelKey"
+                },
+                "admin": {
+                  "description": {
+                    "$t": "collections_editors_machine_f_labelKey_d"
+                  }
+                }
+              },
+              {
+                "name": "label",
+                "type": "text",
+                "label": {
+                  "$t": "collections_editors_machine_f_label"
+                },
+                "admin": {
+                  "readOnly": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "states",
+        "type": "array",
+        "label": {
+          "$t": "collections_editors_machine_f_states"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_machine_f_name_3"
+            },
+            "required": true
+          },
+          {
+            "name": "moves",
+            "type": "array",
+            "label": {
+              "$t": "collections_editors_machine_f_moves"
+            },
+            "fields": [
+              {
+                "type": "row",
+                "fields": [
+                  {
+                    "name": "event",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_machine_f_event"
+                    },
+                    "required": true
+                  },
+                  {
+                    "name": "target",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_machine_f_target"
+                    },
+                    "required": true
+                  },
+                  {
+                    "name": "guard",
+                    "type": "text",
+                    "label": {
+                      "$t": "collections_editors_machine_f_guard"
+                    }
+                  },
+                  {
+                    "name": "many",
+                    "type": "checkbox",
+                    "admin": {
+                      "hidden": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "rest",
+            "type": "textarea",
+            "admin": {
+              "hidden": true
+            }
+          },
+          {
+            "name": "order",
+            "type": "text",
+            "admin": {
+              "hidden": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "rest",
+        "type": "textarea",
+        "label": {
+          "$t": "collections_editors_machine_f_rest"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_machine_f_rest_d"
+          },
+          "rows": 4
+        }
+      },
+      {
+        "name": "metaRest",
+        "type": "textarea",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "order",
+        "type": "text",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "metaOrder",
+        "type": "text",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "file",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_file"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_file_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_name"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_name_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
+    ]
+  },
+  "Tests": {
+    "slug": "tests",
+    "labels": {
+      "singular": {
+        "$t": "collections_editors_tests_s"
+      },
+      "plural": {
+        "$t": "collections_editors_tests_p"
+      }
+    },
+    "admin": {
+      "useAsTitle": "feature",
+      "defaultColumns": ["feature", "scenarios", "file", "project"],
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/editors.json#/BUILD_GROUP"
+      },
+      "description": {
+        "$t": "collections_editors_tests_d"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#backend.collections.git.nobody",
+      "update": "#backend.collections.git.editorsOnly",
+      "delete": "#backend.collections.git.nobody"
+    },
+    "hooks": {
+      "beforeChange": ["#backend.collections.editors.editorWrite"]
+    },
+    "fields": [
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "feature",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_test_f_feature"
+            },
+            "admin": {
+              "readOnly": true
+            }
+          },
+          {
+            "name": "scenarios",
+            "type": "number",
+            "label": {
+              "$t": "collections_editors_test_f_scenarios"
+            },
+            "admin": {
+              "readOnly": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "gherkin",
+        "type": "textarea",
+        "label": {
+          "$t": "collections_editors_test_f_gherkin"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_test_f_gherkin_d"
+          },
+          "rows": 24
+        }
+      },
+      {
+        "name": "machineId",
+        "type": "text",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "file",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_file"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_file_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_name"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_name_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
+    ]
+  },
+  "Tours": {
+    "slug": "tour-scripts",
+    "labels": {
+      "singular": {
+        "$t": "collections_editors_tour-scripts_s"
+      },
+      "plural": {
+        "$t": "collections_editors_tour-scripts_p"
+      }
+    },
+    "admin": {
+      "useAsTitle": "feature",
+      "defaultColumns": ["feature", "scenarios", "file", "project"],
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/editors.json#/BUILD_GROUP"
+      },
+      "description": {
+        "$t": "collections_editors_tour-scripts_d"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#backend.collections.git.nobody",
+      "update": "#backend.collections.git.editorsOnly",
+      "delete": "#backend.collections.git.nobody"
+    },
+    "hooks": {
+      "beforeChange": ["#backend.collections.editors.editorWrite"]
+    },
+    "fields": [
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "feature",
+            "type": "text",
+            "label": {
+              "$t": "collections_editors_tour_f_feature"
+            },
+            "admin": {
+              "readOnly": true
+            }
+          },
+          {
+            "name": "scenarios",
+            "type": "number",
+            "label": {
+              "$t": "collections_editors_tour_f_scenarios"
+            },
+            "admin": {
+              "readOnly": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "gherkin",
+        "type": "textarea",
+        "label": {
+          "$t": "collections_editors_tour_f_gherkin"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_tour_f_gherkin_d"
+          },
+          "rows": 24
+        }
+      },
+      {
+        "name": "machineId",
+        "type": "text",
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "name": "file",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_file"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_file_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_name"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_name_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
+    ]
+  },
+  "Pages": {
+    "slug": "pages",
+    "labels": {
+      "singular": {
+        "$t": "collections_editors_page"
+      },
+      "plural": {
+        "$t": "collections_editors_pages"
+      }
+    },
+    "admin": {
+      "useAsTitle": "name",
+      "defaultColumns": ["name", "file", "project"],
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/editors.json#/BUILD_GROUP"
+      },
+      "description": {
+        "$t": "collections_editors_pages_d"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#backend.collections.git.nobody",
+      "update": "#backend.collections.git.editorsOnly",
+      "delete": "#backend.collections.git.nobody"
+    },
+    "hooks": {
+      "beforeChange": ["#backend.collections.editors.editorWrite"]
+    },
+    "fields": [
+      {
+        "name": "json",
+        "type": "textarea",
+        "label": {
+          "$t": "collections_editors_page_f_json"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_page_f_json_d"
+          },
+          "rows": 24
+        }
+      },
+      {
+        "name": "file",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_file"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_file_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_name"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_name_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
+    ]
+  },
+  "Values": {
+    "slug": "values",
+    "labels": {
+      "singular": {
+        "$t": "collections_editors_value"
+      },
+      "plural": {
+        "$t": "collections_editors_values"
+      }
+    },
+    "admin": {
+      "useAsTitle": "name",
+      "defaultColumns": ["name", "file", "project"],
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/editors.json#/BUILD_GROUP"
+      },
+      "description": {
+        "$t": "collections_editors_values_d"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#backend.collections.git.nobody",
+      "update": "#backend.collections.git.editorsOnly",
+      "delete": "#backend.collections.git.nobody"
+    },
+    "hooks": {
+      "beforeChange": ["#backend.collections.editors.editorWrite"]
+    },
+    "fields": [
+      {
+        "name": "json",
+        "type": "textarea",
+        "label": {
+          "$t": "collections_editors_value_f_json"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_value_f_json_d"
+          },
+          "rows": 16
+        }
+      },
+      {
+        "name": "file",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_file"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_file_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "label": {
+          "$t": "collections_editors_common_f_name"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_editors_common_f_name_d"
+          },
+          "readOnly": true,
+          "position": "sidebar"
+        }
+      },
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
+    ]
+  },
+  "SHIP_GROUP": {
+    "$t": "collections_editors_ship"
+  },
+  "BUILD_GROUP": {
+    "$t": "collections_editors_build"
+  }
+}

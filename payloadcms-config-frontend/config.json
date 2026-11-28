@@ -7,19 +7,49 @@
         "nav": {
           "groups": [
             {
-              "label": { "$t": "config_custom_nav_groups_0_label" },
+              "label": {
+                "$t": "config_custom_nav_groups_0_label"
+              },
               "icon": "globe",
-              "section": { "$t": "config_custom_nav_groups_0_section" }
+              "section": {
+                "$t": "config_custom_nav_groups_0_section"
+              }
             },
             {
-              "label": { "$t": "config_custom_nav_groups_1_label" },
+              "label": {
+                "$ref": "payloadcms-config-backend/collections/editors.json#/BUILD_GROUP"
+              },
+              "icon": "cube",
+              "section": {
+                "$t": "config_custom_nav_groups_0_section"
+              }
+            },
+            {
+              "label": {
+                "$ref": "payloadcms-config-backend/collections/editors.json#/SHIP_GROUP"
+              },
+              "icon": "route",
+              "section": {
+                "$t": "config_custom_nav_groups_0_section"
+              }
+            },
+            {
+              "label": {
+                "$t": "config_custom_nav_groups_1_label"
+              },
               "icon": "user",
-              "section": { "$t": "config_setup" }
+              "section": {
+                "$t": "config_setup"
+              }
             },
             {
-              "label": { "$t": "config_custom_nav_groups_2_label" },
+              "label": {
+                "$t": "config_custom_nav_groups_2_label"
+              },
               "icon": "settings",
-              "section": { "$t": "config_setup" }
+              "section": {
+                "$t": "config_setup"
+              }
             }
           ]
         },
@@ -53,416 +83,43 @@
           ]
         }
       },
-      "meta": { "$use": "#lib.branding.meta" },
+      "meta": {
+        "$use": "#lib.branding.meta"
+      },
       "components": {
         "views": {
-          "dashboard": {
-            "Component": { "$ref": "payloadcms-config-frontend/pages/home.json#/homePage" },
-            "path": "/"
-          },
-          "list:projects": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "collection": {
-                        "home": true,
-                        "collection": "projects"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
+          "$use": "#lib.pages.withPages",
+          "with": [
+            {
+              "dashboard": {
+                "Component": {
+                  "$ref": "payloadcms-config-frontend/pages/home.json#/homePage"
+                },
+                "path": "/"
+              }
             },
-            "path": "/collections/projects",
-            "nav": "auto"
-          },
-          "list:site-files": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "collection": {
-                        "home": true,
-                        "collection": "site-files"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/site-files",
-            "nav": "auto"
-          },
-          "list:i18n-messages": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "collection": {
-                        "home": true,
-                        "collection": "i18n-messages"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/i18n-messages",
-            "nav": "auto"
-          },
-          "list:gherkin-tests": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "collection": {
-                        "home": true,
-                        "collection": "gherkin-tests"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/gherkin-tests",
-            "nav": "auto"
-          },
-          "list:gherkin-tours": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "collection": {
-                        "home": true,
-                        "collection": "gherkin-tours"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/gherkin-tours",
-            "nav": "auto"
-          },
-          "list:notifications": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "collection": {
-                        "home": true,
-                        "collection": "notifications"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/notifications",
-            "nav": "auto"
-          },
-          "list:guide-topics": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "collection": {
-                        "home": true,
-                        "collection": "guide-topics"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/guide-topics",
-            "nav": "auto"
-          },
-          "list:tours": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "collection": {
-                        "home": true,
-                        "collection": "tours"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/tours",
-            "nav": "auto"
-          },
-          "doc:projects": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "document": {
-                        "home": true,
-                        "collection": "projects",
-                        "id": "$param.id"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/projects/:id"
-          },
-          "doc:site-files": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "document": {
-                        "home": true,
-                        "collection": "site-files",
-                        "id": "$param.id"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/site-files/:id"
-          },
-          "doc:i18n-messages": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "document": {
-                        "home": true,
-                        "collection": "i18n-messages",
-                        "id": "$param.id"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/i18n-messages/:id"
-          },
-          "doc:gherkin-tests": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "document": {
-                        "home": true,
-                        "collection": "gherkin-tests",
-                        "id": "$param.id"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/gherkin-tests/:id"
-          },
-          "doc:gherkin-tours": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "document": {
-                        "home": true,
-                        "collection": "gherkin-tours",
-                        "id": "$param.id"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/gherkin-tours/:id"
-          },
-          "doc:users": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "document": {
-                        "home": true,
-                        "collection": "users",
-                        "id": "$param.id"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/users/:id"
-          },
-          "doc:notifications": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "document": {
-                        "home": true,
-                        "collection": "notifications",
-                        "id": "$param.id"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/notifications/:id"
-          },
-          "doc:bookmarks": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "document": {
-                        "home": true,
-                        "collection": "bookmarks",
-                        "id": "$param.id"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/bookmarks/:id"
-          },
-          "doc:guide-topics": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "document": {
-                        "home": true,
-                        "collection": "guide-topics",
-                        "id": "$param.id"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/guide-topics/:id"
-          },
-          "doc:tours": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "document": {
-                        "home": true,
-                        "collection": "tours",
-                        "id": "$param.id"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/collections/tours/:id"
-          },
-          "global:workspace": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "global": {
-                        "home": true,
-                        "global": "workspace"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/globals/workspace",
-            "nav": "auto"
-          },
-          "global:branding": {
-            "Component": {
-              "$use": "#lib.ds.widgets",
-              "with": [
-                {
-                  "widgets": [
-                    {
-                      "global": {
-                        "home": true,
-                        "global": "branding"
-                      },
-                      "size": "full"
-                    }
-                  ]
-                }
-              ]
-            },
-            "path": "/globals/branding",
-            "nav": "auto"
-          }
+            [
+              {
+                "$ref": "payloadcms-config-backend/config.json#/collections"
+              },
+              {
+                "$ref": "payloadcms-config-backend/shell.json#/shellConfig/collections"
+              }
+            ],
+            [
+              {
+                "$ref": "payloadcms-config-backend/globals/index.json#/globals"
+              },
+              {
+                "$ref": "payloadcms-config-backend/shell.json#/shellConfig/globals"
+              }
+            ]
+          ]
         }
       }
     },
-    "endpoints": { "$ref": "payloadcms-config-frontend/endpoints/index.json#/endpoints" }
+    "endpoints": {
+      "$ref": "payloadcms-config-frontend/endpoints/index.json#/endpoints"
+    }
   }
 }

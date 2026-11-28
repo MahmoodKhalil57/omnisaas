@@ -6,6 +6,8 @@ import { t } from "../../lib/i18n.ts";
 import { slug } from "../../transformers/files.ts";
 import { gateLine, gitState, texts as textList, toolResult, version, type GitState } from "../../validators/git.ts";
 import { say, syncRows, type Row } from "./scan.ts";
+import { syncEditors } from "../collections/editors.ts";
+import { messageRows } from "../../transformers/catalogs.ts";
 
 type Host = NonNullable<ReturnType<typeof hostOf>>;
 
@@ -88,6 +90,8 @@ export async function refresh(req: PayloadRequest, { host, id, folder }: Ready):
 
 export async function readFiles(req: PayloadRequest, { host, id, folder }: Ready): Promise<number> {
   const found = textList.parse(await host("read_texts", { folder }));
+  await syncRows(req, "i18n-messages", id, messageRows.parse({ project: id, texts: found }));
+  await syncEditors(req, id, found);
   return syncRows(
     req,
     "config-files",

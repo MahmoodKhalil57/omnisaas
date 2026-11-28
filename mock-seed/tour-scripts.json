@@ -1,0 +1,12 @@
+[
+  {
+    "id": "omnisaas--tour-sm-01-projects-json-file",
+    "project": "omnisaas",
+    "file": "tour-sm/01-projects.json",
+    "name": "",
+    "machineId": "01-projects",
+    "feature": "Your projects in one place",
+    "scenarios": 1,
+    "gherkin": "@tour\nFeature: Your projects in one place\n  OmniSaaS reads your projects folder and shows each website's files, interface text, Gherkin tests and tours.\n\n  Scenario: The tour\n    Given I am signed in as \"You\"\n    And I open my home page\n    Then the tour points at \"GitHub\" and says \"Connect GitHub first\"\n      \"\"\"\n      OmniSaaS works with your sites through GitHub. Connect it once and approve the code it shows.\n      \"\"\"\n    And the tour points at \"Projects\" and says \"Every site you own\"\n      \"\"\"\n      Each website in your projects folder shows up here, linked to its GitHub repository.\n      \"\"\"\n    And the tour points at \"Scan projects folder\" and says \"Bring in what changed\"\n      \"\"\"\n      Scan again whenever you add a project or edit its files, text or tests on this computer.\n      \"\"\"\n"
+  }
+]

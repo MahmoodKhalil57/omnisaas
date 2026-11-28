@@ -196,11 +196,11 @@
         "label": ""
       },
       "on": {
-        "And the folder \"harbour-cafe\" has \"features/orders/ordering.feature\" reading:": {
+        "And the folder \"harbour-cafe\" has the test \"test-sm/orders/ordering.json\" written as:": {
           "target": "12",
           "meta": {
             "keyword": "And ",
-            "text": "the folder \"harbour-cafe\" has \"features/orders/ordering.feature\" reading:",
+            "text": "the folder \"harbour-cafe\" has the test \"test-sm/orders/ordering.json\" written as:",
             "docString": {
               "content": "Feature: Ordering a coffee\n\n  Scenario: A latte\n    Given I order a latte\n\n  Scenario: A flat white\n    Given I order a flat white"
             }
@@ -213,11 +213,11 @@
         "label": ""
       },
       "on": {
-        "And the folder \"harbour-cafe\" has \"features/tours/01-welcome.feature\" reading:": {
+        "And the folder \"harbour-cafe\" has the test \"tour-sm/01-welcome.json\" written as:": {
           "target": "13",
           "meta": {
             "keyword": "And ",
-            "text": "the folder \"harbour-cafe\" has \"features/tours/01-welcome.feature\" reading:",
+            "text": "the folder \"harbour-cafe\" has the test \"tour-sm/01-welcome.json\" written as:",
             "docString": {
               "content": "@tour\nFeature: Welcome to the cafe\n\n  Scenario: The tour\n    Given I am signed in as \"You\""
             }

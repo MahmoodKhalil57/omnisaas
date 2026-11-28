@@ -3,7 +3,8 @@ import type { Endpoint, PayloadRequest } from "payload";
 import { findAll, hostOf, refuse, reply } from "saastemlycrm-design-system/payload";
 import { inLanguage, scalar } from "../../lib/collections.ts";
 import { pagesUrl, repoFromRemote, siteFile, slug } from "../../transformers/files.ts";
-import { featureRows, messageRows } from "../../transformers/catalogs.ts";
+import { messageRows } from "../../transformers/catalogs.ts";
+import { syncEditors } from "../collections/editors.ts";
 import { localProjects } from "../../validators/scan.ts";
 import type { At } from "saastemlycrm-design-system/contracts";
 
@@ -110,8 +111,9 @@ export const scanProjects: At<Endpoint, ["handler"]> = async (req) => {
     }
     const texts = local.texts;
     messages += await syncRows(req, "i18n-messages", id, messageRows.parse({ project: id, texts }));
-    tests += await syncRows(req, "gherkin-tests", id, featureRows.parse({ project: id, texts, tours: false }));
-    tours += await syncRows(req, "gherkin-tours", id, featureRows.parse({ project: id, texts, tours: true }));
+    await syncEditors(req, id, texts);
+    tests += texts.filter((x) => x.path.startsWith("test-sm/") && x.path.endsWith(".json")).length;
+    tours += texts.filter((x) => x.path.startsWith("tour-sm/") && x.path.endsWith(".json")).length;
   }
 
   await req.payload.updateGlobal({

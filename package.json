@@ -26,7 +26,7 @@
     "test:checks": "vp test run --project checks",
     "test:features": "vp test run --project features",
     "test:ui": "vp test run --project ui",
-    "seed:files": "vpx seed-files.ts",
+    "seed:files": "node node_modules/test-runner/cli/run.ts seed-files.ts",
     "desktop:dev": "vpx node_modules/tauri-runner/cli/prepare.ts dev",
     "desktop:build": "vpx node_modules/tauri-runner/cli/prepare.ts build",
     "desktop:web": "vp dev --mode desktop --port 5299 --strictPort",
@@ -52,7 +52,7 @@
     "payload": "3.94.0",
     "playwright": "^1.65.1",
     "storybook": "11.0.0-rc.0",
-    "test-runner": "git+https://github.com/MahmoodKhalil57/test-runner.git#v1.12.1",
+    "test-runner": "git+https://github.com/MahmoodKhalil57/test-runner.git#v1.13.0",
     "typescript": "~7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
     "vite-plus": "1.7.0"

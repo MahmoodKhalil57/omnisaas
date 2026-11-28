@@ -1,0 +1,100 @@
+[
+  {
+    "id": "omnisaas--payloadcms-config-backend-collections-catalogs-json-projects",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/collections/catalogs.json",
+    "name": "PROJECTS",
+    "json": "{\n  \"$t\": \"collections_catalogs_projects\"\n}"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-collections-catalogs-json-read-only",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/collections/catalogs.json",
+    "name": "READ_ONLY",
+    "json": "{\n  \"read\": \"#lib.collections.loggedIn\",\n  \"create\": \"#backend.collections.catalogs.readOnlyCreate\",\n  \"update\": \"#backend.collections.catalogs.readOnlyUpdate\",\n  \"delete\": \"#backend.collections.catalogs.readOnlyDelete\"\n}"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-collections-catalogs-json-project",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/collections/catalogs.json",
+    "name": "project",
+    "json": "{\n  \"name\": \"project\",\n  \"type\": \"relationship\",\n  \"relationTo\": \"projects\",\n  \"label\": {\n    \"$t\": \"collections_catalogs_project_label\"\n  },\n  \"required\": true,\n  \"index\": true,\n  \"admin\": {\n    \"readOnly\": true,\n    \"description\": {\n      \"$t\": \"collections_catalogs_project_description\"\n    }\n  }\n}"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-collections-editors-json-ship-group",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/collections/editors.json",
+    "name": "SHIP_GROUP",
+    "json": "{\n  \"$t\": \"collections_editors_ship\"\n}"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-collections-editors-json-build-group",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/collections/editors.json",
+    "name": "BUILD_GROUP",
+    "json": "{\n  \"$t\": \"collections_editors_build\"\n}"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-collections-looks-json-looks",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/collections/looks.json",
+    "name": "LOOKS",
+    "json": "{\n  \"projects\": {\n    \"eyebrow\": \"repo\",\n    \"cardFields\": [\n      \"siteUrl\",\n      \"branch\",\n      \"lastChangedAt\"\n    ]\n  },\n  \"site-files\": {\n    \"calendar\": \"changedAt\",\n    \"eyebrow\": \"project\",\n    \"cardFields\": [\n      \"liveUrl\",\n      \"changedAt\"\n    ]\n  },\n  \"i18n-messages\": {\n    \"eyebrow\": \"catalog\",\n    \"cardFields\": [\n      \"en\",\n      \"ar\"\n    ]\n  },\n  \"users\": {\n    \"eyebrow\": \"role\",\n    \"cardFields\": [\n      \"email\",\n      \"language\"\n    ]\n  },\n  \"changes\": {\n    \"eyebrow\": \"project\",\n    \"cardFields\": [\n      \"area\",\n      \"status\"\n    ]\n  },\n  \"branches\": {\n    \"eyebrow\": \"project\",\n    \"cardFields\": [\n      \"current\",\n      \"upstream\"\n    ]\n  },\n  \"stashes\": {\n    \"eyebrow\": \"project\",\n    \"cardFields\": [\n      \"index\"\n    ]\n  },\n  \"readiness\": {\n    \"eyebrow\": \"project\",\n    \"cardFields\": [\n      \"kind\"\n    ]\n  },\n  \"config-files\": {\n    \"eyebrow\": \"project\",\n    \"cardFields\": [\n      \"area\"\n    ]\n  },\n  \"data-collections\": {\n    \"eyebrow\": \"project\",\n    \"cardFields\": [\n      \"slug\",\n      \"file\"\n    ]\n  },\n  \"data-globals\": {\n    \"eyebrow\": \"project\",\n    \"cardFields\": [\n      \"slug\",\n      \"file\"\n    ]\n  },\n  \"endpoints\": {\n    \"eyebrow\": \"project\",\n    \"cardFields\": [\n      \"method\",\n      \"handler\"\n    ]\n  },\n  \"machines\": {\n    \"eyebrow\": \"project\",\n    \"cardFields\": [\n      \"initial\",\n      \"file\"\n    ]\n  },\n  \"tests\": {\n    \"eyebrow\": \"project\",\n    \"figure\": \"scenarios\",\n    \"cardFields\": [\n      \"file\"\n    ]\n  },\n  \"tour-scripts\": {\n    \"eyebrow\": \"project\",\n    \"figure\": \"scenarios\",\n    \"cardFields\": [\n      \"file\"\n    ]\n  },\n  \"pages\": {\n    \"eyebrow\": \"project\",\n    \"cardFields\": [\n      \"file\"\n    ]\n  },\n  \"values\": {\n    \"eyebrow\": \"project\",\n    \"cardFields\": [\n      \"file\"\n    ]\n  }\n}"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-config-json-collections",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/config.json",
+    "name": "collections",
+    "json": "{\n  \"$use\": \"#lib.looks.withLooks\",\n  \"with\": [\n    [\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/projects.json#/Projects\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/projects.json#/SiteFiles\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/catalogs.json#/I18nMessages\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/git.json#/Changes\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/git.json#/Branches\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/git.json#/Stashes\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/git.json#/Readiness\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/git.json#/ConfigFiles\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/editors.json#/DataCollections\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/editors.json#/DataGlobals\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/editors.json#/Endpoints\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/editors.json#/Machines\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/editors.json#/Tests\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/editors.json#/Tours\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/editors.json#/Pages\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/editors.json#/Values\"\n      },\n      {\n        \"$ref\": \"payloadcms-config-backend/collections/users.json#/Users\"\n      }\n    ],\n    {\n      \"$ref\": \"payloadcms-config-backend/collections/looks.json#/LOOKS\"\n    }\n  ]\n}"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-config-json-default",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/config.json",
+    "name": "default",
+    "json": "{\n  \"localization\": {\n    \"$use\": \"#lib.l10n.locales\"\n  },\n  \"admin\": {\n    \"user\": \"users\"\n  },\n  \"collections\": {\n    \"$ref\": \"payloadcms-config-backend/config.json#/collections\"\n  },\n  \"globals\": {\n    \"$ref\": \"payloadcms-config-backend/globals/index.json#/globals\"\n  },\n  \"endpoints\": {\n    \"$ref\": \"payloadcms-config-backend/endpoints/index.json#/endpoints\"\n  },\n  \"builtIn\": {\n    \"$ref\": \"payloadcms-config-backend/shell.json#/shellConfig\"\n  }\n}"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-endpoints-index-json-endpoints",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/endpoints/index.json",
+    "name": "endpoints",
+    "json": "[\n  {\n    \"$ref\": \"payloadcms-config-backend/endpoints/git.json#/refresh\"\n  },\n  {\n    \"$ref\": \"payloadcms-config-backend/endpoints/git.json#/checks\"\n  },\n  {\n    \"$ref\": \"payloadcms-config-backend/endpoints/git.json#/gate\"\n  },\n  {\n    \"$ref\": \"payloadcms-config-backend/endpoints/git.json#/signOff\"\n  },\n  {\n    \"$ref\": \"payloadcms-config-backend/endpoints/git.json#/release\"\n  },\n  {\n    \"$ref\": \"payloadcms-config-backend/endpoints/git.json#/action\"\n  },\n  {\n    \"$ref\": \"payloadcms-config-backend/endpoints/scan.json#/scanProjects\"\n  }\n]"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-globals-index-json-globals",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/globals/index.json",
+    "name": "globals",
+    "json": "[\n  {\n    \"$ref\": \"payloadcms-config-backend/globals/workspace.json#/Workspace\"\n  }\n]"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-shell-json-shellconfig",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/shell.json",
+    "name": "shellConfig",
+    "json": "{\n  \"$use\": \"#lib.ds.shell\",\n  \"with\": [\n    {\n      \"kinds\": [\n        {\n          \"value\": \"Alert\",\n          \"label\": {\n            \"$t\": \"shell_kinds_alert_label\"\n          },\n          \"tone\": \"error\"\n        },\n        {\n          \"value\": \"Update\",\n          \"label\": {\n            \"$t\": \"shell_kinds_update_label\"\n          }\n        }\n      ]\n    }\n  ]\n}"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-frontend-config-json-default",
+    "project": "omnisaas",
+    "file": "payloadcms-config-frontend/config.json",
+    "name": "default",
+    "json": "{\n  \"admin\": {\n    \"custom\": {\n      \"today\": \"2026-11-17T09:30:00.000Z\",\n      \"nav\": {\n        \"groups\": [\n          {\n            \"label\": {\n              \"$t\": \"config_custom_nav_groups_0_label\"\n            },\n            \"icon\": \"globe\",\n            \"section\": {\n              \"$t\": \"config_custom_nav_groups_0_section\"\n            }\n          },\n          {\n            \"label\": {\n              \"$ref\": \"payloadcms-config-backend/collections/editors.json#/BUILD_GROUP\"\n            },\n            \"icon\": \"cube\",\n            \"section\": {\n              \"$t\": \"config_custom_nav_groups_0_section\"\n            }\n          },\n          {\n            \"label\": {\n              \"$ref\": \"payloadcms-config-backend/collections/editors.json#/SHIP_GROUP\"\n            },\n            \"icon\": \"route\",\n            \"section\": {\n              \"$t\": \"config_custom_nav_groups_0_section\"\n            }\n          },\n          {\n            \"label\": {\n              \"$t\": \"config_custom_nav_groups_1_label\"\n            },\n            \"icon\": \"user\",\n            \"section\": {\n              \"$t\": \"config_setup\"\n            }\n          },\n          {\n            \"label\": {\n              \"$t\": \"config_custom_nav_groups_2_label\"\n            },\n            \"icon\": \"settings\",\n            \"section\": {\n              \"$t\": \"config_setup\"\n            }\n          }\n        ]\n      },\n      \"aside\": [],\n      \"search\": {\n        \"synonyms\": [\n          {\n            \"$use\": \"#lib.i18n.wordsOf\",\n            \"with\": [\n              \"search_synonyms_1\"\n            ]\n          },\n          {\n            \"$use\": \"#lib.i18n.wordsOf\",\n            \"with\": [\n              \"search_synonyms_2\"\n            ]\n          },\n          {\n            \"$use\": \"#lib.i18n.wordsOf\",\n            \"with\": [\n              \"search_synonyms_3\"\n            ]\n          },\n          {\n            \"$use\": \"#lib.i18n.wordsOf\",\n            \"with\": [\n              \"search_synonyms_4\"\n            ]\n          },\n          {\n            \"$use\": \"#lib.i18n.wordsOf\",\n            \"with\": [\n              \"search_synonyms_5\"\n            ]\n          },\n          {\n            \"$use\": \"#lib.i18n.wordsOf\",\n            \"with\": [\n              \"search_synonyms_6\"\n            ]\n          }\n        ]\n      }\n    },\n    \"meta\": {\n      \"$use\": \"#lib.branding.meta\"\n    },\n    \"components\": {\n      \"views\": {\n        \"$use\": \"#lib.pages.withPages\",\n        \"with\": [\n          {\n            \"dashboard\": {\n              \"Component\": {\n                \"$ref\": \"payloadcms-config-frontend/pages/home.json#/homePage\"\n              },\n              \"path\": \"/\"\n            }\n          },\n          [\n            {\n              \"$ref\": \"payloadcms-config-backend/config.json#/collections\"\n            },\n            {\n              \"$ref\": \"payloadcms-config-backend/shell.json#/shellConfig/collections\"\n            }\n          ],\n          [\n            {\n              \"$ref\": \"payloadcms-config-backend/globals/index.json#/globals\"\n            },\n            {\n              \"$ref\": \"payloadcms-config-backend/shell.json#/shellConfig/globals\"\n            }\n          ]\n        ]\n      }\n    }\n  },\n  \"endpoints\": {\n    \"$ref\": \"payloadcms-config-frontend/endpoints/index.json#/endpoints\"\n  }\n}"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-frontend-endpoints-index-json-endpoints",
+    "project": "omnisaas",
+    "file": "payloadcms-config-frontend/endpoints/index.json",
+    "name": "endpoints",
+    "json": "[\n  {\n    \"$ref\": \"payloadcms-config-frontend/endpoints/home.json#/home\"\n  }\n]"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-frontend-queries-home-json-home",
+    "project": "omnisaas",
+    "file": "payloadcms-config-frontend/queries/home.json",
+    "name": "home",
+    "json": "{\n  \"endpoint\": \"/home\"\n}"
+  }
+]

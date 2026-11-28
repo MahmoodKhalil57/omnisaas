@@ -1,0 +1,90 @@
+[
+  {
+    "id": "omnisaas--payloadcms-config-backend-endpoints-git-json-refresh",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/endpoints/git.json",
+    "name": "refresh",
+    "path": "/git/:id/refresh",
+    "method": "post",
+    "handler": "#backend.endpoints.git.refreshProject",
+    "rest": "",
+    "order": "path,method,handler"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-endpoints-git-json-action",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/endpoints/git.json",
+    "name": "action",
+    "path": "/git/:id/do/:action",
+    "method": "post",
+    "handler": "#backend.endpoints.git.gitAction",
+    "rest": "",
+    "order": "path,method,handler"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-endpoints-git-json-checks",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/endpoints/git.json",
+    "name": "checks",
+    "path": "/git/:id/checks",
+    "method": "post",
+    "handler": "#backend.endpoints.git.runChecks",
+    "rest": "",
+    "order": "path,method,handler"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-endpoints-git-json-gate",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/endpoints/git.json",
+    "name": "gate",
+    "path": "/git/:id/gate",
+    "method": "post",
+    "handler": "#backend.endpoints.git.checkGate",
+    "rest": "",
+    "order": "path,method,handler"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-endpoints-git-json-signoff",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/endpoints/git.json",
+    "name": "signOff",
+    "path": "/git/:id/sign-off",
+    "method": "post",
+    "handler": "#backend.endpoints.git.signOff",
+    "rest": "",
+    "order": "path,method,handler"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-endpoints-git-json-release",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/endpoints/git.json",
+    "name": "release",
+    "path": "/git/:id/release",
+    "method": "post",
+    "handler": "#backend.endpoints.git.release",
+    "rest": "",
+    "order": "path,method,handler"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-backend-endpoints-scan-json-scanprojects",
+    "project": "omnisaas",
+    "file": "payloadcms-config-backend/endpoints/scan.json",
+    "name": "scanProjects",
+    "path": "/scan-projects",
+    "method": "post",
+    "handler": "#backend.endpoints.scan.scanProjects",
+    "rest": "",
+    "order": "path,method,handler"
+  },
+  {
+    "id": "omnisaas--payloadcms-config-frontend-endpoints-home-json-home",
+    "project": "omnisaas",
+    "file": "payloadcms-config-frontend/endpoints/home.json",
+    "name": "home",
+    "path": "/home",
+    "method": "get",
+    "handler": "#frontend.endpoints.home.homeHandler",
+    "rest": "",
+    "order": "path,method,handler"
+  }
+]

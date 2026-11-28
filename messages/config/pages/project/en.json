@@ -1,0 +1,22 @@
+{
+  "pages_project_data_collections": "Collections",
+  "pages_project_data_globals": "Settings",
+  "pages_project_pages": "Screens",
+  "pages_project_endpoints": "Endpoints",
+  "pages_project_machines": "Business rules",
+  "pages_project_values": "Values",
+  "pages_project_tests": "Tests",
+  "pages_project_tours": "Tours",
+  "pages_project_i18n_messages": "Messages",
+  "pages_project_changes": "Changes",
+  "pages_project_readiness": "Release blockers",
+  "pages_project_branches": "Branches",
+  "pages_project_stashes": "Stashes",
+  "pages_project_tab_data": "Data",
+  "pages_project_tab_screens": "Screens",
+  "pages_project_tab_rules": "Rules",
+  "pages_project_tab_tests": "Tests",
+  "pages_project_tab_tours": "Tours",
+  "pages_project_tab_text": "Text",
+  "pages_project_tab_ship": "Ship"
+}
