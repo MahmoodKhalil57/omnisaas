@@ -4,5 +4,7 @@
   "pages_home_home_page_widgets_1_title": "Cloudflare",
   "pages_home_home_page_widgets_1_subhead": "Uses your Wrangler sign-in to work with your Cloudflare account.",
   "pages_home_home_page_widgets_2_title": "Projects",
-  "pages_home_home_page_widgets_2_subhead": "Each website you own."
+  "pages_home_home_page_widgets_2_subhead": "Each website you own.",
+  "pages_home_github": "GitHub",
+  "pages_home_cloudflare": "Cloudflare"
 }

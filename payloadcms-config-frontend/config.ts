@@ -1,3 +1,5 @@
+import branding from "../base-seed/globals/branding.json";
+import { wordsOf } from "../lib/i18n.ts";
 import type { FrontendConfig } from "saastemlycrm-design-system/contracts";
 import type { FrontendCode } from "../lib/code-frontend.ts";
 import { t } from "../lib/i18n.ts";
@@ -30,16 +32,16 @@ const config: FrontendConfig<FrontendCode> = {
       aside: [],
       search: {
         synonyms: [
-          ["project", "website", "site", "repository", "repo"],
-          ["replacement", "change", "new version", "history"],
-          ["file", "photo", "image", "picture", "icon"],
-          ["مشروع", "موقع", "مستودع", "project"],
-          ["استبدال", "تغيير", "نسخة جديدة", "سجل", "replacement"],
-          ["ملف", "صورة", "أيقونة", "file"],
+          wordsOf("search_synonyms_1"),
+          wordsOf("search_synonyms_2"),
+          wordsOf("search_synonyms_3"),
+          wordsOf("search_synonyms_4"),
+          wordsOf("search_synonyms_5"),
+          wordsOf("search_synonyms_6"),
         ],
       },
     },
-    meta: { titleSuffix: "· OmniSaaS" },
+    meta: { titleSuffix: `· ${branding.name}` },
     components: {
       views: {
         dashboard: { Component: homePage, path: "/" },

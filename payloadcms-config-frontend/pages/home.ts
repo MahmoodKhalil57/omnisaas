@@ -10,13 +10,13 @@ export const homePage = widgets({
   widgets: [
     connectionCard({
       provider: "github",
-      label: "GitHub",
+      label: t("pages_home_github"),
       title: t("pages_home_home_page_widgets_0_title"),
       subhead: t("pages_home_home_page_widgets_0_subhead"),
     }),
     connectionCard({
       provider: "cloudflare",
-      label: "Cloudflare",
+      label: t("pages_home_cloudflare"),
       title: t("pages_home_home_page_widgets_1_title"),
       subhead: t("pages_home_home_page_widgets_1_subhead"),
     }),
