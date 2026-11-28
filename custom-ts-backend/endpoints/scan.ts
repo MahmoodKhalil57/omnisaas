@@ -11,18 +11,20 @@ import type { At } from "saastemlycrm-design-system/contracts";
 
 export type Row = Record<string, unknown>;
 
+export const FROM_DISK = { fromDisk: true };
+
 export async function syncRows(req: PayloadRequest, collection: string, project: string, rows: { id: string }[]) {
   const known = new Map(
     (await findAll(req, collection, { project: { equals: project } })).map((x) => [scalar(x.id), x]),
   );
   for (const row of rows) {
     const old = known.get(row.id);
-    if (!old) await req.payload.create({ collection, data: row } as never);
+    if (!old) await req.payload.create({ collection, data: row, context: FROM_DISK } as never);
     else if (Object.entries(row).some(([key, value]) => key !== "project" && old[key] !== value))
-      await req.payload.update({ collection, id: row.id, data: row } as never);
+      await req.payload.update({ collection, id: row.id, data: row, context: FROM_DISK } as never);
     known.delete(row.id);
   }
-  for (const gone of known.keys()) await req.payload.delete({ collection, id: gone } as never);
+  for (const gone of known.keys()) await req.payload.delete({ collection, id: gone, context: FROM_DISK } as never);
   return rows.length;
 }
 

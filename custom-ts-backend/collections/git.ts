@@ -28,7 +28,14 @@ export const configFileWrite: At<CollectionConfig, ["hooks", "beforeChange", num
   req,
 }) => {
   const before = (originalDoc ?? {}) as Row;
-  if (req.context?.seed || !originalDoc || data.text === undefined || data.text === before.text) return data;
+  if (
+    req.context?.seed ||
+    req.context?.fromDisk ||
+    !originalDoc ||
+    data.text === undefined ||
+    data.text === before.text
+  )
+    return data;
   await write(req, before.project, scalar(before.path), scalar(data.text));
   return data;
 };
@@ -39,7 +46,7 @@ export const messageWrite: At<CollectionConfig, ["hooks", "beforeChange", number
   req,
 }) => {
   const before = (originalDoc ?? {}) as Row;
-  if (req.context?.seed || !originalDoc) return data;
+  if (req.context?.seed || req.context?.fromDisk || !originalDoc) return data;
   for (const locale of ["en", "ar"]) {
     if (data[locale] === undefined || data[locale] === before[locale]) continue;
     const path = `${scalar(before.catalog)}/${locale}.json`;

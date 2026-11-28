@@ -113,7 +113,7 @@ export const editorWrite: At<CollectionConfig, ["hooks", "beforeChange", number]
   req,
   collection,
 }) => {
-  if (req.context?.seed || !originalDoc) return data;
+  if (req.context?.seed || req.context?.fromDisk || !originalDoc) return data;
   const kind = kindOfCollection(collection.slug);
   if (!kind) return data;
   const before = originalDoc as Row;
