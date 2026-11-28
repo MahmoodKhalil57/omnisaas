@@ -97,5 +97,7 @@
   "collections_projects_quick_cf_worker_unknown": "تعذّر الفحص",
   "collections_projects_quick_app_start": "تشغيل تطبيق سطح المكتب",
   "collections_projects_quick_app_quit": "إغلاق تطبيق سطح المكتب",
-  "collections_projects_quick_app_not_built": "ابنِ تطبيق سطح المكتب أولاً عبر بناء desktop."
+  "collections_projects_quick_app_not_built": "ابنِ تطبيق سطح المكتب أولاً عبر بناء desktop.",
+  "collections_projects_quick_live_start": "تشغيل المعاينة الحية",
+  "collections_projects_quick_live_stop": "إيقاف المعاينة الحية"
 }

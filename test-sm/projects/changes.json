@@ -144,6 +144,13 @@
             "keyword": "Given ",
             "text": "the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"desktop:build\\\": \\\"tauri build\\\" } }\""
           }
+        },
+        "Given the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:publish\\\": \\\"publish mock\\\", \\\"mock:live\\\": \\\"vp dev\\\", \\\"mock:dev\\\": \\\"vp dev\\\" } }\"": {
+          "target": "92",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the folder \"harbour-cafe\" has the file \"package.json\" reading \"{ \\\"scripts\\\": { \\\"mock:publish\\\": \\\"publish mock\\\", \\\"mock:live\\\": \\\"vp dev\\\", \\\"mock:dev\\\": \\\"vp dev\\\" } }\""
+          }
         }
       }
     },
@@ -1435,6 +1442,76 @@
         }
       }
     },
+    "92": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I refresh \"harbour-cafe\"": {
+          "target": "93",
+          "meta": {
+            "keyword": "When ",
+            "text": "I refresh \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "93": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"harbour-cafe\" has the quick buttons \"Start mock dev, Start live preview, Publish mock\"": {
+          "target": "94",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"harbour-cafe\" has the quick buttons \"Start mock dev, Start live preview, Publish mock\""
+          }
+        }
+      }
+    },
+    "94": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I run the script \"mock:live\" in \"harbour-cafe\"": {
+          "target": "95",
+          "meta": {
+            "keyword": "When ",
+            "text": "I run the script \"mock:live\" in \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "95": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"harbour-cafe\" has the quick buttons \"Start mock dev, Stop live preview, Publish mock\"": {
+          "target": "96",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"harbour-cafe\" has the quick buttons \"Start mock dev, Stop live preview, Publish mock\""
+          }
+        }
+      }
+    },
+    "96": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A live preview script gets a start button after the dev scripts": {
+          "target": "A live preview script gets a start button after the dev scripts",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
     "start": {
       "meta": {
         "label": ""
@@ -1667,6 +1744,16 @@
         "scenario": {
           "keyword": "Scenario",
           "name": "The built desktop app starts and quits from the project page"
+        }
+      }
+    },
+    "A live preview script gets a start button after the dev scripts": {
+      "type": "final",
+      "meta": {
+        "label": "A live preview script gets a start button after the dev scripts",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A live preview script gets a start button after the dev scripts"
         }
       }
     }

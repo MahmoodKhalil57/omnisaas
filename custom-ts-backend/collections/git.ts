@@ -101,6 +101,11 @@ const idOf = (value: unknown) => (typeof value === "object" && value ? scalar((v
 function labelOf(req: PayloadRequest, script: string, kind: string) {
   const [target = script, verb = ""] = script.split(":");
   const name = script.replace(/:/g, " ");
+  if (verb === "live")
+    return say(
+      req,
+      t(kind === "stop" ? "collections_projects_quick_live_stop" : "collections_projects_quick_live_start"),
+    );
   if (kind === "start") return say(req, t("collections_projects_quick_start", { name }));
   if (kind === "stop") return say(req, t("collections_projects_quick_stop", { name }));
   if (verb === "build") return say(req, t("collections_projects_quick_build", { target }));
@@ -166,7 +171,13 @@ export const projectQuick: At<CollectionConfig, ["hooks", "afterRead", number]> 
     const script = scalar(s.name);
     const on = running.includes(script);
     const verb = script.split(":").at(-1);
-    const kind = on ? "stop" : verb === "dev" ? "start" : verb === "build" || verb === "publish" ? verb : "run";
+    const kind = on
+      ? "stop"
+      : verb === "dev" || verb === "live"
+        ? "start"
+        : verb === "build" || verb === "publish"
+          ? verb
+          : "run";
     const reason = on ? "" : blockOf(req, script, scalar(row.cfWorker));
     return { script, kind, label: labelOf(req, script, kind), blocked: !!reason, reason };
   });

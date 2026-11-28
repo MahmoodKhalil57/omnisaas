@@ -48,9 +48,9 @@ async function ready(req: PayloadRequest): Promise<Ready | Response> {
   return { host, project, id, name, folder };
 }
 
-const RANK: Record<string, number> = { dev: 0, build: 1, publish: 2 };
+const RANK: Record<string, number> = { dev: 0, live: 1, build: 2, publish: 3 };
 
-const byDefault = (name: string) => /^[^:]+:(dev|publish)$/.test(name) || name === "desktop:build";
+const byDefault = (name: string) => /^[^:]+:(dev|live|publish)$/.test(name) || name === "desktop:build";
 
 export const scriptsOf = (id: string, text: string | undefined) => {
   let pkg: { scripts?: Record<string, unknown>; omnisaas?: { quick?: unknown } } = {};
@@ -67,7 +67,7 @@ export const scriptsOf = (id: string, text: string | undefined) => {
     : names
         .map((s) => s.name)
         .filter(byDefault)
-        .map((name, order) => ({ name, order, rank: RANK[name.split(":").at(-1)!] ?? 3 }))
+        .map((name, order) => ({ name, order, rank: RANK[name.split(":").at(-1)!] ?? 4 }))
         .sort((x, y) => x.rank - y.rank || x.order - y.order)
         .map((s) => s.name);
   return names.map(({ name, command }) => ({
