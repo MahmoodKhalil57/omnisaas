@@ -171,6 +171,16 @@
               "content": "{ \"greeting\": \"Welcome in\", \"closing\": \"See you soon\" }"
             }
           }
+        },
+        "And the folder \"harbour-cafe\" has \"payloadcms-config-backend/collections/orders.json\" reading:": {
+          "target": "33",
+          "meta": {
+            "keyword": "And ",
+            "text": "the folder \"harbour-cafe\" has \"payloadcms-config-backend/collections/orders.json\" reading:",
+            "docString": {
+              "content": "{ \"Orders\": { \"slug\": \"orders\", \"fields\": [{ \"name\": \"total\", \"type\": \"number\", \"label\": { \"$t\": \"orders_total\" } }] } }"
+            }
+          }
         }
       }
     },
@@ -505,6 +515,48 @@
         }
       }
     },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I scan my projects folder": {
+          "target": "34",
+          "meta": {
+            "keyword": "When ",
+            "text": "I scan my projects folder"
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"harbour-cafe\" has the collection \"orders\" with the field \"total\" labelled by \"orders_total\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"harbour-cafe\" has the collection \"orders\" with the field \"total\" labelled by \"orders_total\""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Scanning opens each project's config in the editors": {
+          "target": "Scanning opens each project's config in the editors",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
     "start": {
       "meta": {
         "label": ""
@@ -576,6 +628,16 @@
         "scenario": {
           "keyword": "Scenario",
           "name": "Scanning needs the desktop app"
+        }
+      }
+    },
+    "Scanning opens each project's config in the editors": {
+      "type": "final",
+      "meta": {
+        "label": "Scanning opens each project's config in the editors",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Scanning opens each project's config in the editors"
         }
       }
     }

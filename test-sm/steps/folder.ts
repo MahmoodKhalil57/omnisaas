@@ -13,6 +13,19 @@ const disk = (world: BusinessWorld) => {
     disks.set(world, made);
     world.backend.host = async (command, args = {}) => {
       if (command === "scan_projects") return made.get(String(args.folder)) ?? [];
+      const local = [...made.values()].flat().find((p) => p.folder === String(args.folder));
+      if (local && command === "read_texts") return local.texts ?? [];
+      if (local && command === "git_state")
+        return {
+          branch: local.branch,
+          upstream: null,
+          ahead: 0,
+          behind: 0,
+          head: null,
+          changes: [],
+          stashes: [],
+          branches: [],
+        };
       throw new Error(`No host command ${command}.`);
     };
     found = made;

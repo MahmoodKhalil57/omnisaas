@@ -5,6 +5,7 @@ import { inLanguage, scalar } from "../../lib/collections.ts";
 import { pagesUrl, repoFromRemote, siteFile, slug } from "../../transformers/files.ts";
 import { messageRows } from "../../transformers/catalogs.ts";
 import { syncEditors } from "../collections/editors.ts";
+import { readFiles, refresh } from "./git.ts";
 import { localProjects } from "../../validators/scan.ts";
 import type { At } from "saastemlycrm-design-system/contracts";
 
@@ -111,7 +112,13 @@ export const scanProjects: At<Endpoint, ["handler"]> = async (req) => {
     }
     const texts = local.texts;
     messages += await syncRows(req, "i18n-messages", id, messageRows.parse({ project: id, texts }));
-    await syncEditors(req, id, texts);
+    const ready = { host, project, id, name: scalar(project.name), folder: local.folder };
+    try {
+      await readFiles(req, ready);
+      await refresh(req, ready);
+    } catch {
+      await syncEditors(req, id, texts);
+    }
     tests += texts.filter((x) => x.path.startsWith("test-sm/") && x.path.endsWith(".json")).length;
     tours += texts.filter((x) => x.path.startsWith("tour-sm/") && x.path.endsWith(".json")).length;
   }
