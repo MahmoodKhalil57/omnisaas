@@ -1,0 +1,22 @@
+{
+  "endpoints_git_signed_out": "سجّل الدخول لإدارة المشاريع.",
+  "endpoints_git_no_host": "يعمل Git في تطبيق سطح المكتب.",
+  "endpoints_git_no_project": "لا يوجد مشروع {id}.",
+  "endpoints_git_no_folder": "لا يوجد للمشروع {name} مجلد على هذا الجهاز بعد. افحص مجلد مشاريعك أولًا.",
+  "endpoints_git_refreshed": "{name} على الفرع {branch}: {staged} مُجهّز، {unstaged} معدّل، {untracked} جديد، {ahead} للدفع، {behind} للسحب.",
+  "endpoints_git_nothing_staged": "جهّز الملفات المراد حفظها أولًا.",
+  "endpoints_git_checks_failed": "فشلت الفحوصات، فلم يُحفظ شيء.",
+  "endpoints_git_committed": "حُفظ {count} من الملفات على {branch} بعد نجاح الفحوصات.",
+  "endpoints_git_checks_passed": "نجحت الفحوصات.",
+  "endpoints_git_checks_failed_only": "فشلت الفحوصات.",
+  "endpoints_git_gate_ready": "جاهز للإصدار: كل انتقال مختبَر وكل شيء معتمد.",
+  "endpoints_git_gate_blocked": "الإصدار متوقف بسبب {count} من البنود.",
+  "endpoints_git_release_dirty": "احفظ كل تغيير أو خبّئه قبل الإصدار.",
+  "endpoints_git_release_unsynced": "ادفع واسحب حتى يطابق الفرع الأصل قبل الإصدار.",
+  "endpoints_git_bad_version": "اكتب الإصدار بثلاثة أرقام، مثل 1.4.0.",
+  "endpoints_git_released": "صدر {name} بالإصدار v{version}.",
+  "endpoints_git_signed": "اعتُمد {count} من البنود باسم {by}.",
+  "endpoints_git_bad_path": "لا يعدّل OmniSaaS إلا ملفات JSON في إعدادات المشروع وآلاته واختباراته وجولاته ورسائله واعتماده.",
+  "endpoints_git_bad_json": "هذا ليس JSON صالحًا: {problem}",
+  "endpoints_git_unknown_action": "لا يوجد إجراء Git باسم {action}."
+}

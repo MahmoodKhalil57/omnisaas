@@ -1,0 +1,829 @@
+{
+  "id": "projects/changes",
+  "initial": "start",
+  "description": "Changes in a project",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Changes in a project",
+      "description": "OmniSaaS shows each project's checkout the way git sees it: staged, changed and new files apart,\nwhat is waiting to be pushed or pulled, its branches and its stashes.\nA commit runs the project's checks first, and a release needs every move tested and everything signed off."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" is checked out in \"C:\\Sites\\harbour-cafe\" on \"main\" tracking \"origin/main\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" is checked out in \"C:\\Sites\\harbour-cafe\" on \"main\" tracking \"origin/main\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given \"harbour-cafe\" has \"messages/en.json\" staged, \"test-sm/orders.json\" changed and \"notes.txt\" new": {
+          "target": "3",
+          "meta": {
+            "keyword": "Given ",
+            "text": "\"harbour-cafe\" has \"messages/en.json\" staged, \"test-sm/orders.json\" changed and \"notes.txt\" new"
+          }
+        },
+        "Given \"harbour-cafe\" has \"test-sm/orders.json\" changed": {
+          "target": "8",
+          "meta": {
+            "keyword": "Given ",
+            "text": "\"harbour-cafe\" has \"test-sm/orders.json\" changed"
+          }
+        },
+        "Given \"harbour-cafe\" has \"messages/en.json\" staged": {
+          "target": "11",
+          "meta": {
+            "keyword": "Given ",
+            "text": "\"harbour-cafe\" has \"messages/en.json\" staged"
+          }
+        },
+        "Given the release gate for \"harbour-cafe\" reports \"untested move: order Placed → Paid (pay)\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the release gate for \"harbour-cafe\" reports \"untested move: order Placed → Paid (pay)\""
+          }
+        },
+        "When I release \"harbour-cafe\" as \"1.2.0\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "When ",
+            "text": "I release \"harbour-cafe\" as \"1.2.0\""
+          }
+        },
+        "Given \"harbour-cafe\" has \"notes.txt\" new": {
+          "target": "28",
+          "meta": {
+            "keyword": "Given ",
+            "text": "\"harbour-cafe\" has \"notes.txt\" new"
+          }
+        },
+        "Given the folder \"harbour-cafe\" has the file \"business-sm/orders.json\" reading \"{}\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the folder \"harbour-cafe\" has the file \"business-sm/orders.json\" reading \"{}\""
+          }
+        },
+        "Given the release gate for \"harbour-cafe\" reports \"not signed off: business-sm/orders.json#order\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the release gate for \"harbour-cafe\" reports \"not signed off: business-sm/orders.json#order\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" is 2 commits ahead of origin": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" is 2 commits ahead of origin"
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I refresh \"harbour-cafe\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I refresh \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"harbour-cafe is on main: 1 staged, 1 changed, 1 new, 2 to push, 0 to pull.\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"harbour-cafe is on main: 1 staged, 1 changed, 1 new, 2 to push, 0 to pull.\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" lists \"test-sm/orders.json\" as \"unstaged\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" lists \"test-sm/orders.json\" as \"unstaged\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Refreshing shows staged, changed and new files apart": {
+          "target": "Refreshing shows staged, changed and new files apart",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I stage \"test-sm/orders.json\" in \"harbour-cafe\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "When ",
+            "text": "I stage \"test-sm/orders.json\" in \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"harbour-cafe\" lists \"test-sm/orders.json\" as \"staged\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"harbour-cafe\" lists \"test-sm/orders.json\" as \"staged\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Staging a file moves it into the next commit": {
+          "target": "Staging a file moves it into the next commit",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the checks for \"harbour-cafe\" fail": {
+          "target": "12",
+          "meta": {
+            "keyword": "And ",
+            "text": "the checks for \"harbour-cafe\" fail"
+          }
+        },
+        "When I commit \"harbour-cafe\" with \"Friendlier greeting\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "When ",
+            "text": "I commit \"harbour-cafe\" with \"Friendlier greeting\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I commit \"harbour-cafe\" with \"Friendlier greeting\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "When ",
+            "text": "I commit \"harbour-cafe\" with \"Friendlier greeting\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"The checks failed, so nothing was committed.\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"The checks failed, so nothing was committed.\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" has no commits from OmniSaaS": {
+          "target": "15",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" has no commits from OmniSaaS"
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A commit runs the checks first and stops when they fail": {
+          "target": "A commit runs the checks first and stops when they fail",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Committed 1 files on main after the checks passed.\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Committed 1 files on main after the checks passed.\""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" has the commit \"Friendlier greeting\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" has the commit \"Friendlier greeting\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A commit with passing checks commits the staged files": {
+          "target": "A commit with passing checks commits the staged files",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the release gate for \"harbour-cafe\" reports \"not signed off: business-sm/orders.json#order\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "And ",
+            "text": "the release gate for \"harbour-cafe\" reports \"not signed off: business-sm/orders.json#order\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I release \"harbour-cafe\" as \"1.2.0\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "When ",
+            "text": "I release \"harbour-cafe\" as \"1.2.0\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Release blocked by 2 items.\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Release blocked by 2 items.\""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" has the release blocker \"business-sm/orders.json#order\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" has the release blocker \"business-sm/orders.json#order\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" has no tags": {
+          "target": "24",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" has no tags"
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A release is blocked until every move is tested and everything is signed off": {
+          "target": "A release is blocked until every move is tested and everything is signed off",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Released harbour-cafe as v1.2.0.\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Released harbour-cafe as v1.2.0.\""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" has the tag \"v1.2.0\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" has the tag \"v1.2.0\""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A clean, pushed project that passes the gate is tagged": {
+          "target": "A clean, pushed project that passes the gate is tagged",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I release \"harbour-cafe\" as \"1.2.0\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "When ",
+            "text": "I release \"harbour-cafe\" as \"1.2.0\""
+          }
+        },
+        "When I stash \"harbour-cafe\" with \"half-done menu\"": {
+          "target": "37",
+          "meta": {
+            "keyword": "When ",
+            "text": "I stash \"harbour-cafe\" with \"half-done menu\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Commit or stash every change before releasing.\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Commit or stash every change before releasing.\""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A release waits for every change to be committed": {
+          "target": "A release waits for every change to be committed",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I refresh \"harbour-cafe\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "And ",
+            "text": "I refresh \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I change \"business-sm/orders.json\" in \"harbour-cafe\" to \"{ \\\"order\\\": {} }\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "When ",
+            "text": "I change \"business-sm/orders.json\" in \"harbour-cafe\" to \"{ \\\"order\\\": {} }\""
+          }
+        },
+        "When I change \"business-sm/orders.json\" in \"harbour-cafe\" to \"{ order\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "When ",
+            "text": "I change \"business-sm/orders.json\" in \"harbour-cafe\" to \"{ order\""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the folder \"harbour-cafe\" has \"business-sm/orders.json\" reading \"{ \\\"order\\\": {} }\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the folder \"harbour-cafe\" has \"business-sm/orders.json\" reading \"{ \\\"order\\\": {} }\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Editing a config file writes it into the project folder": {
+          "target": "Editing a config file writes it into the project folder",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the folder \"harbour-cafe\" has \"business-sm/orders.json\" reading \"{}\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the folder \"harbour-cafe\" has \"business-sm/orders.json\" reading \"{}\""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Text that isn't JSON is refused": {
+          "target": "Text that isn't JSON is refused",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"harbour-cafe\" has the stash \"half-done menu\"": {
+          "target": "38",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"harbour-cafe\" has the stash \"half-done menu\""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" has no changes": {
+          "target": "39",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" has no changes"
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Stashing puts every change aside": {
+          "target": "Stashing puts every change aside",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I check the release of \"harbour-cafe\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "And ",
+            "text": "I check the release of \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign off everything in \"harbour-cafe\"": {
+          "target": "42",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign off everything in \"harbour-cafe\""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Signed off 1 items as You.\"": {
+          "target": "43",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Signed off 1 items as You.\""
+          }
+        }
+      }
+    },
+    "43": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" was signed off by \"You\" for \"business-sm/orders.json#order\"": {
+          "target": "44",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" was signed off by \"You\" for \"business-sm/orders.json#order\""
+          }
+        }
+      }
+    },
+    "44": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Signing off everything clears the sign-off blockers under my name": {
+          "target": "Signing off everything clears the sign-off blockers under my name",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"You\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"You\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "Refreshing shows staged, changed and new files apart": {
+      "type": "final",
+      "meta": {
+        "label": "Refreshing shows staged, changed and new files apart",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Refreshing shows staged, changed and new files apart"
+        }
+      }
+    },
+    "Staging a file moves it into the next commit": {
+      "type": "final",
+      "meta": {
+        "label": "Staging a file moves it into the next commit",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Staging a file moves it into the next commit"
+        }
+      }
+    },
+    "A commit runs the checks first and stops when they fail": {
+      "type": "final",
+      "meta": {
+        "label": "A commit runs the checks first and stops when they fail",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A commit runs the checks first and stops when they fail"
+        }
+      }
+    },
+    "A commit with passing checks commits the staged files": {
+      "type": "final",
+      "meta": {
+        "label": "A commit with passing checks commits the staged files",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A commit with passing checks commits the staged files"
+        }
+      }
+    },
+    "A release is blocked until every move is tested and everything is signed off": {
+      "type": "final",
+      "meta": {
+        "label": "A release is blocked until every move is tested and everything is signed off",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A release is blocked until every move is tested and everything is signed off"
+        }
+      }
+    },
+    "A clean, pushed project that passes the gate is tagged": {
+      "type": "final",
+      "meta": {
+        "label": "A clean, pushed project that passes the gate is tagged",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A clean, pushed project that passes the gate is tagged"
+        }
+      }
+    },
+    "A release waits for every change to be committed": {
+      "type": "final",
+      "meta": {
+        "label": "A release waits for every change to be committed",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A release waits for every change to be committed"
+        }
+      }
+    },
+    "Editing a config file writes it into the project folder": {
+      "type": "final",
+      "meta": {
+        "label": "Editing a config file writes it into the project folder",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Editing a config file writes it into the project folder"
+        }
+      }
+    },
+    "Text that isn't JSON is refused": {
+      "type": "final",
+      "meta": {
+        "label": "Text that isn't JSON is refused",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Text that isn't JSON is refused"
+        }
+      }
+    },
+    "Stashing puts every change aside": {
+      "type": "final",
+      "meta": {
+        "label": "Stashing puts every change aside",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Stashing puts every change aside"
+        }
+      }
+    },
+    "Signing off everything clears the sign-off blockers under my name": {
+      "type": "final",
+      "meta": {
+        "label": "Signing off everything clears the sign-off blockers under my name",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Signing off everything clears the sign-off blockers under my name"
+        }
+      }
+    }
+  }
+}

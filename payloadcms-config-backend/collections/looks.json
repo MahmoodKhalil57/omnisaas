@@ -27,6 +27,26 @@
     "users": {
       "eyebrow": "role",
       "cardFields": ["email", "language"]
+    },
+    "changes": {
+      "eyebrow": "project",
+      "cardFields": ["area", "status"]
+    },
+    "branches": {
+      "eyebrow": "project",
+      "cardFields": ["current", "upstream"]
+    },
+    "stashes": {
+      "eyebrow": "project",
+      "cardFields": ["index"]
+    },
+    "readiness": {
+      "eyebrow": "project",
+      "cardFields": ["kind"]
+    },
+    "config-files": {
+      "eyebrow": "project",
+      "cardFields": ["area"]
     }
   }
 }

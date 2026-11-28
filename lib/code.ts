@@ -1,7 +1,9 @@
 import { registry } from "saastemlycrm-design-system/contracts";
 import * as backend_collections_catalogs from "../custom-ts-backend/collections/catalogs.ts";
+import * as backend_collections_git from "../custom-ts-backend/collections/git.ts";
 import * as backend_collections_projects from "../custom-ts-backend/collections/projects.ts";
 import * as backend_collections_users from "../custom-ts-backend/collections/users.ts";
+import * as backend_endpoints_git from "../custom-ts-backend/endpoints/git.ts";
 import * as backend_endpoints_scan from "../custom-ts-backend/endpoints/scan.ts";
 import * as frontend_actions_projects from "../custom-ts-frontend/actions/projects.ts";
 import * as frontend_endpoints_home from "../custom-ts-frontend/endpoints/home.ts";
@@ -21,8 +23,10 @@ import * as transformers_views_home from "../transformers/views/home.ts";
 
 export const code = registry({
   "backend.collections.catalogs": backend_collections_catalogs,
+  "backend.collections.git": backend_collections_git,
   "backend.collections.projects": backend_collections_projects,
   "backend.collections.users": backend_collections_users,
+  "backend.endpoints.git": backend_endpoints_git,
   "backend.endpoints.scan": backend_endpoints_scan,
   "frontend.actions.projects": frontend_actions_projects,
   "frontend.endpoints.home": frontend_endpoints_home,

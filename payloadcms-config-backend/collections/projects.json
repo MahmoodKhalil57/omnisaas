@@ -3,14 +3,22 @@
   "Projects": {
     "slug": "projects",
     "labels": {
-      "singular": { "$t": "collections_projects_projects_labels_singular" },
-      "plural": { "$t": "collections_projects_projects" }
+      "singular": {
+        "$t": "collections_projects_projects_labels_singular"
+      },
+      "plural": {
+        "$t": "collections_projects_projects"
+      }
     },
     "admin": {
       "useAsTitle": "name",
       "defaultColumns": ["name", "repo", "siteUrl", "lastChangedAt"],
-      "group": { "$t": "collections_projects_projects" },
-      "description": { "$t": "collections_projects_projects_description" }
+      "group": {
+        "$t": "collections_projects_projects"
+      },
+      "description": {
+        "$t": "collections_projects_projects_description"
+      }
     },
     "access": {
       "read": "#lib.collections.loggedIn",
@@ -22,12 +30,18 @@
       {
         "name": "name",
         "type": "text",
-        "label": { "$t": "collections_projects_projects_name_label" },
+        "label": {
+          "$t": "collections_projects_projects_name_label"
+        },
         "required": true,
         "unique": true,
         "admin": {
-          "description": { "$t": "collections_projects_projects_name_description" },
-          "placeholder": { "$t": "collections_projects_projects_name_placeholder" }
+          "description": {
+            "$t": "collections_projects_projects_name_description"
+          },
+          "placeholder": {
+            "$t": "collections_projects_projects_name_placeholder"
+          }
         }
       },
       {
@@ -36,26 +50,38 @@
           {
             "name": "repo",
             "type": "text",
-            "label": { "$t": "collections_projects_projects_1_repo_label" },
+            "label": {
+              "$t": "collections_projects_projects_1_repo_label"
+            },
             "required": true,
             "validate": "#backend.collections.projects.projectsRepoValidate",
             "hooks": {
               "beforeValidate": ["#backend.collections.projects.projectsRepoBeforeValidate"]
             },
             "admin": {
-              "description": { "$t": "collections_projects_projects_1_repo_description" },
-              "placeholder": { "$t": "collections_projects_projects_1_repo_placeholder" }
+              "description": {
+                "$t": "collections_projects_projects_1_repo_description"
+              },
+              "placeholder": {
+                "$t": "collections_projects_projects_1_repo_placeholder"
+              }
             }
           },
           {
             "name": "branch",
             "type": "text",
-            "label": { "$t": "collections_projects_projects_1_branch_label" },
+            "label": {
+              "$t": "collections_projects_projects_1_branch_label"
+            },
             "required": true,
             "defaultValue": "main",
             "admin": {
-              "description": { "$t": "collections_projects_projects_1_branch_description" },
-              "placeholder": { "$t": "collections_projects_projects_1_branch_placeholder" }
+              "description": {
+                "$t": "collections_projects_projects_1_branch_description"
+              },
+              "placeholder": {
+                "$t": "collections_projects_projects_1_branch_placeholder"
+              }
             }
           }
         ]
@@ -63,54 +89,477 @@
       {
         "name": "siteUrl",
         "type": "text",
-        "label": { "$t": "collections_projects_projects_site_url_label" },
+        "label": {
+          "$t": "collections_projects_projects_site_url_label"
+        },
         "required": true,
         "validate": "#backend.collections.projects.projectsSiteUrlValidate",
         "hooks": {
           "beforeValidate": ["#backend.collections.projects.projectsSiteUrlBeforeValidate"]
         },
         "admin": {
-          "description": { "$t": "collections_projects_projects_site_url_description" },
-          "placeholder": { "$t": "collections_projects_projects_site_url_placeholder" }
+          "description": {
+            "$t": "collections_projects_projects_site_url_description"
+          },
+          "placeholder": {
+            "$t": "collections_projects_projects_site_url_placeholder"
+          }
         }
       },
       {
         "name": "folder",
         "type": "text",
-        "label": { "$t": "collections_projects_projects_folder_label" },
+        "label": {
+          "$t": "collections_projects_projects_folder_label"
+        },
         "admin": {
           "readOnly": true,
           "position": "sidebar",
-          "description": { "$t": "collections_projects_projects_folder_description" }
+          "description": {
+            "$t": "collections_projects_projects_folder_description"
+          }
         }
       },
       {
         "name": "lastChangedAt",
         "type": "date",
-        "label": { "$t": "collections_projects_projects_last_changed_at_label" },
+        "label": {
+          "$t": "collections_projects_projects_last_changed_at_label"
+        },
         "admin": {
           "readOnly": true,
           "position": "sidebar",
           "date": {
             "pickerAppearance": "dayAndTime"
           },
-          "description": { "$t": "collections_projects_projects_last_changed_at_description" }
+          "description": {
+            "$t": "collections_projects_projects_last_changed_at_description"
+          }
+        }
+      },
+      {
+        "name": "upstream",
+        "type": "text",
+        "label": {
+          "$t": "collections_projects_git_upstream_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_git_upstream_description"
+          }
+        }
+      },
+      {
+        "name": "head",
+        "type": "text",
+        "label": {
+          "$t": "collections_projects_git_head_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_git_head_description"
+          }
+        }
+      },
+      {
+        "name": "staged",
+        "type": "number",
+        "label": {
+          "$t": "collections_projects_git_staged_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_git_staged_description"
+          }
+        }
+      },
+      {
+        "name": "unstaged",
+        "type": "number",
+        "label": {
+          "$t": "collections_projects_git_unstaged_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_git_unstaged_description"
+          }
+        }
+      },
+      {
+        "name": "untracked",
+        "type": "number",
+        "label": {
+          "$t": "collections_projects_git_untracked_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_git_untracked_description"
+          }
+        }
+      },
+      {
+        "name": "ahead",
+        "type": "number",
+        "label": {
+          "$t": "collections_projects_git_ahead_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_git_ahead_description"
+          }
+        }
+      },
+      {
+        "name": "behind",
+        "type": "number",
+        "label": {
+          "$t": "collections_projects_git_behind_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_git_behind_description"
+          }
+        }
+      },
+      {
+        "name": "stashCount",
+        "type": "number",
+        "label": {
+          "$t": "collections_projects_git_stashes_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_git_stashes_description"
+          }
+        }
+      },
+      {
+        "name": "checks",
+        "type": "select",
+        "label": {
+          "$t": "collections_projects_git_checks_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_git_checks_description"
+          }
+        },
+        "options": [
+          {
+            "value": "passed",
+            "label": {
+              "$t": "collections_projects_git_checks_passed"
+            }
+          },
+          {
+            "value": "failed",
+            "label": {
+              "$t": "collections_projects_git_checks_failed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "checksAt",
+        "type": "date",
+        "label": {
+          "$t": "collections_projects_git_checks_at_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_git_checks_at_description"
+          }
+        }
+      },
+      {
+        "name": "checksOutput",
+        "type": "textarea",
+        "label": {
+          "$t": "collections_projects_git_checks_output_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_projects_git_checks_output_description"
+          }
+        }
+      },
+      {
+        "name": "gate",
+        "type": "select",
+        "label": {
+          "$t": "collections_projects_git_gate_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_git_gate_description"
+          }
+        },
+        "options": [
+          {
+            "value": "ready",
+            "label": {
+              "$t": "collections_projects_git_gate_ready"
+            }
+          },
+          {
+            "value": "blocked",
+            "label": {
+              "$t": "collections_projects_git_gate_blocked"
+            }
+          }
+        ]
+      },
+      {
+        "name": "released",
+        "type": "text",
+        "label": {
+          "$t": "collections_projects_git_released_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": {
+            "$t": "collections_projects_git_released_description"
+          }
         }
       }
-    ]
+    ],
+    "custom": {
+      "actions": [
+        {
+          "label": {
+            "$t": "collections_projects_git_refresh"
+          },
+          "call": {
+            "path": "/git/$row.id/refresh"
+          },
+          "reply": true,
+          "main": true
+        },
+        {
+          "label": {
+            "$t": "collections_projects_git_commit"
+          },
+          "call": {
+            "path": "/git/$row.id/do/commit"
+          },
+          "reply": true,
+          "when": {
+            "staged": {
+              "greater_than": 0
+            }
+          },
+          "prompt": {
+            "$t": "collections_projects_git_commit_prompt"
+          },
+          "fields": [
+            {
+              "name": "message",
+              "type": "text",
+              "label": {
+                "$t": "collections_projects_git_field_message"
+              },
+              "required": true
+            }
+          ]
+        },
+        {
+          "label": {
+            "$t": "collections_projects_git_push"
+          },
+          "call": {
+            "path": "/git/$row.id/do/push"
+          },
+          "reply": true,
+          "when": {
+            "ahead": {
+              "greater_than": 0
+            }
+          }
+        },
+        {
+          "label": {
+            "$t": "collections_projects_git_pull"
+          },
+          "call": {
+            "path": "/git/$row.id/do/pull"
+          },
+          "reply": true,
+          "when": {
+            "behind": {
+              "greater_than": 0
+            }
+          }
+        },
+        {
+          "label": {
+            "$t": "collections_projects_git_fetch"
+          },
+          "call": {
+            "path": "/git/$row.id/do/fetch"
+          },
+          "reply": true
+        },
+        {
+          "label": {
+            "$t": "collections_projects_git_stash"
+          },
+          "call": {
+            "path": "/git/$row.id/do/stash"
+          },
+          "reply": true,
+          "prompt": {
+            "$t": "collections_projects_git_stash_prompt"
+          },
+          "fields": [
+            {
+              "name": "message",
+              "type": "text",
+              "label": {
+                "$t": "collections_projects_git_field_message"
+              },
+              "required": true
+            }
+          ]
+        },
+        {
+          "label": {
+            "$t": "collections_projects_git_new_branch"
+          },
+          "call": {
+            "path": "/git/$row.id/do/createBranch"
+          },
+          "reply": true,
+          "prompt": {
+            "$t": "collections_projects_git_branch_prompt"
+          },
+          "fields": [
+            {
+              "name": "branch",
+              "type": "text",
+              "label": {
+                "$t": "collections_projects_git_field_branch"
+              },
+              "required": true
+            }
+          ]
+        },
+        {
+          "label": {
+            "$t": "collections_projects_git_checks"
+          },
+          "call": {
+            "path": "/git/$row.id/checks"
+          },
+          "reply": true
+        },
+        {
+          "label": {
+            "$t": "collections_projects_git_gate"
+          },
+          "call": {
+            "path": "/git/$row.id/gate"
+          },
+          "reply": true
+        },
+        {
+          "label": {
+            "$t": "collections_projects_git_sign_all"
+          },
+          "call": {
+            "path": "/git/$row.id/sign-off"
+          },
+          "reply": true,
+          "when": {
+            "gate": {
+              "equals": "blocked"
+            }
+          },
+          "confirm": {
+            "heading": {
+              "$t": "collections_projects_git_sign_heading"
+            },
+            "text": {
+              "$t": "collections_projects_git_sign_text"
+            },
+            "label": {
+              "$t": "collections_projects_git_sign_label"
+            }
+          }
+        },
+        {
+          "label": {
+            "$t": "collections_projects_git_release"
+          },
+          "call": {
+            "path": "/git/$row.id/release"
+          },
+          "reply": true,
+          "when": {
+            "gate": {
+              "equals": "ready"
+            }
+          },
+          "prompt": {
+            "$t": "collections_projects_git_release_prompt"
+          },
+          "fields": [
+            {
+              "name": "version",
+              "type": "text",
+              "label": {
+                "$t": "collections_projects_git_field_version"
+              },
+              "required": true
+            }
+          ]
+        }
+      ]
+    }
   },
   "SiteFiles": {
     "slug": "site-files",
     "labels": {
-      "singular": { "$t": "collections_projects_site_files_labels_singular" },
-      "plural": { "$t": "collections_projects_site_files_labels_plural" }
+      "singular": {
+        "$t": "collections_projects_site_files_labels_singular"
+      },
+      "plural": {
+        "$t": "collections_projects_site_files_labels_plural"
+      }
     },
     "upload": true,
     "admin": {
       "useAsTitle": "path",
       "defaultColumns": ["path", "project", "changedAt"],
-      "group": { "$t": "collections_projects_projects" },
-      "description": { "$t": "collections_projects_site_files_description" }
+      "group": {
+        "$t": "collections_projects_projects"
+      },
+      "description": {
+        "$t": "collections_projects_site_files_description"
+      }
     },
     "access": {
       "read": "#lib.collections.loggedIn",
@@ -125,45 +574,61 @@
       {
         "name": "path",
         "type": "text",
-        "label": { "$t": "collections_projects_site_files_path_label" },
+        "label": {
+          "$t": "collections_projects_site_files_path_label"
+        },
         "required": true,
         "admin": {
           "readOnly": true,
-          "description": { "$t": "collections_projects_site_files_path_description" }
+          "description": {
+            "$t": "collections_projects_site_files_path_description"
+          }
         }
       },
       {
         "name": "project",
         "type": "relationship",
         "relationTo": "projects",
-        "label": { "$t": "collections_projects_site_files_project_label" },
+        "label": {
+          "$t": "collections_projects_site_files_project_label"
+        },
         "required": true,
         "index": true,
         "admin": {
           "readOnly": true,
-          "description": { "$t": "collections_projects_site_files_project_description" }
+          "description": {
+            "$t": "collections_projects_site_files_project_description"
+          }
         }
       },
       {
         "name": "liveUrl",
         "type": "text",
-        "label": { "$t": "collections_projects_site_files_live_url_label" },
+        "label": {
+          "$t": "collections_projects_site_files_live_url_label"
+        },
         "admin": {
           "readOnly": true,
-          "description": { "$t": "collections_projects_site_files_live_url_description" }
+          "description": {
+            "$t": "collections_projects_site_files_live_url_description"
+          }
         }
       },
       {
         "name": "changedAt",
         "type": "date",
-        "label": { "$t": "collections_projects_site_files_changed_at_label" },
+        "label": {
+          "$t": "collections_projects_site_files_changed_at_label"
+        },
         "admin": {
           "readOnly": true,
           "position": "sidebar",
           "date": {
             "pickerAppearance": "dayAndTime"
           },
-          "description": { "$t": "collections_projects_site_files_changed_at_description" }
+          "description": {
+            "$t": "collections_projects_site_files_changed_at_description"
+          }
         }
       }
     ]

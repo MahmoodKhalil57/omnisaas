@@ -42,6 +42,32 @@ export const messageRows = z
   })
   .pipe(z.array(messageRow));
 
+const machineFeature = (raw: string) => {
+  try {
+    const m = JSON.parse(raw) as {
+      description?: string;
+      meta?: { feature?: { name?: string } };
+      states?: Record<string, { meta?: { scenario?: unknown } }>;
+    };
+    return {
+      feature: m.meta?.feature?.name ?? m.description ?? "",
+      scenarios: Object.values(m.states ?? {}).filter((s) => s.meta?.scenario).length,
+    };
+  } catch {
+    return undefined;
+  }
+};
+
+const machineRows = (project: string, texts: { path: string; text: string }[], tours: boolean) =>
+  texts
+    .filter((t) => t.path.endsWith(".json") && t.path.startsWith(tours ? "tour-sm/" : "test-sm/"))
+    .flatMap((t) => {
+      const found = machineFeature(t.text);
+      return found?.feature
+        ? [{ id: `${project}--${slug.parse(t.path)}`, project, path: t.path, ...found, text: t.text }]
+        : [];
+    });
+
 export const featureRows = z
   .object({ project: z.string(), texts: z.array(text), tours: z.boolean() })
   .transform(({ project, texts, tours }) =>
@@ -54,6 +80,7 @@ export const featureRows = z
         feature: /^\s*Feature:\s*(.+)$/m.exec(t.text)?.[1]?.trim() ?? t.path,
         scenarios: (t.text.match(/^\s*Scenario( Outline)?:/gm) ?? []).length,
         text: t.text,
-      })),
+      }))
+      .concat(machineRows(project, texts, tours)),
   )
   .pipe(z.array(featureRow));

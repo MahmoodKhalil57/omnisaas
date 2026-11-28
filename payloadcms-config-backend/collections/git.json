@@ -1,0 +1,516 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "Changes": {
+    "slug": "changes",
+    "labels": {
+      "singular": {
+        "$t": "collections_git_changes_singular"
+      },
+      "plural": {
+        "$t": "collections_git_changes_plural"
+      }
+    },
+    "admin": {
+      "useAsTitle": "path",
+      "defaultColumns": ["path", "area", "status", "project"],
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/PROJECTS"
+      },
+      "description": {
+        "$t": "collections_git_changes_description"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#backend.collections.git.nobody",
+      "update": "#backend.collections.git.nobody",
+      "delete": "#backend.collections.git.nobody"
+    },
+    "fields": [
+      {
+        "name": "path",
+        "type": "text",
+        "label": {
+          "$t": "collections_git_path_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_path_description"
+          }
+        }
+      },
+      {
+        "name": "area",
+        "type": "select",
+        "label": {
+          "$t": "collections_git_area_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_area_description"
+          }
+        },
+        "options": [
+          {
+            "value": "staged",
+            "label": {
+              "$t": "collections_git_area_staged"
+            }
+          },
+          {
+            "value": "unstaged",
+            "label": {
+              "$t": "collections_git_area_unstaged"
+            }
+          },
+          {
+            "value": "untracked",
+            "label": {
+              "$t": "collections_git_area_untracked"
+            }
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "label": {
+          "$t": "collections_git_status_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_status_description"
+          }
+        }
+      },
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
+    ],
+    "custom": {
+      "actions": [
+        {
+          "label": {
+            "$t": "collections_git_stage"
+          },
+          "call": {
+            "path": "/git/$row.project/do/stage",
+            "body": {
+              "paths": ["$row.path"]
+            }
+          },
+          "reply": true,
+          "when": {
+            "area": {
+              "in": ["unstaged", "untracked"]
+            }
+          },
+          "main": true
+        },
+        {
+          "label": {
+            "$t": "collections_git_unstage"
+          },
+          "call": {
+            "path": "/git/$row.project/do/unstage",
+            "body": {
+              "paths": ["$row.path"]
+            }
+          },
+          "reply": true,
+          "when": {
+            "area": {
+              "equals": "staged"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "Branches": {
+    "slug": "branches",
+    "labels": {
+      "singular": {
+        "$t": "collections_git_branches_singular"
+      },
+      "plural": {
+        "$t": "collections_git_branches_plural"
+      }
+    },
+    "admin": {
+      "useAsTitle": "name",
+      "defaultColumns": ["name", "current", "remote", "upstream", "project"],
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/PROJECTS"
+      },
+      "description": {
+        "$t": "collections_git_branches_description"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#backend.collections.git.nobody",
+      "update": "#backend.collections.git.nobody",
+      "delete": "#backend.collections.git.nobody"
+    },
+    "fields": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": {
+          "$t": "collections_git_branch_name_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_branch_name_description"
+          }
+        }
+      },
+      {
+        "name": "current",
+        "type": "checkbox",
+        "label": {
+          "$t": "collections_git_current_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_current_description"
+          }
+        }
+      },
+      {
+        "name": "remote",
+        "type": "checkbox",
+        "label": {
+          "$t": "collections_git_remote_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_remote_description"
+          }
+        }
+      },
+      {
+        "name": "upstream",
+        "type": "text",
+        "label": {
+          "$t": "collections_git_upstream_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_upstream_description"
+          }
+        }
+      },
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
+    ],
+    "custom": {
+      "actions": [
+        {
+          "label": {
+            "$t": "collections_git_switch"
+          },
+          "call": {
+            "path": "/git/$row.project/do/switch",
+            "body": {
+              "branch": "$row.name"
+            }
+          },
+          "reply": true,
+          "when": {
+            "current": {
+              "not_equals": true
+            },
+            "remote": {
+              "not_equals": true
+            }
+          },
+          "main": true
+        }
+      ]
+    }
+  },
+  "Stashes": {
+    "slug": "stashes",
+    "labels": {
+      "singular": {
+        "$t": "collections_git_stashes_singular"
+      },
+      "plural": {
+        "$t": "collections_git_stashes_plural"
+      }
+    },
+    "admin": {
+      "useAsTitle": "message",
+      "defaultColumns": ["index", "message", "project"],
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/PROJECTS"
+      },
+      "description": {
+        "$t": "collections_git_stashes_description"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#backend.collections.git.nobody",
+      "update": "#backend.collections.git.nobody",
+      "delete": "#backend.collections.git.nobody"
+    },
+    "fields": [
+      {
+        "name": "index",
+        "type": "number",
+        "label": {
+          "$t": "collections_git_index_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_index_description"
+          }
+        }
+      },
+      {
+        "name": "message",
+        "type": "text",
+        "label": {
+          "$t": "collections_git_message_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_message_description"
+          }
+        }
+      },
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
+    ],
+    "custom": {
+      "actions": [
+        {
+          "label": {
+            "$t": "collections_git_stash_apply"
+          },
+          "call": {
+            "path": "/git/$row.project/do/stashApply",
+            "body": {
+              "index": "$row.index"
+            }
+          },
+          "reply": true,
+          "main": true
+        },
+        {
+          "label": {
+            "$t": "collections_git_stash_drop"
+          },
+          "call": {
+            "path": "/git/$row.project/do/stashDrop",
+            "body": {
+              "index": "$row.index"
+            }
+          },
+          "reply": true,
+          "tone": "error",
+          "confirm": {
+            "heading": {
+              "$t": "collections_git_drop_heading"
+            },
+            "text": {
+              "$t": "collections_git_drop_text"
+            },
+            "label": {
+              "$t": "collections_git_drop_label"
+            },
+            "tone": "error"
+          }
+        }
+      ]
+    }
+  },
+  "Readiness": {
+    "slug": "readiness",
+    "labels": {
+      "singular": {
+        "$t": "collections_git_readiness_singular"
+      },
+      "plural": {
+        "$t": "collections_git_readiness_plural"
+      }
+    },
+    "admin": {
+      "useAsTitle": "item",
+      "defaultColumns": ["kind", "item", "project"],
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/PROJECTS"
+      },
+      "description": {
+        "$t": "collections_git_readiness_description"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#backend.collections.git.nobody",
+      "update": "#backend.collections.git.nobody",
+      "delete": "#backend.collections.git.nobody"
+    },
+    "fields": [
+      {
+        "name": "kind",
+        "type": "select",
+        "label": {
+          "$t": "collections_git_kind_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_kind_description"
+          }
+        },
+        "options": [
+          {
+            "value": "untested move",
+            "label": {
+              "$t": "collections_git_kind_untested_move"
+            }
+          },
+          {
+            "value": "not signed off",
+            "label": {
+              "$t": "collections_git_kind_not_signed_off"
+            }
+          },
+          {
+            "value": "changed since sign-off",
+            "label": {
+              "$t": "collections_git_kind_changed_since_sign_off"
+            }
+          }
+        ]
+      },
+      {
+        "name": "item",
+        "type": "text",
+        "label": {
+          "$t": "collections_git_item_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_item_description"
+          }
+        }
+      },
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
+    ],
+    "custom": {
+      "actions": [
+        {
+          "label": {
+            "$t": "collections_git_sign_one"
+          },
+          "call": {
+            "path": "/git/$row.project/sign-off",
+            "body": {
+              "ids": ["$row.item"]
+            }
+          },
+          "reply": true,
+          "when": {
+            "kind": {
+              "not_equals": "untested move"
+            }
+          },
+          "main": true
+        }
+      ]
+    }
+  },
+  "ConfigFiles": {
+    "slug": "config-files",
+    "labels": {
+      "singular": {
+        "$t": "collections_git_files_singular"
+      },
+      "plural": {
+        "$t": "collections_git_files_plural"
+      }
+    },
+    "admin": {
+      "useAsTitle": "path",
+      "defaultColumns": ["path", "area", "project"],
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/PROJECTS"
+      },
+      "description": {
+        "$t": "collections_git_files_description"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#backend.collections.git.nobody",
+      "update": "#backend.collections.git.editorsOnly",
+      "delete": "#backend.collections.git.nobody"
+    },
+    "fields": [
+      {
+        "name": "path",
+        "type": "text",
+        "label": {
+          "$t": "collections_git_file_path_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_file_path_description"
+          }
+        }
+      },
+      {
+        "name": "area",
+        "type": "text",
+        "label": {
+          "$t": "collections_git_file_area_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_git_file_area_description"
+          }
+        }
+      },
+      {
+        "name": "text",
+        "type": "textarea",
+        "label": {
+          "$t": "collections_git_text_label"
+        },
+        "admin": {
+          "rows": 24,
+          "description": {
+            "$t": "collections_git_text_description"
+          }
+        }
+      },
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
+    ],
+    "hooks": {
+      "beforeChange": ["#backend.collections.git.configFileWrite"]
+    }
+  }
+}

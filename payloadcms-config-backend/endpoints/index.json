@@ -1,4 +1,26 @@
 {
   "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
-  "endpoints": [{ "$ref": "payloadcms-config-backend/endpoints/scan.json#/scanProjects" }]
+  "endpoints": [
+    {
+      "$ref": "payloadcms-config-backend/endpoints/git.json#/refresh"
+    },
+    {
+      "$ref": "payloadcms-config-backend/endpoints/git.json#/checks"
+    },
+    {
+      "$ref": "payloadcms-config-backend/endpoints/git.json#/gate"
+    },
+    {
+      "$ref": "payloadcms-config-backend/endpoints/git.json#/signOff"
+    },
+    {
+      "$ref": "payloadcms-config-backend/endpoints/git.json#/release"
+    },
+    {
+      "$ref": "payloadcms-config-backend/endpoints/git.json#/action"
+    },
+    {
+      "$ref": "payloadcms-config-backend/endpoints/scan.json#/scanProjects"
+    }
+  ]
 }

@@ -1,0 +1,22 @@
+{
+  "endpoints_git_signed_out": "Sign in to manage projects.",
+  "endpoints_git_no_host": "Git works in the desktop app.",
+  "endpoints_git_no_project": "There is no project {id}.",
+  "endpoints_git_no_folder": "{name} has no folder on this computer yet. Scan your projects folder first.",
+  "endpoints_git_refreshed": "{name} is on {branch}: {staged} staged, {unstaged} changed, {untracked} new, {ahead} to push, {behind} to pull.",
+  "endpoints_git_nothing_staged": "Stage the files to commit first.",
+  "endpoints_git_checks_failed": "The checks failed, so nothing was committed.",
+  "endpoints_git_committed": "Committed {count} files on {branch} after the checks passed.",
+  "endpoints_git_checks_passed": "The checks passed.",
+  "endpoints_git_checks_failed_only": "The checks failed.",
+  "endpoints_git_gate_ready": "Ready to release: every move is tested and everything is signed off.",
+  "endpoints_git_gate_blocked": "Release blocked by {count} items.",
+  "endpoints_git_release_dirty": "Commit or stash every change before releasing.",
+  "endpoints_git_release_unsynced": "Push and pull until the branch matches origin before releasing.",
+  "endpoints_git_bad_version": "Give the version as three numbers, like 1.4.0.",
+  "endpoints_git_released": "Released {name} as v{version}.",
+  "endpoints_git_signed": "Signed off {count} items as {by}.",
+  "endpoints_git_bad_path": "OmniSaaS only edits JSON in a project's config, machines, tests, tours, messages and sign-off.",
+  "endpoints_git_bad_json": "That isn't valid JSON: {problem}",
+  "endpoints_git_unknown_action": "There is no git action {action}."
+}

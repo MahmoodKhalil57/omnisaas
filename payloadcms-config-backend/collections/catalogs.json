@@ -1,6 +1,8 @@
 {
   "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
-  "PROJECTS": { "$t": "collections_catalogs_projects" },
+  "PROJECTS": {
+    "$t": "collections_catalogs_projects"
+  },
   "READ_ONLY": {
     "read": "#lib.collections.loggedIn",
     "create": "#backend.collections.catalogs.readOnlyCreate",
@@ -11,179 +13,271 @@
     "name": "project",
     "type": "relationship",
     "relationTo": "projects",
-    "label": { "$t": "collections_catalogs_project_label" },
+    "label": {
+      "$t": "collections_catalogs_project_label"
+    },
     "required": true,
     "index": true,
     "admin": {
       "readOnly": true,
-      "description": { "$t": "collections_catalogs_project_description" }
+      "description": {
+        "$t": "collections_catalogs_project_description"
+      }
     }
   },
   "I18nMessages": {
     "slug": "i18n-messages",
     "labels": {
-      "singular": { "$t": "collections_catalogs_i18n_messages_labels_singular" },
-      "plural": { "$t": "collections_catalogs_i18n_messages_labels_plural" }
+      "singular": {
+        "$t": "collections_catalogs_i18n_messages_labels_singular"
+      },
+      "plural": {
+        "$t": "collections_catalogs_i18n_messages_labels_plural"
+      }
     },
     "admin": {
       "useAsTitle": "key",
       "defaultColumns": ["key", "en", "ar", "catalog", "project"],
-      "group": { "$ref": "payloadcms-config-backend/collections/catalogs.json#/PROJECTS" },
-      "description": { "$t": "collections_catalogs_i18n_messages_description" }
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/PROJECTS"
+      },
+      "description": {
+        "$t": "collections_catalogs_i18n_messages_description"
+      }
     },
-    "access": { "$ref": "payloadcms-config-backend/collections/catalogs.json#/READ_ONLY" },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#backend.collections.catalogs.readOnlyCreate",
+      "update": "#backend.collections.git.editorsOnly",
+      "delete": "#backend.collections.catalogs.readOnlyDelete"
+    },
     "fields": [
       {
         "name": "key",
         "type": "text",
-        "label": { "$t": "collections_catalogs_i18n_messages_key_label" },
+        "label": {
+          "$t": "collections_catalogs_i18n_messages_key_label"
+        },
         "required": true,
         "admin": {
           "readOnly": true,
-          "description": { "$t": "collections_catalogs_i18n_messages_key_description" }
+          "description": {
+            "$t": "collections_catalogs_i18n_messages_key_description"
+          }
         }
       },
       {
         "name": "en",
         "type": "textarea",
-        "label": { "$t": "collections_catalogs_i18n_messages_en_label" },
+        "label": {
+          "$t": "collections_catalogs_i18n_messages_en_label"
+        },
         "admin": {
-          "readOnly": true,
-          "description": { "$t": "collections_catalogs_i18n_messages_en_description" }
+          "description": {
+            "$t": "collections_catalogs_i18n_messages_en_description"
+          }
         }
       },
       {
         "name": "ar",
         "type": "textarea",
-        "label": { "$t": "collections_catalogs_i18n_messages_ar_label" },
+        "label": {
+          "$t": "collections_catalogs_i18n_messages_ar_label"
+        },
         "admin": {
-          "readOnly": true,
-          "description": { "$t": "collections_catalogs_i18n_messages_ar_description" }
+          "description": {
+            "$t": "collections_catalogs_i18n_messages_ar_description"
+          }
         }
       },
       {
         "name": "catalog",
         "type": "text",
-        "label": { "$t": "collections_catalogs_i18n_messages_catalog_label" },
+        "label": {
+          "$t": "collections_catalogs_i18n_messages_catalog_label"
+        },
         "admin": {
           "readOnly": true,
           "position": "sidebar",
-          "description": { "$t": "collections_catalogs_i18n_messages_catalog_description" }
+          "description": {
+            "$t": "collections_catalogs_i18n_messages_catalog_description"
+          }
         }
       },
-      { "$ref": "payloadcms-config-backend/collections/catalogs.json#/project" }
-    ]
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
+    ],
+    "hooks": {
+      "beforeChange": ["#backend.collections.git.messageWrite"]
+    }
   },
   "GherkinTests": {
     "slug": "gherkin-tests",
     "labels": {
-      "singular": { "$t": "collections_catalogs_features_labels_singular_2" },
-      "plural": { "$t": "collections_catalogs_features_labels_plural_2" }
+      "singular": {
+        "$t": "collections_catalogs_features_labels_singular_2"
+      },
+      "plural": {
+        "$t": "collections_catalogs_features_labels_plural_2"
+      }
     },
     "admin": {
       "useAsTitle": "feature",
       "defaultColumns": ["feature", "scenarios", "path", "project"],
-      "group": { "$ref": "payloadcms-config-backend/collections/catalogs.json#/PROJECTS" },
-      "description": { "$t": "collections_catalogs_features_description_2" }
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/PROJECTS"
+      },
+      "description": {
+        "$t": "collections_catalogs_features_description_2"
+      }
     },
-    "access": { "$ref": "payloadcms-config-backend/collections/catalogs.json#/READ_ONLY" },
+    "access": {
+      "$ref": "payloadcms-config-backend/collections/catalogs.json#/READ_ONLY"
+    },
     "fields": [
       {
         "name": "feature",
         "type": "text",
-        "label": { "$t": "collections_catalogs_features_feature_label" },
+        "label": {
+          "$t": "collections_catalogs_features_feature_label"
+        },
         "required": true,
         "admin": {
           "readOnly": true,
-          "description": { "$t": "collections_catalogs_features_feature_description" }
+          "description": {
+            "$t": "collections_catalogs_features_feature_description"
+          }
         }
       },
       {
         "name": "scenarios",
         "type": "number",
-        "label": { "$t": "collections_catalogs_features_scenarios_label" },
+        "label": {
+          "$t": "collections_catalogs_features_scenarios_label"
+        },
         "admin": {
           "readOnly": true,
-          "description": { "$t": "collections_catalogs_features_scenarios_description" }
+          "description": {
+            "$t": "collections_catalogs_features_scenarios_description"
+          }
         }
       },
       {
         "name": "path",
         "type": "text",
-        "label": { "$t": "collections_catalogs_features_path_label" },
+        "label": {
+          "$t": "collections_catalogs_features_path_label"
+        },
         "admin": {
           "readOnly": true,
           "position": "sidebar",
-          "description": { "$t": "collections_catalogs_features_path_description" }
+          "description": {
+            "$t": "collections_catalogs_features_path_description"
+          }
         }
       },
       {
         "name": "text",
         "type": "textarea",
-        "label": { "$t": "collections_catalogs_features_text_label" },
+        "label": {
+          "$t": "collections_catalogs_features_text_label"
+        },
         "admin": {
           "readOnly": true,
           "rows": 16,
-          "description": { "$t": "collections_catalogs_features_text_description" }
+          "description": {
+            "$t": "collections_catalogs_features_text_description"
+          }
         }
       },
-      { "$ref": "payloadcms-config-backend/collections/catalogs.json#/project" }
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
     ]
   },
   "GherkinTours": {
     "slug": "gherkin-tours",
     "labels": {
-      "singular": { "$t": "collections_catalogs_features_labels_singular" },
-      "plural": { "$t": "collections_catalogs_features_labels_plural" }
+      "singular": {
+        "$t": "collections_catalogs_features_labels_singular"
+      },
+      "plural": {
+        "$t": "collections_catalogs_features_labels_plural"
+      }
     },
     "admin": {
       "useAsTitle": "feature",
       "defaultColumns": ["feature", "scenarios", "path", "project"],
-      "group": { "$ref": "payloadcms-config-backend/collections/catalogs.json#/PROJECTS" },
-      "description": { "$t": "collections_catalogs_features_description" }
+      "group": {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/PROJECTS"
+      },
+      "description": {
+        "$t": "collections_catalogs_features_description"
+      }
     },
-    "access": { "$ref": "payloadcms-config-backend/collections/catalogs.json#/READ_ONLY" },
+    "access": {
+      "$ref": "payloadcms-config-backend/collections/catalogs.json#/READ_ONLY"
+    },
     "fields": [
       {
         "name": "feature",
         "type": "text",
-        "label": { "$t": "collections_catalogs_features_feature_label" },
+        "label": {
+          "$t": "collections_catalogs_features_feature_label"
+        },
         "required": true,
         "admin": {
           "readOnly": true,
-          "description": { "$t": "collections_catalogs_features_feature_description" }
+          "description": {
+            "$t": "collections_catalogs_features_feature_description"
+          }
         }
       },
       {
         "name": "scenarios",
         "type": "number",
-        "label": { "$t": "collections_catalogs_features_scenarios_label" },
+        "label": {
+          "$t": "collections_catalogs_features_scenarios_label"
+        },
         "admin": {
           "readOnly": true,
-          "description": { "$t": "collections_catalogs_features_scenarios_description" }
+          "description": {
+            "$t": "collections_catalogs_features_scenarios_description"
+          }
         }
       },
       {
         "name": "path",
         "type": "text",
-        "label": { "$t": "collections_catalogs_features_path_label" },
+        "label": {
+          "$t": "collections_catalogs_features_path_label"
+        },
         "admin": {
           "readOnly": true,
           "position": "sidebar",
-          "description": { "$t": "collections_catalogs_features_path_description" }
+          "description": {
+            "$t": "collections_catalogs_features_path_description"
+          }
         }
       },
       {
         "name": "text",
         "type": "textarea",
-        "label": { "$t": "collections_catalogs_features_text_label" },
+        "label": {
+          "$t": "collections_catalogs_features_text_label"
+        },
         "admin": {
           "readOnly": true,
           "rows": 16,
-          "description": { "$t": "collections_catalogs_features_text_description" }
+          "description": {
+            "$t": "collections_catalogs_features_text_description"
+          }
         }
       },
-      { "$ref": "payloadcms-config-backend/collections/catalogs.json#/project" }
+      {
+        "$ref": "payloadcms-config-backend/collections/catalogs.json#/project"
+      }
     ]
   }
 }

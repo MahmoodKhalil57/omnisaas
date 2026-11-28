@@ -1,0 +1,33 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "refresh": {
+    "path": "/git/:id/refresh",
+    "method": "post",
+    "handler": "#backend.endpoints.git.refreshProject"
+  },
+  "action": {
+    "path": "/git/:id/do/:action",
+    "method": "post",
+    "handler": "#backend.endpoints.git.gitAction"
+  },
+  "checks": {
+    "path": "/git/:id/checks",
+    "method": "post",
+    "handler": "#backend.endpoints.git.runChecks"
+  },
+  "gate": {
+    "path": "/git/:id/gate",
+    "method": "post",
+    "handler": "#backend.endpoints.git.checkGate"
+  },
+  "signOff": {
+    "path": "/git/:id/sign-off",
+    "method": "post",
+    "handler": "#backend.endpoints.git.signOff"
+  },
+  "release": {
+    "path": "/git/:id/release",
+    "method": "post",
+    "handler": "#backend.endpoints.git.release"
+  }
+}

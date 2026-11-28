@@ -4,24 +4,63 @@
     "$use": "#lib.looks.withLooks",
     "with": [
       [
-        { "$ref": "payloadcms-config-backend/collections/projects.json#/Projects" },
-        { "$ref": "payloadcms-config-backend/collections/projects.json#/SiteFiles" },
-        { "$ref": "payloadcms-config-backend/collections/catalogs.json#/I18nMessages" },
-        { "$ref": "payloadcms-config-backend/collections/catalogs.json#/GherkinTests" },
-        { "$ref": "payloadcms-config-backend/collections/catalogs.json#/GherkinTours" },
-        { "$ref": "payloadcms-config-backend/collections/users.json#/Users" }
+        {
+          "$ref": "payloadcms-config-backend/collections/projects.json#/Projects"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/projects.json#/SiteFiles"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/catalogs.json#/I18nMessages"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/catalogs.json#/GherkinTests"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/catalogs.json#/GherkinTours"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/git.json#/Changes"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/git.json#/Branches"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/git.json#/Stashes"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/git.json#/Readiness"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/git.json#/ConfigFiles"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/users.json#/Users"
+        }
       ],
-      { "$ref": "payloadcms-config-backend/collections/looks.json#/LOOKS" }
+      {
+        "$ref": "payloadcms-config-backend/collections/looks.json#/LOOKS"
+      }
     ]
   },
   "default": {
-    "localization": { "$use": "#lib.l10n.locales" },
+    "localization": {
+      "$use": "#lib.l10n.locales"
+    },
     "admin": {
       "user": "users"
     },
-    "collections": { "$ref": "payloadcms-config-backend/config.json#/collections" },
-    "globals": { "$ref": "payloadcms-config-backend/globals/index.json#/globals" },
-    "endpoints": { "$ref": "payloadcms-config-backend/endpoints/index.json#/endpoints" },
-    "builtIn": { "$ref": "payloadcms-config-backend/shell.json#/shellConfig" }
+    "collections": {
+      "$ref": "payloadcms-config-backend/config.json#/collections"
+    },
+    "globals": {
+      "$ref": "payloadcms-config-backend/globals/index.json#/globals"
+    },
+    "endpoints": {
+      "$ref": "payloadcms-config-backend/endpoints/index.json#/endpoints"
+    },
+    "builtIn": {
+      "$ref": "payloadcms-config-backend/shell.json#/shellConfig"
+    }
   }
 }
