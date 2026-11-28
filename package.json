@@ -32,23 +32,27 @@
     "desktop:web": "vp dev --mode desktop --port 5299 --strictPort",
     "desktop:web:build": "tsc -p tsconfig.json && vp build --mode desktop",
     "postinstall": "node -e \"try{require('../../link-siblings.cjs')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}\" && vpx node_modules/saastemlycrm-design-system/vite/compile-i18n.ts .",
-    "i18n": "vpx node_modules/saastemlycrm-design-system/vite/compile-i18n.ts ."
+    "i18n": "vpx node_modules/saastemlycrm-design-system/vite/compile-i18n.ts .",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
-    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.4.1",
-    "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.11.0",
-    "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.3.6",
+    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.4.2",
+    "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.12.0",
+    "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.3.7",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@inlang/plugin-icu1": "^1.3.8",
+    "@storybook/web-components-vite": "11.0.0-rc.0",
     "@tauri-apps/cli": "^2.12.6",
     "@types/node": "^26.6.6",
     "@vitest/browser-playwright": "5.1.0",
     "@vitest/coverage-v8": "5.1.0",
     "payload": "3.94.0",
     "playwright": "^1.65.1",
-    "test-runner": "git+https://github.com/MahmoodKhalil57/test-runner.git#v1.9.0",
+    "storybook": "11.0.0-rc.0",
+    "test-runner": "git+https://github.com/MahmoodKhalil57/test-runner.git#v1.10.0",
     "typescript": "~7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
     "vite-plus": "1.7.0"

@@ -1,0 +1,243 @@
+{
+  "id": "projects/connecting-projects",
+  "initial": "start",
+  "description": "Connecting a project",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Connecting a project",
+      "description": "Each website the business owns is a project: its GitHub repository and the address people visit."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I connect \"Harbour Cafe\" from \"layla/harbour-cafe\" at \"https://layla.github.io/harbour-cafe/\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I connect \"Harbour Cafe\" from \"layla/harbour-cafe\" at \"https://layla.github.io/harbour-cafe/\""
+          }
+        },
+        "When I connect \"Harbour Cafe\" from \"harbour-cafe\" at \"https://layla.github.io/harbour-cafe/\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I connect \"Harbour Cafe\" from \"harbour-cafe\" at \"https://layla.github.io/harbour-cafe/\""
+          }
+        },
+        "When I connect \"Harbour Cafe\" from \"layla/harbour-cafe\" at \"layla.github.io/harbour-cafe\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "When ",
+            "text": "I connect \"Harbour Cafe\" from \"layla/harbour-cafe\" at \"layla.github.io/harbour-cafe\""
+          }
+        },
+        "Then \"Golden Sea\" has the file \"public/backgrounds/waves.jpg\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"Golden Sea\" has the file \"public/backgrounds/waves.jpg\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the project \"Harbour Cafe\" has GitHub repository \"layla/harbour-cafe\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the project \"Harbour Cafe\" has GitHub repository \"layla/harbour-cafe\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the project \"Harbour Cafe\" has branch \"main\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the project \"Harbour Cafe\" has branch \"main\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Connecting a website": {
+          "target": "Connecting a website",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the form shows \"Write the repository as owner/name, for example MahmoodKhalil57/goldensea.\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the form shows \"Write the repository as owner/name, for example MahmoodKhalil57/goldensea.\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The repository is written as owner and name": {
+          "target": "The repository is written as owner and name",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the form shows \"Write the full site address, starting with https:// and ending with /.\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the form shows \"Write the full site address, starting with https:// and ending with /.\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The site address is a full https address": {
+          "target": "The site address is a full https address",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"Golden Sea\" has the file \"public/icons/icon.svg\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"Golden Sea\" has the file \"public/icons/icon.svg\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"OmniSaaS\" has the file \"public/backgrounds/lighthouse.jpg\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"OmniSaaS\" has the file \"public/backgrounds/lighthouse.jpg\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The files of a connected project are listed": {
+          "target": "The files of a connected project are listed",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"You\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"You\""
+          }
+        }
+      }
+    },
+    "Connecting a website": {
+      "type": "final",
+      "meta": {
+        "label": "Connecting a website",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Connecting a website"
+        }
+      }
+    },
+    "The repository is written as owner and name": {
+      "type": "final",
+      "meta": {
+        "label": "The repository is written as owner and name",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The repository is written as owner and name"
+        }
+      }
+    },
+    "The site address is a full https address": {
+      "type": "final",
+      "meta": {
+        "label": "The site address is a full https address",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The site address is a full https address"
+        }
+      }
+    },
+    "The files of a connected project are listed": {
+      "type": "final",
+      "meta": {
+        "label": "The files of a connected project are listed",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The files of a connected project are listed"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "01-projects",
+  "initial": "start",
+  "description": "Your projects in one place",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Your projects in one place",
+      "description": "OmniSaaS reads your projects folder and shows each website's files, interface text, Gherkin tests and tours.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"GitHub\" and says \"Connect GitHub first\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"GitHub\" and says \"Connect GitHub first\"",
+            "docString": {
+              "content": "OmniSaaS works with your sites through GitHub. Connect it once and approve the code it shows."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Projects\" and says \"Every site you own\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Projects\" and says \"Every site you own\"",
+            "docString": {
+              "content": "Each website in your projects folder shows up here, linked to its GitHub repository."
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Scan projects folder\" and says \"Bring in what changed\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Scan projects folder\" and says \"Bring in what changed\"",
+            "docString": {
+              "content": "Scan again whenever you add a project or edit its files, text or tests on this computer."
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The tour": {
+          "target": "The tour",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"You\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"You\""
+          }
+        }
+      }
+    },
+    "The tour": {
+      "type": "final",
+      "meta": {
+        "label": "The tour",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The tour"
+        }
+      }
+    }
+  }
+}

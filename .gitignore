@@ -10,3 +10,6 @@ mock
 .vitest/attachments/
 .test-impact.json
 dist-desktop
+
+.storybook/machines/
+storybook-static/

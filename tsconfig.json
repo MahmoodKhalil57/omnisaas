@@ -13,8 +13,7 @@
     "lib",
     "validators",
     "transformers",
-    "test-features",
-    "tour-features",
+    "test-sm",
     "vite.config.ts",
     "seed-files.ts"
   ]

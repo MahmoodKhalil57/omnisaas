@@ -1,0 +1,583 @@
+{
+  "id": "projects/projects-folder",
+  "initial": "start",
+  "description": "Your projects folder",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Your projects folder",
+      "description": "OmniSaaS finds the websites you work on in one folder on your computer.\nEach subfolder that is a GitHub repository becomes a project, with the files in its public folder,\nits interface text in English and Arabic, and its Gherkin tests and tours."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my projects folder is \"C:\\Sites\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "my projects folder is \"C:\\Sites\""
+          }
+        },
+        "And my projects folder is \"\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "And ",
+            "text": "my projects folder is \"\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"C:\\Sites\" holds \"harbour-cafe\" from \"https://github.com/layla/harbour-cafe.git\" with the files \"public/menu.pdf, public/photos/front.jpg\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"C:\\Sites\" holds \"harbour-cafe\" from \"https://github.com/layla/harbour-cafe.git\" with the files \"public/menu.pdf, public/photos/front.jpg\""
+          }
+        },
+        "And \"C:\\Sites\" holds \"harbour-cafe\" from \"https://github.com/layla/harbour-cafe.git\" with the files \"public/menu.pdf\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"C:\\Sites\" holds \"harbour-cafe\" from \"https://github.com/layla/harbour-cafe.git\" with the files \"public/menu.pdf\""
+          }
+        },
+        "And \"C:\\Sites\" holds \"goldensea\" from \"git@github.com:MahmoodKhalil57/goldensea.git\" with the files \"public/backgrounds/waves.jpg, public/menu.pdf\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"C:\\Sites\" holds \"goldensea\" from \"git@github.com:MahmoodKhalil57/goldensea.git\" with the files \"public/backgrounds/waves.jpg, public/menu.pdf\""
+          }
+        },
+        "And \"C:\\Sites\" holds \"notes\" with no GitHub remote": {
+          "target": "25",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"C:\\Sites\" holds \"notes\" with no GitHub remote"
+          }
+        },
+        "When I scan my projects folder in the browser": {
+          "target": "31",
+          "meta": {
+            "keyword": "When ",
+            "text": "I scan my projects folder in the browser"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I scan my projects folder": {
+          "target": "4",
+          "meta": {
+            "keyword": "When ",
+            "text": "I scan my projects folder"
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Scanned C:\\Sites: 1 new, 0 updated, 2 files added, 0 removed. Read 0 messages, 0 Gherkin tests and 0 tours.\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Scanned C:\\Sites: 1 new, 0 updated, 2 files added, 0 removed. Read 0 messages, 0 Gherkin tests and 0 tours.\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the project \"harbour-cafe\" has GitHub repository \"layla/harbour-cafe\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "And ",
+            "text": "the project \"harbour-cafe\" has GitHub repository \"layla/harbour-cafe\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the project \"harbour-cafe\" has live site \"https://layla.github.io/harbour-cafe/\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "the project \"harbour-cafe\" has live site \"https://layla.github.io/harbour-cafe/\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" has the file \"public/photos/front.jpg\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" has the file \"public/photos/front.jpg\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Scanning brings in a new project with its files": {
+          "target": "Scanning brings in a new project with its files",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the folder \"harbour-cafe\" has \"messages/en.json\" reading:": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "the folder \"harbour-cafe\" has \"messages/en.json\" reading:",
+            "docString": {
+              "content": "{ \"greeting\": \"Welcome in\", \"closing\": \"See you soon\" }"
+            }
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the folder \"harbour-cafe\" has \"messages/ar.json\" reading:": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "the folder \"harbour-cafe\" has \"messages/ar.json\" reading:",
+            "docString": {
+              "content": "{ \"greeting\": \"أهلًا بك\" }"
+            }
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the folder \"harbour-cafe\" has \"features/orders/ordering.feature\" reading:": {
+          "target": "12",
+          "meta": {
+            "keyword": "And ",
+            "text": "the folder \"harbour-cafe\" has \"features/orders/ordering.feature\" reading:",
+            "docString": {
+              "content": "Feature: Ordering a coffee\n\n  Scenario: A latte\n    Given I order a latte\n\n  Scenario: A flat white\n    Given I order a flat white"
+            }
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the folder \"harbour-cafe\" has \"features/tours/01-welcome.feature\" reading:": {
+          "target": "13",
+          "meta": {
+            "keyword": "And ",
+            "text": "the folder \"harbour-cafe\" has \"features/tours/01-welcome.feature\" reading:",
+            "docString": {
+              "content": "@tour\nFeature: Welcome to the cafe\n\n  Scenario: The tour\n    Given I am signed in as \"You\""
+            }
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I scan my projects folder": {
+          "target": "14",
+          "meta": {
+            "keyword": "When ",
+            "text": "I scan my projects folder"
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Scanned C:\\Sites: 1 new, 0 updated, 1 files added, 0 removed. Read 2 messages, 1 Gherkin tests and 1 tours.\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Scanned C:\\Sites: 1 new, 0 updated, 1 files added, 0 removed. Read 2 messages, 1 Gherkin tests and 1 tours.\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" has the message \"greeting\" reading \"Welcome in\" in English and \"أهلًا بك\" in Arabic": {
+          "target": "16",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" has the message \"greeting\" reading \"Welcome in\" in English and \"أهلًا بك\" in Arabic"
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" has the message \"closing\" reading \"See you soon\" in English and \"\" in Arabic": {
+          "target": "17",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" has the message \"closing\" reading \"See you soon\" in English and \"\" in Arabic"
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" has the test \"Ordering a coffee\" with 2 scenarios": {
+          "target": "18",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" has the test \"Ordering a coffee\" with 2 scenarios"
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"harbour-cafe\" has the tour \"Welcome to the cafe\" with 1 scenario": {
+          "target": "19",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"harbour-cafe\" has the tour \"Welcome to the cafe\" with 1 scenario"
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Scanning reads the interface text, tests and tours": {
+          "target": "Scanning reads the interface text, tests and tours",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I scan my projects folder": {
+          "target": "21",
+          "meta": {
+            "keyword": "When ",
+            "text": "I scan my projects folder"
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"Golden Sea\" has the file \"public/menu.pdf\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"Golden Sea\" has the file \"public/menu.pdf\""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"Golden Sea\" no longer has the file \"public/estimate.html\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"Golden Sea\" no longer has the file \"public/estimate.html\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the project \"Golden Sea\" has folder on this computer \"C:\\Sites\\goldensea\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "And ",
+            "text": "the project \"Golden Sea\" has folder on this computer \"C:\\Sites\\goldensea\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A project already in OmniSaaS is matched by its repository": {
+          "target": "A project already in OmniSaaS is matched by its repository",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I scan my projects folder": {
+          "target": "26",
+          "meta": {
+            "keyword": "When ",
+            "text": "I scan my projects folder"
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Scanned C:\\Sites: 0 new, 0 updated, 0 files added, 0 removed. Read 0 messages, 0 Gherkin tests and 0 tours. Skipped 1 folder that isn't a GitHub repository.\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Scanned C:\\Sites: 0 new, 0 updated, 0 files added, 0 removed. Read 0 messages, 0 Gherkin tests and 0 tours. Skipped 1 folder that isn't a GitHub repository.\""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A folder that isn't a GitHub repository is skipped": {
+          "target": "A folder that isn't a GitHub repository is skipped",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I scan my projects folder": {
+          "target": "29",
+          "meta": {
+            "keyword": "When ",
+            "text": "I scan my projects folder"
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Set your projects folder first.\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Set your projects folder first.\""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The projects folder has to be set first": {
+          "target": "The projects folder has to be set first",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told this needs the desktop app": {
+          "target": "32",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told this needs the desktop app"
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Scanning needs the desktop app": {
+          "target": "Scanning needs the desktop app",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"You\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"You\""
+          }
+        }
+      }
+    },
+    "Scanning brings in a new project with its files": {
+      "type": "final",
+      "meta": {
+        "label": "Scanning brings in a new project with its files",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Scanning brings in a new project with its files"
+        }
+      }
+    },
+    "Scanning reads the interface text, tests and tours": {
+      "type": "final",
+      "meta": {
+        "label": "Scanning reads the interface text, tests and tours",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Scanning reads the interface text, tests and tours"
+        }
+      }
+    },
+    "A project already in OmniSaaS is matched by its repository": {
+      "type": "final",
+      "meta": {
+        "label": "A project already in OmniSaaS is matched by its repository",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A project already in OmniSaaS is matched by its repository"
+        }
+      }
+    },
+    "A folder that isn't a GitHub repository is skipped": {
+      "type": "final",
+      "meta": {
+        "label": "A folder that isn't a GitHub repository is skipped",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A folder that isn't a GitHub repository is skipped"
+        }
+      }
+    },
+    "The projects folder has to be set first": {
+      "type": "final",
+      "meta": {
+        "label": "The projects folder has to be set first",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The projects folder has to be set first"
+        }
+      }
+    },
+    "Scanning needs the desktop app": {
+      "type": "final",
+      "meta": {
+        "label": "Scanning needs the desktop app",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Scanning needs the desktop app"
+        }
+      }
+    }
+  }
+}
