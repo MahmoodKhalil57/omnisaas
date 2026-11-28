@@ -7,7 +7,7 @@
       "dependencies": {
         "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.4.14",
         "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.17.1",
-        "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.9.0",
+        "tauri-runner": "git+https://github.com/MahmoodKhalil57/tauri-runner.git#v1.9.1",
         "zod": "4.6.7",
       },
       "devDependencies": {
@@ -958,7 +958,7 @@
 
     "tapable": ["tapable@2.3.4", "", {}, "sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg=="],
 
-    "tauri-runner": ["tauri-runner@github:MahmoodKhalil57/tauri-runner#9d3c9e9", { "dependencies": { "@tauri-apps/api": "^2.12.5", "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.17.1" }, "hasInstallScript": true }, "MahmoodKhalil57-tauri-runner-9d3c9e9", "sha512-DSI8WiaIVp+uJK0+XuuAUHRWdZoOZgJIOJg5JgUo6y3MjxYeRkG92733hkCylOyzneSP2WJOQsteuSda7pDzlg=="],
+    "tauri-runner": ["tauri-runner@github:MahmoodKhalil57/tauri-runner#4d91aac", { "dependencies": { "@tauri-apps/api": "^2.12.5", "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.17.1" }, "hasInstallScript": true }, "MahmoodKhalil57-tauri-runner-4d91aac", "sha512-h+DDPXjJC3Wj/Gn9JZZiRfW3XuzFQ4oYInQ09ztzZ5Ofbr8nkJZpPKYVBZl8YNncW23nmRjmyfTkEwC/xoeizg=="],
 
     "test-runner": ["test-runner@github:MahmoodKhalil57/test-runner#ee03d37", { "dependencies": { "@cucumber/gherkin": "32.2.0", "@cucumber/messages": "27.2.0", "axe-core": "4.14.1", "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.4.14", "quickpickle": "1.11.2", "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.17.1" }, "peerDependencies": { "payload": "3.94.0", "vite-plus": "1.7.0" }, "hasInstallScript": true }, "MahmoodKhalil57-test-runner-ee03d37", "sha512-WHa6zvwvw13gBo4+/EIhEzB06fgc80YduJpWCVtLxEN77ttaxoD8ztj8+pbLGaD1n4YbnNPFDFFGt3bNNQ8DgA=="],
 
